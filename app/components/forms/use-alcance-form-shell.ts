@@ -30,6 +30,8 @@ export function useAlcanceFormShell<T extends ContactFields>(opts: {
   mergeDraft: (answers: Partial<T>) => T;
   toDraft: (data: T) => Partial<T>;
   validateContactStep: (data: T, privacyConsent: boolean) => string | null;
+  /** Last wizard step (docs then contact). Default 3 = 2 body + docs + contact. */
+  contactStep?: number;
 }) {
   const [step, setStep] = useState(0);
   const [draftId, setDraftId] = useState('');
@@ -51,7 +53,7 @@ export function useAlcanceFormShell<T extends ContactFields>(opts: {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const formStartedRef = useRef(false);
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-  const contactStep = 3;
+  const contactStep = opts.contactStep ?? 3;
 
   useEffect(() => {
     trackPageVisit();

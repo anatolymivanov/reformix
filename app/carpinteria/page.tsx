@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   CubeIcon,
   SparklesIcon,
@@ -157,8 +158,8 @@ export default async function CarpinteriaPage() {
           text: "Solicitar Presupuesto",
           href: "/contacto"
         }}
-        backgroundImage="/images/carpinteria-en-barcelona.webp"
-        imageAlt="Trabajos de carpintería a medida e instalación de puertas"
+        backgroundImage="/images/carpinteria-puertas-armarios-hero.webp"
+        imageAlt="Puerta de madera y armario empotrado en una vivienda de Barcelona"
       />
       <FeatureGrid
         title="Soluciones de Carpintería para tu Reforma"
@@ -399,6 +400,7 @@ export default async function CarpinteriaPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="carpinteria" />
       <ServiceGeoFooter leafServiceSlug="carpinteria" />
       <CTA
         title={

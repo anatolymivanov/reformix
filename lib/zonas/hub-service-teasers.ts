@@ -272,7 +272,7 @@ const OVERRIDES: Record<string, Record<string, string>> = {
     'reformas-recibidores':
       'Primer impacto: almacenamiento y acabados de entrada que aguanten visitas.',
     alicatado:
-      'Piezas y juntas para baño, cocina o solados de paso en vivienda o casa.',
+      'Piezas y juntas para baño, cocina, solado o muro de jardín — soporte medido in situ.',
     pladur:
       'Tabiquería y techos con remates listos para pintura o papel.',
     ventanas:
@@ -292,7 +292,7 @@ const OVERRIDES: Record<string, Record<string, string>> = {
     carpinteria:
       'Puertas y armarios a medida del hueco real tras cotas en visita.',
     albanileria:
-      'Derribos y cerramientos con gestión de runa ya en el plan.',
+      'Derribos, tabiques o bordillo de jardín con runa planificada desde el inicio.',
     impermeabilizaciones:
       'Terrazas y cubiertas según soporte y uso — solarium, cubierta o balcón.',
     'reformas-oficinas':
@@ -307,6 +307,24 @@ const OVERRIDES: Record<string, Record<string, string>> = {
       'Pavimento técnico, ventilación y vestuarios en un solo alcance.',
     'hoteles-alojamientos':
       'Habitaciones y comunes con obra respetuosa con el servicio al huésped.',
+  },
+  esparreguera: {
+    'reformas-banos':
+      'Zona húmeda con trámite municipal claro: impermeabilizado, alicatado y días sin baño acotados.',
+    'reformas-cocinas':
+      'Derribo e instalaciones con mobiliario propio o de tienda — huecos y desagües medidos in situ.',
+  },
+  'lloret-de-mar': {
+    'reformas-banos':
+      'Baño con acceso y tipología de costa o núcleo: impermeabilizado y escombro planificados desde la visita.',
+    alicatado:
+      'Soporte y juntas con retirada de restos acordada — baño, cocina o solado medidos in situ.',
+  },
+  'premia-de-mar': {
+    'reformas-habitaciones':
+      'Habitación acotada: armario, pintura y suelo sin abrir el resto del piso.',
+    'pintura-interior':
+      'Preparación y acabado con el piso habitado o vacío — olores y protecciones en el plan.',
   },
   'vilanova-i-la-geltru': {
     'montaje-muebles-cocinas':
@@ -448,6 +466,10 @@ function shortCityForms(slug: string): string[] {
       return ['Santa Coloma'];
     case 'sant-adria-de-besos':
       return ['Sant Adrià', "Sant Adria"];
+    case 'premia-de-mar':
+      return ['Premià', 'Premia'];
+    case 'lloret-de-mar':
+      return ['Lloret'];
     default:
       return [];
   }

@@ -1,0 +1,37 @@
+[
+  {
+    "src": "/images/proyectos/reforma-bano-sabadell/antes-01-demolicion-tuberias.webp",
+    "file": "antes-01-demolicion-tuberias.webp",
+    "phase": "antes",
+    "title": "antes 01 demolicion tuberias",
+    "source": "20261221/Sabadell/IMG-20250429-WA0020.jpeg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-sabadell/antes-02-inodoro-antiguo.webp",
+    "file": "antes-02-inodoro-antiguo.webp",
+    "phase": "antes",
+    "title": "antes 02 inodoro antiguo",
+    "source": "20261221/Sabadell/IMG-20250429-WA0022.jpeg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-sabadell/despues-01-mueble-nichos.webp",
+    "file": "despues-01-mueble-nichos.webp",
+    "phase": "despues",
+    "title": "despues 01 mueble nichos",
+    "source": "20261221/Sabadell/IMG_20250513_164116.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-sabadell/despues-02-ducha-mampara.webp",
+    "file": "despues-02-ducha-mampara.webp",
+    "phase": "despues",
+    "title": "despues 02 ducha mampara",
+    "source": "20261221/Sabadell/IMG_20250513_164133.jpg"
+  },
+  {
+    "src": "/images/proyectos/reforma-bano-sabadell/despues-03-bano-completo.webp",
+    "file": "despues-03-bano-completo.webp",
+    "phase": "despues",
+    "title": "despues 03 bano completo",
+    "source": "20261221/Sabadell/IMG_20250513_164155.jpg"
+  }
+]

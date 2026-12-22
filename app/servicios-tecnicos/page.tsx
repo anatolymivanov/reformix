@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     description: "Servicios técnicos de reforma en Barcelona: aislamiento, pladur, fontanería, electricidad, pintura. Equipo propio. ¡Pide presupuesto!",
     url: "https://www.reformix.barcelona/servicios-tecnicos",
     pagePath: "/servicios-tecnicos",
+    image: "/images/servicios-tecnicos-hero.webp",
     keywords: ["servicios técnicos de reforma", "aislamiento Barcelona", "carpintería Barcelona", "fontanería Barcelona", "electricidad Barcelona", "pintura Barcelona"],
   }),
 };
@@ -226,8 +227,8 @@ export default async function ServiciosTecnicosPage() {
           text: "Solicita tu Presupuesto",
           href: "/contacto"
         }}
-        backgroundImage="/images/servicios-tecnicos.webp"
-        imageAlt="Equipo de servicios técnicos realizando reforma integral"
+        backgroundImage="/images/servicios-tecnicos-hero.webp"
+        imageAlt="Ventana de aluminio y radiador tras trabajos técnicos de reforma en Barcelona"
         overlayOpacity="strong"
       />
       <FeatureGrid

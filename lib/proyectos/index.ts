@@ -21,6 +21,26 @@ import { project as alicatadoExteriorPatronCeramicoMontmar } from './alicatado-e
 import { project as reformaCocinaIkeaCornella } from './reforma-cocina-ikea-cornella-de-llobregat';
 import { project as rehabilitacionFachadaMontmar } from './rehabilitacion-fachada-montmar-castelldefels';
 import { project as reformaIntegralPisoVilanova } from './reforma-integral-piso-vilanova-i-la-geltru';
+import { project as forradoEscaleraLaminadoCastellar } from './forrado-escalera-laminado-castellar-del-valles';
+import { project as armarioCalderaSarria } from './armario-caldera-sarria-barcelona';
+import { project as reformaBanoSabadell } from './reforma-bano-sabadell';
+import { project as alicatadoCocinaLaminadoElClot } from './alicatado-cocina-laminado-el-clot-barcelona';
+import { project as cambioArmariosPuertasBarandillaGava } from './cambio-armarios-puertas-barandilla-gava';
+import { project as pavimentoEntornoPiscinaCastelldefels } from './pavimento-entorno-piscina-castelldefels';
+import { project as reformaCocinaCreuDeBarbera } from './reforma-cocina-creu-de-barbera-sabadell';
+import { project as reformaIntegralCasaCanPalet } from './reforma-integral-casa-can-palet-terrassa';
+import { project as reformaBanoBarceloneta } from './reforma-bano-barceloneta-barcelona';
+import { project as reformaCocinaBarceloneta } from './reforma-cocina-barceloneta-barcelona';
+import { project as reformaTerrazaDiagonalMar } from './reforma-terraza-diagonal-mar-barcelona';
+import { project as reformaIntegralEconomicaHortaGuinardo } from './reforma-integral-economica-horta-guinardo-barcelona';
+import { project as reformaIntegralPisoHortaGuinardoVentanas } from './reforma-integral-piso-horta-guinardo-ventanas-barcelona';
+import { project as reformaIntegralEconomicaEixample } from './reforma-integral-economica-eixample-barcelona';
+import { project as sueloVinilicoEstablecimientoOcioEixample } from './suelo-vinilico-establecimiento-ocio-eixample-barcelona';
+import { project as reformaLocalOficinaLibreriaHortaGuinardo } from './reforma-local-oficina-libreria-horta-guinardo-barcelona';
+import { project as alicatadoMuroJardinSantCugat } from './alicatado-muro-jardin-sant-cugat-del-valles';
+import { project as reformaHabitacionPremiaDeMar } from './reforma-habitacion-premia-de-mar';
+import { project as reformaBanoLloretDeMar } from './reforma-bano-lloret-de-mar';
+import { project as reformaBanoCocinaEsparreguera } from './reforma-bano-cocina-esparreguera';
 
 export type {
   Project,
@@ -37,6 +57,7 @@ export type {
 export {
   HOME_FEATURED_LIMIT,
   HOME_PRIORITY_MUNICIPIOS,
+  PROJECT_SIBLING_LIMIT,
   PROJECTS_PAGE_SIZE,
   PROJECT_FILTER_GROUPS,
   diversifyProjectsForIndex,
@@ -48,6 +69,7 @@ export {
   primaryFilterId,
   projectMatchesFilter,
   selectHomeFeaturedProjects,
+  selectRelatedProjects,
 } from './filter';
 
 export type { ProjectFilterGroup, ProjectFilterId } from './filter';
@@ -67,6 +89,26 @@ export const proyectos: Project[] = [
   reformaCocinaIkeaCornella,
   rehabilitacionFachadaMontmar,
   reformaIntegralPisoVilanova,
+  forradoEscaleraLaminadoCastellar,
+  armarioCalderaSarria,
+  reformaBanoSabadell,
+  alicatadoCocinaLaminadoElClot,
+  cambioArmariosPuertasBarandillaGava,
+  pavimentoEntornoPiscinaCastelldefels,
+  reformaCocinaCreuDeBarbera,
+  reformaIntegralCasaCanPalet,
+  reformaBanoBarceloneta,
+  reformaCocinaBarceloneta,
+  reformaTerrazaDiagonalMar,
+  reformaIntegralEconomicaHortaGuinardo,
+  reformaIntegralPisoHortaGuinardoVentanas,
+  reformaIntegralEconomicaEixample,
+  sueloVinilicoEstablecimientoOcioEixample,
+  reformaLocalOficinaLibreriaHortaGuinardo,
+  alicatadoMuroJardinSantCugat,
+  reformaHabitacionPremiaDeMar,
+  reformaBanoLloretDeMar,
+  reformaBanoCocinaEsparreguera,
 ];
 
 export function getAllProyectos(): Project[] {

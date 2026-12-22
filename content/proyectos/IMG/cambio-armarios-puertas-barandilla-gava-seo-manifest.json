@@ -1,0 +1,86 @@
+[
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/antes-01-puerta-bano.webp",
+    "file": "antes-01-puerta-bano.webp",
+    "phase": "antes",
+    "title": "antes 01 puerta bano",
+    "source": "20261220/Gava/IMG_20241127_141637.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/antes-02-puertas-antiguas.webp",
+    "file": "antes-02-puertas-antiguas.webp",
+    "phase": "antes",
+    "title": "antes 02 puertas antiguas",
+    "source": "20261220/Gava/IMG_20241127_141655.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/proceso-01-armario-sin-puertas.webp",
+    "file": "proceso-01-armario-sin-puertas.webp",
+    "phase": "proceso",
+    "title": "proceso 01 armario sin puertas",
+    "source": "20261220/Gava/IMG_20241125_192144.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/proceso-02-armario-montado.webp",
+    "file": "proceso-02-armario-montado.webp",
+    "phase": "proceso",
+    "title": "proceso 02 armario montado",
+    "source": "20261220/Gava/IMG_20241122_143257.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/proceso-03-puertas-nuevas.webp",
+    "file": "proceso-03-puertas-nuevas.webp",
+    "phase": "proceso",
+    "title": "proceso 03 puertas nuevas",
+    "source": "20261220/Gava/IMG_20241127_141648.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/proceso-04-barandilla-montaje.webp",
+    "file": "proceso-04-barandilla-montaje.webp",
+    "phase": "proceso",
+    "title": "proceso 04 barandilla montaje",
+    "source": "20261220/Gava/IMG-20241203-WA0001.jpeg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/despues-01-armario-blanco.webp",
+    "file": "despues-01-armario-blanco.webp",
+    "phase": "despues",
+    "title": "despues 01 armario blanco",
+    "source": "20261220/Gava/IMG_20241127_141715.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/despues-02-armario-espejo.webp",
+    "file": "despues-02-armario-espejo.webp",
+    "phase": "despues",
+    "title": "despues 02 armario espejo",
+    "source": "20261220/Gava/IMG_20241125_123618.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/despues-03-armario-dormitorio.webp",
+    "file": "despues-03-armario-dormitorio.webp",
+    "phase": "despues",
+    "title": "despues 03 armario dormitorio",
+    "source": "20261220/Gava/IMG_20241204_153914.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/despues-04-puertas-recibidor.webp",
+    "file": "despues-04-puertas-recibidor.webp",
+    "phase": "despues",
+    "title": "despues 04 puertas recibidor",
+    "source": "20261220/Gava/IMG_20241204_153720.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/despues-05-puerta-bano.webp",
+    "file": "despues-05-puerta-bano.webp",
+    "phase": "despues",
+    "title": "despues 05 puerta bano",
+    "source": "20261220/Gava/IMG_20241204_153659.jpg"
+  },
+  {
+    "src": "/images/proyectos/cambio-armarios-puertas-barandilla-gava/despues-06-barandilla.webp",
+    "file": "despues-06-barandilla.webp",
+    "phase": "despues",
+    "title": "despues 06 barandilla",
+    "source": "20261220/Gava/IMG_20241204_141819.jpg"
+  }
+]

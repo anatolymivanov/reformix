@@ -28,7 +28,7 @@ assert.deepEqual(areaServedCities('Barcelona', 'Sabadell', 'Barcelona'), [
 const knows = organizationKnowsAbout()
 assert.ok(knows.includes('Reformas de cocinas'))
 assert.ok(knows.includes('Montaje de muebles y cocinas'))
-assert.ok(knows.includes('Reformas comerciales'))
+assert.ok(knows.includes('Servicios para empresas'))
 for (const leaf of LEAF_SERVICES) {
   assert.ok(knows.includes(leaf.label), `knowsAbout missing ${leaf.label}`)
 }
@@ -89,11 +89,13 @@ assert.equal(
   ),
   true,
 )
-assert.equal(service.inLanguage, 'es-ES')
+assert.equal('inLanguage' in service, false)
 assert.deepEqual(service.mainEntityOfPage, {
   '@type': 'WebPage',
   '@id': `${(service.url as string)}`,
+  inLanguage: 'es-ES',
 })
+assert.deepEqual(service.provider, { '@id': 'https://www.reformix.barcelona/#localbusiness' })
 const geoFaq = geo['@graph'].find((n) => n['@type'] === 'FAQPage') as Record<
   string,
   unknown

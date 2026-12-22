@@ -6,6 +6,7 @@ import { TER_ENTITY_ANGLES } from './entities-angles-terrassa';
 import { BAD_ENTITY_ANGLES } from './entities-angles-badalona';
 import { CER_ENTITY_ANGLES } from './entities-angles-cerdanyola';
 import { SCV_ENTITY_ANGLES } from './entities-angles-sant-cugat';
+import { WAVE4_ENTITY_ANGLES } from './entities-angles-wave4-proof';
 import { D6_LIGHT_ENTITIES } from './entities-data-d6';
 
 /**
@@ -18,6 +19,7 @@ import { D6_LIGHT_ENTITIES } from './entities-data-d6';
  * Badalona Wave 2: entities-angles-badalona.ts
  * Cerdanyola Wave 3: entities-angles-cerdanyola.ts
  * Sant Cugat Wave 3: entities-angles-sant-cugat.ts
+ * Wave 4 proof cities: entities-angles-wave4-proof.ts
  */
 
 function withCityAngles(
@@ -1005,6 +1007,7 @@ export const LOCAL_ENTITIES: LocalEntity[] = [
       ...BAD_ENTITY_ANGLES,
       ...CER_ENTITY_ANGLES,
       ...SCV_ENTITY_ANGLES,
+      ...WAVE4_ENTITY_ANGLES,
     }),
   ),
 ];

@@ -25,7 +25,7 @@
 
 ## 2.2. Сущности-услуги (Service Entities)
 
-Текущее ядро: reformas integrales, por estancia (cocina, baño), servicios técnicos (electricidad, fontanería, carpintería, pladur, pintura, aislamiento), reformas comerciales/oficinas.&#x20;
+Текущее ядро: reformas integrales, por estancia (cocina, baño), servicios técnicos (electricidad, fontanería, carpintería, pladur, pintura, aislamiento), servicios para empresas / oficinas.&#x20;
 
 **Расширь семантику:**
 
@@ -79,7 +79,7 @@
 * *Reformas integrales llave en mano (pisos y casas)*
 * *Reformas por estancia: **cocinas, baños, salones***
 * *Servicios técnicos: **electricidad, fontanería, pladur, pintura, aislamiento***
-* *Reformas comerciales y de oficinas (retail, clínicas, restaurantes)*
+* *Servicios para empresas (oficinas, retail, clínicas, restaurantes)*
 
 ### H2 (процесс)
 

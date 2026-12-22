@@ -3,8 +3,18 @@
  * Complements sitemap crawl; does not replace sitemap submission.
  */
 import { execFileSync } from 'node:child_process'
+import dns from 'node:dns'
+import http from 'node:http'
+import https from 'node:https'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+// Windows + broken IPv6: Node global fetch can hang forever. Prefer IPv4.
+try {
+  dns.setDefaultResultOrder('ipv4first')
+} catch {
+  // older Node
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 export const ROOT = path.resolve(__dirname, '../..')
@@ -17,6 +27,7 @@ export const INDEXNOW_KEY_LOCATION = `https://${INDEXNOW_HOST}/${INDEXNOW_KEY}.t
 export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 export const DEFAULT_SITE_ORIGIN = `https://${INDEXNOW_HOST}`
+export const DEFAULT_HTTP_TIMEOUT_MS = 20_000
 
 const CONTENT_MD_RE = /^content\/landings\/(.+\.md)$/i
 
@@ -122,7 +133,12 @@ export function gitNameStatus(fromRef, toRef) {
       '--',
       'content/landings',
     ],
-    { cwd: ROOT, encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 }
+    {
+      cwd: ROOT,
+      encoding: 'utf8',
+      maxBuffer: 10 * 1024 * 1024,
+      timeout: 60_000,
+    }
   )
   if (!out) return []
   const tokens = out.split('\0').filter(Boolean)
@@ -150,7 +166,7 @@ export const INDEXNOW_SITEMAP_PATHS = [
   '/sitemap-reformas-integrales.xml',
   '/sitemap-reformas-estancia.xml',
   '/sitemap-servicios-tecnicos.xml',
-  '/sitemap-reformas-comerciales.xml',
+  '/sitemap-servicios-para-empresas.xml',
 ]
 
 const INDEXNOW_SKIP_PATH_RE =
@@ -179,13 +195,126 @@ export function isIndexNowContentUrl(absoluteUrl) {
 }
 
 /**
+ * IPv4-only HTTP(S) with hard timeout. Avoids Node global `fetch` hangs on
+ * broken IPv6 / Happy Eyeballs stalls (common on Windows + Cloudflare).
+ *
+ * @param {string} url
+ * @param {{
+ *   method?: string,
+ *   headers?: Record<string, string>,
+ *   body?: string | Buffer,
+ *   timeoutMs?: number,
+ *   family?: 0 | 4 | 6,
+ * }} [opts]
+ * @returns {Promise<{ ok: boolean, status: number, body: string, headers: http.IncomingHttpHeaders }>}
+ */
+export function httpRequest(url, opts = {}) {
+  const method = opts.method || 'GET'
+  const timeoutMs = opts.timeoutMs ?? DEFAULT_HTTP_TIMEOUT_MS
+  const family = opts.family === undefined ? 4 : opts.family
+  const headers = { ...(opts.headers || {}) }
+  const body = opts.body
+
+  return new Promise((resolve, reject) => {
+    let settled = false
+    /** @type {import('node:http').ClientRequest | null} */
+    let req = null
+    const timer = setTimeout(() => {
+      if (settled) return
+      settled = true
+      req?.destroy()
+      reject(new Error(`HTTP timeout after ${timeoutMs}ms: ${method} ${url}`))
+    }, timeoutMs)
+
+    const finish = (err, result) => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      if (err) reject(err)
+      else resolve(result)
+    }
+
+    try {
+      const u = new URL(url)
+      const lib = u.protocol === 'https:' ? https : http
+      const payload =
+        body == null ? null : Buffer.isBuffer(body) ? body : Buffer.from(String(body), 'utf8')
+      if (payload && !headers['Content-Length'] && !headers['content-length']) {
+        headers['Content-Length'] = String(payload.length)
+      }
+
+      req = lib.request(
+        {
+          protocol: u.protocol,
+          hostname: u.hostname,
+          port: u.port || (u.protocol === 'https:' ? 443 : 80),
+          path: `${u.pathname}${u.search}`,
+          method,
+          headers,
+          family: family || undefined,
+          timeout: timeoutMs,
+          servername: u.hostname,
+        },
+        (res) => {
+          const chunks = []
+          res.on('data', (chunk) => chunks.push(chunk))
+          res.on('end', () => {
+            const status = res.statusCode || 0
+            const text = Buffer.concat(chunks).toString('utf8')
+            finish(null, {
+              ok: status >= 200 && status < 300,
+              status,
+              body: text,
+              headers: res.headers,
+            })
+          })
+          res.on('error', (err) => finish(err))
+        }
+      )
+
+      req.on('timeout', () => {
+        req?.destroy()
+        finish(new Error(`HTTP socket timeout after ${timeoutMs}ms: ${method} ${url}`))
+      })
+      req.on('error', (err) => finish(err))
+      if (payload) req.write(payload)
+      req.end()
+    } catch (err) {
+      finish(err)
+    }
+  })
+}
+
+/**
+ * Fetch-compatible wrapper for tests that inject `fetchImpl`.
+ * @param {string} url
+ * @param {RequestInit & { timeoutMs?: number }} [init]
+ */
+export async function fetchWithTimeout(url, init = {}) {
+  const { timeoutMs, ...rest } = init
+  const res = await httpRequest(url, {
+    method: rest.method || 'GET',
+    headers: /** @type {Record<string, string>} */ (rest.headers || {}),
+    body: typeof rest.body === 'string' ? rest.body : undefined,
+    timeoutMs,
+  })
+  return {
+    ok: res.ok,
+    status: res.status,
+    async text() {
+      return res.body
+    },
+  }
+}
+
+/**
  * Fetch live child sitemaps → URL list (skips legal).
- * @param {{ origin?: string, fetchImpl?: typeof fetch }} [opts]
+ * @param {{ origin?: string, fetchImpl?: (url: string) => Promise<{ ok: boolean, status: number, text: () => Promise<string> }>, timeoutMs?: number }} [opts]
  * @returns {Promise<{ urls: string[], sitemapsUsed: string[] }>}
  */
 export async function urlsFromLiveSitemaps(opts = {}) {
   const origin = (opts.origin || DEFAULT_SITE_ORIGIN).replace(/\/$/, '')
-  const fetchImpl = opts.fetchImpl || fetch
+  const fetchImpl = opts.fetchImpl || ((url) => fetchWithTimeout(url, { timeoutMs: opts.timeoutMs }))
   const sitemapsUsed = []
   const urlSet = new Set()
 
@@ -226,7 +355,7 @@ export async function urlsFromLiveSitemaps(opts = {}) {
 
 /**
  * @param {string[]} urls
- * @param {{ dryRun?: boolean, endpoint?: string, key?: string, host?: string, keyLocation?: string }} [opts]
+ * @param {{ dryRun?: boolean, endpoint?: string, key?: string, host?: string, keyLocation?: string, timeoutMs?: number }} [opts]
  */
 export async function submitIndexNow(urls, opts = {}) {
   const unique = [...new Set(urls)].filter(Boolean)
@@ -246,26 +375,27 @@ export async function submitIndexNow(urls, opts = {}) {
   }
 
   const endpoint = opts.endpoint || INDEXNOW_ENDPOINT
-  const res = await fetch(endpoint, {
+  const res = await httpRequest(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload),
+    timeoutMs: opts.timeoutMs ?? DEFAULT_HTTP_TIMEOUT_MS,
   })
-  const body = await res.text()
   const ok = res.status === 200 || res.status === 202 || res.status === 204
-  return { ok, submitted: unique.length, status: res.status, body, payload }
+  return { ok, submitted: unique.length, status: res.status, body: res.body, payload }
 }
 
 /**
  * @param {string} url
- * @param {{ attempts?: number, delayMs?: number }} [opts]
+ * @param {{ attempts?: number, delayMs?: number, timeoutMs?: number }} [opts]
  */
 export async function waitUntilUrlOk(url, opts = {}) {
   const attempts = opts.attempts ?? 24
   const delayMs = opts.delayMs ?? 15_000
+  const timeoutMs = opts.timeoutMs ?? DEFAULT_HTTP_TIMEOUT_MS
   for (let i = 0; i < attempts; i++) {
     try {
-      const res = await fetch(url, { method: 'GET', redirect: 'follow' })
+      const res = await httpRequest(url, { method: 'GET', timeoutMs })
       if (res.ok) return { ok: true, attempts: i + 1, status: res.status }
     } catch {
       // retry

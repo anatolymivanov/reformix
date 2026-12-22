@@ -14,6 +14,7 @@ export const metadata: Metadata = {
       'Municipios donde trabajamos: Barcelona, Área Metropolitana y Vallès Occidental. Entra en la página de tu ciudad.',
     url: 'https://www.reformix.barcelona/zonas',
     pagePath: '/zonas',
+    image: '/images/zonas-servicio-hero.webp',
     keywords: [
       'zonas de servicio Reformix',
       'reformas Barcelona',

@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   ShoppingBagIcon,
   SparklesIcon,
@@ -200,7 +201,7 @@ export default async function LocalesComercialesRetailPage() {
         });
         const breadcrumbSchema = generateBreadcrumbSchema([
           { name: 'Inicio', url: '/' },
-          { name: 'Reformas Comerciales', url: '/reformas-comerciales' },
+          { name: 'Servicios para empresas', url: '/servicios-para-empresas' },
           { name: 'Locales Comerciales y Retail', url: '/locales-comerciales-retail' },
         ]);
         
@@ -213,6 +214,7 @@ export default async function LocalesComercialesRetailPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="locales-comerciales-retail" />
       <ServiceGeoFooter leafServiceSlug="locales-comerciales-retail" />
       <CTA
         title="Transforma tu Local Comercial"

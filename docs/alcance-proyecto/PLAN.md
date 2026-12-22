@@ -8,7 +8,7 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 Шаблон спеки: [`_spec-template.md`](./_spec-template.md).
 
 **Статус:** 28 leaf · **все `live`** (страницы + CTA «siguiente paso» из заявки) · Questions: approved  
-**Обновлено:** 2026-12-06
+**Обновлено:** 2026-12-22 · product-kind: **30** опросников `live` Questions `approved`; CTA из заявки с `productId`
 
 ---
 
@@ -24,7 +24,7 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 | 4 | Ответ клиенту — в исходном треде заявки / WhatsApp, не Reply на mail alcance | ✅ |
 | 5 | Документация и обсуждения — только в `docs/alcance-proyecto/` | ✅ |
 | 6 | Один файл спеки/ops на leaf-slug: `{slug}.md` | ✅ |
-| 7 | Опросники только для **leaf-услуг**; не для category hubs и не для `otro` | ✅ |
+| 7 | Опросники для **leaf-услуг**; не для category hubs и не для `otro`. **Product-kind** (Product Layer) — отдельное расширение того же shell/URL-pattern: см. [`../product-landings/PLAN.md`](../product-landings/PLAN.md) §5.8; leaf-матрица не отменяется | ✅ leaf · ✅ product `live` |
 | 8 | Общий каркас (draft, Documentos, Contacto, API, notify) + вопросы per-service | ✅ |
 | 9 | Один `POST /api/alcance` с полем `service`; волны по спросу; hub/`otro` без авто-CTA опросника; ES only; без CRM id в v1 | ✅ см. [`notes.md`](./notes.md) |
 | 10 | Body-вопросы: контракт качества + **Questions: approved** после R1; feedback Irina на сайте (не blocking R2) | ✅ [`question-quality.md`](./question-quality.md) |
@@ -76,6 +76,45 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 | Comerciales | `hoteles-alojamientos` | `live` | [`hoteles-alojamientos.md`](./hoteles-alojamientos.md) |
 
 **Shipment:** 2026-12-06 — все 28 leaf → `live` (CTA из заявки по `service`).
+
+### 1b. Product × опросник
+
+Leaf-матрица не отменяется. Product configs — параллельно, `kind: product`. Страница опросника только вместе с product page; CTA из заявки — когда оба `live`.
+
+| # | Slug / scopeId | Статус | Questions | Файл |
+|---|----------------|--------|-----------|------|
+| 5 | `cambio-banera-por-ducha` | `live` | `approved` | [`cambio-banera-por-ducha.md`](./cambio-banera-por-ducha.md) |
+| 6 | `quitar-gotele-alisar-paredes` | `live` | `approved` | [`quitar-gotele-alisar-paredes.md`](./quitar-gotele-alisar-paredes.md) |
+| 7 | `renovacion-cocina-sin-obra` | `live` | `approved` | [`renovacion-cocina-sin-obra.md`](./renovacion-cocina-sin-obra.md) |
+| 8 | `instalacion-parquet-laminado` | `live` | `approved` | [`instalacion-parquet-laminado.md`](./instalacion-parquet-laminado.md) |
+| 9 | `instalacion-suelo-vinilico` | `live` | `approved` | [`instalacion-suelo-vinilico.md`](./instalacion-suelo-vinilico.md) |
+| 10 | `instalacion-puertas-interiores` | `live` | `approved` | [`instalacion-puertas-interiores.md`](./instalacion-puertas-interiores.md) |
+| 11 | `rehabilitacion-fachadas` | `live` | `approved` | [`rehabilitacion-fachadas.md`](./rehabilitacion-fachadas.md) |
+| 12 | `instalacion-armarios-empotrados` | `live` | `approved` | [`instalacion-armarios-empotrados.md`](./instalacion-armarios-empotrados.md) |
+| 13 | `acuchillado-barnizado-parquet` | `live` | `approved` | [`acuchillado-barnizado-parquet.md`](./acuchillado-barnizado-parquet.md) |
+| 14 | `instalacion-encimeras` | `live` | `approved` | [`instalacion-encimeras.md`](./instalacion-encimeras.md) |
+| 15 | `instalacion-mamparas` | `live` | `approved` | [`instalacion-mamparas.md`](./instalacion-mamparas.md) |
+| 17 | `instalacion-falsos-techos` | `live` | `approved` | [`instalacion-falsos-techos.md`](./instalacion-falsos-techos.md) |
+| 18 | `division-espacios-pladur` | `live` | `approved` | [`division-espacios-pladur.md`](./division-espacios-pladur.md) |
+| 19 | `apertura-cocinas-al-salon` | `live` | `approved` | [`apertura-cocinas-al-salon.md`](./apertura-cocinas-al-salon.md) |
+| 21 | `reparacion-humedades` | `live` | `approved` | [`reparacion-humedades.md`](./reparacion-humedades.md) |
+| 23 | `reparacion-danos-por-agua` | `live` | `approved` | [`reparacion-danos-por-agua.md`](./reparacion-danos-por-agua.md) |
+| 24 | `moho-y-condensacion` | `live` | `approved` | [`moho-y-condensacion.md`](./moho-y-condensacion.md) |
+| 25 | `insonorizacion-viviendas` | `live` | `approved` | [`insonorizacion-viviendas.md`](./insonorizacion-viviendas.md) |
+| 26 | `reparacion-techos-tras-filtraciones` | `live` | `approved` | [`reparacion-techos-tras-filtraciones.md`](./reparacion-techos-tras-filtraciones.md) |
+| 28 | `puesta-a-punto-viviendas` | `live` | `approved` | [`puesta-a-punto-viviendas.md`](./puesta-a-punto-viviendas.md) |
+| 29 | `adaptacion-viviendas-accesibilidad` | `live` | `approved` | [`adaptacion-viviendas-accesibilidad.md`](./adaptacion-viviendas-accesibilidad.md) |
+| 30 | `servicios-para-administradores-fincas` | `live` | `approved` | [`servicios-para-administradores-fincas.md`](./servicios-para-administradores-fincas.md) |
+| 32 | `reformas-pisos-para-alquilar` | `live` | `approved` | [`reformas-pisos-para-alquilar.md`](./reformas-pisos-para-alquilar.md) |
+| 33 | `reformas-viviendas-para-vender` | `live` | `approved` | [`reformas-viviendas-para-vender.md`](./reformas-viviendas-para-vender.md) |
+| 34 | `adecuacion-locales-nuevos-inquilinos` | `live` | `approved` | [`adecuacion-locales-nuevos-inquilinos.md`](./adecuacion-locales-nuevos-inquilinos.md) |
+| 35 | `reparacion-desperfectos-fin-alquiler` | `live` | `approved` | [`reparacion-desperfectos-fin-alquiler.md`](./reparacion-desperfectos-fin-alquiler.md) |
+| 36 | `vivienda-fria-aislamiento` | `live` | `approved` | [`vivienda-fria-aislamiento.md`](./vivienda-fria-aislamiento.md) |
+| 39 | `obra-en-vivienda-habitada` | `live` | `approved` | [`obra-en-vivienda-habitada.md`](./obra-en-vivienda-habitada.md) |
+| 40 | `reformas-vivienda-heredada` | `live` | `approved` | [`reformas-vivienda-heredada.md`](./reformas-vivienda-heredada.md) |
+| 41 | `reformas-segunda-residencia` | `live` | `approved` | [`reformas-segunda-residencia.md`](./reformas-segunda-residencia.md) |
+
+Merge `#16` `#20` `#22` `#27` `#31` `#37` `#38` — без URL и без опросника. Все 30 publishable product-опросники `live` вместе с product; CTA из заявки с `productId`.
 
 ---
 
@@ -169,6 +208,22 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 
 | Дата | Что сделано |
 |------|-------------|
+| 2026-12-22 | **30 product-опросников → `live`** вместе с product pages: CTA «siguiente paso» из заявки по `productId` (не leaf fallback); hub 58 items. Локально; прод после commit/push |
+| 2026-12-21 | Post-código calidad `#21–#35` excepto merge: labels, recorrido con escalón, humedad solo si hay agujeros, anclaje sin doble «no sé»; Questions siguen `approved`; 0 `live` |
+| 2026-12-21 | Product `#21–#35` excepto merge опросники → `draft`: config-driven form; превью `next dev`; без CTA; leaf registry 28; 0 `live` |
+| 2026-12-21 | **Questions: approved** product `#21–#35` excepto merge (Anatoly / R1). Код опросников можно начинать; status остаётся `spec`; `live` вместе с product |
+| 2026-12-21 | Pre-R1 `#21–#35` excepto merge: дубли масштаба, si/no, дыры сути (mancha que vuelve, cuándo el moho, lista multi, fechas); Questions всё ещё `draft`; код не начат |
+| 2026-12-21 | Спеки product `#21–#35` excepto merge: status `spec`, Questions `draft`; код не начат; 0 `live` |
+| 2026-12-21 | Post-código calidad `#5–#19`: handoff oculta preguntas del product; labels sin jerga; zona vinilo/parquet no esconde cocina/baño; `#5` sin cambios de campos; Questions siguen `approved`; 0 `live` |
+| 2026-12-21 | Product `#6–#19` опросники → `draft`: config-driven form + dynamic page; превью `next dev`; без CTA; `#5` dedicated; leaf registry 28; 0 `live` |
+| 2026-12-21 | **Questions: approved** product `#6–#19` (Anatoly / R1). Код опросников можно начинать; status остаётся `spec`; `live` вместе с product |
+| 2026-12-21 | Pre-R1 `#6–#19`: сверка с лендингами и каноном; закрыты дыры объёма, дубли и si/no; Questions всё ещё `draft` |
+| 2026-12-21 | Спеки product `#6–#19` (Actuaciones, без merge): status `spec`, Questions `draft`; код после R1 |
+| 2026-12-21 | `#5` опросник `cambio-banera-por-ducha` → `draft`: page + form + body; превью `next dev`; без CTA; `live` вместе с product |
+| 2026-12-21 | **Questions: approved** `#5` `cambio-banera-por-ducha` (Anatoly / R1). Код опросника можно начинать; `live` вместе с product |
+| 2026-12-21 | Pre-R1 `#5` `cambio-banera-por-ducha`: убран `objetivoUso`; `alcanceBano` только frontera; `alicatadoZona` + suelo; Questions всё ещё `draft` |
+| 2026-12-21 | Спека product `#5` `cambio-banera-por-ducha`: status `spec`, Questions `draft`; не копия leaf baños |
+| 2026-12-07 | Product Layer: зафиксирован стык product-kind alcance (PLAN product-landings §5.8); leaf-матрица без изменений; открыто в §6 |
 | 2026-12-06 | **Все 28 leaf → `live`:** registry + contact CTA (email/Telegram/WA) по `service`; generic `buildAlcanceContact*`; docs/README/матрица sync |
 | 2026-11-17 | Папка `docs/alcance-proyecto/`; montaje ops из `docs/comercial/` |
 | 2026-11-17 | Создан план; montaje `live` |
@@ -208,5 +263,8 @@ Ops Irina: [`ops-irina.md`](./ops-irina.md).
 | Язык | ✅ ES only v1 |
 | CRM id | ✅ нет в v1 |
 | Cocinas «solo muebles» → montaje? | ⏳ см. спеку cocinas; v1 отдельные URL |
+| Product alcance (≤30 configs) | ✅ 30 опросников `live` Questions `approved`; CTA с `productId` |
+| API: leaf vs product | ✅ один `POST /api/alcance`; resolve slug → kind; notify несёт productId/scopeId + label |
+| Contact `service` vs product | ✅ scalar `service` не становится массивом; multi → `relatedServices[]` отдельно (product PLAN §5.9) |
 
 Когда закрываете фазу — обновите чеклист, матрицу §1 и строку в §5.

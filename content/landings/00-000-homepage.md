@@ -56,7 +56,7 @@ image: "/images/reformas-barcelona-salon-hero.webp"
     *   Carpintería, pladur y pintura decorativa
     *   Aislamiento térmico y acústico
 
-#### **4. Reformas comerciales y de oficinas (retail, clínicas, restaurantes)**
+#### **4. Servicios para empresas (oficinas, retail, clínicas, restaurantes)**
 *   **Descripción:** Un espacio de trabajo funcional o un local atractivo son clave para tu éxito. Realizamos **reformas de oficinas y locales comerciales** que no solo renuevan la estética, sino que mejoran la productividad y la experiencia de tus clientes, cumpliendo siempre la **normativa vigente**.
 *   **Lista de servicios:**
     *   Reformas de oficinas y locales

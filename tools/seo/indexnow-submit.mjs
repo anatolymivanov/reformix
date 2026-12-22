@@ -89,6 +89,7 @@ async function main() {
   if (urls.length > 0) {
     console.log(`explicit URLs: ${urls.length}`)
   } else if (opts.fromSitemap) {
+    console.log(`Fetching live sitemaps from ${origin} (IPv4, timeout)…`)
     const mapped = await urlsFromLiveSitemaps({ origin })
     urls = mapped.urls
     console.log(

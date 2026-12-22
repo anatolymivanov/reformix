@@ -25,6 +25,7 @@ export const CARPINTERIA_SERVICE_META: AlcanceServiceMeta = {
   slug: CARPINTERIA_SLUG,
   label: CARPINTERIA_SERVICE_LABEL,
   path: `/alcance-proyecto/${CARPINTERIA_SLUG}`,
+  kind: 'leaf',
 };
 
 export type CarpinteriaTrabajoTipo =

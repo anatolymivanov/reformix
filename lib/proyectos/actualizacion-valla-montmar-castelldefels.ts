@@ -160,7 +160,7 @@ export const project: Project = {
     {
       question: '¿Hacéis este tipo de obra en Montmar y en Castelldefels?',
       answer:
-        'Sí. Este caso es en Montmar y trabajamos en el resto de Castelldefels. Con fotos de la valla actual y los metros de frente aproximados ya podemos orientarte.',
+        'Sí. Trabajamos en Montmar y en el resto de Castelldefels. Con fotos de la valla actual y los metros de frente aproximados ya podemos orientarte.',
     },
     {
       question: '¿Se puede combinar con otras mejoras exteriores?',

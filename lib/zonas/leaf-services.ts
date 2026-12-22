@@ -152,7 +152,7 @@ export const CATEGORY_HUB_SLUGS = [
   'reformas-integrales',
   'reformas-por-estancia',
   'servicios-tecnicos',
-  'reformas-comerciales',
+  'servicios-para-empresas',
 ] as const;
 
 const BY_SLUG = new Map(LEAF_SERVICES.map((s) => [s.slug, s]));
@@ -181,7 +181,7 @@ export const LEAF_SERVICE_GROUP_LABELS: Record<LeafServiceGroupId, string> = {
   estancia: 'Reformas por estancia',
   tecnicos: 'Servicios técnicos',
   montaje: 'Montaje',
-  comerciales: 'Reformas comerciales',
+  comerciales: 'Servicios para empresas',
 };
 
 export function getLeafServiceBySlug(slug: string): LeafService | undefined {

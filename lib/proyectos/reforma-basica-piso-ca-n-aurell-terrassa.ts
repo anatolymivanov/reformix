@@ -195,7 +195,7 @@ export const project: Project = {
     {
       question: '¿Hacéis reformas de pisos en Ca n\'Aurell y en el resto de Terrassa?',
       answer:
-        'Sí. Este caso es en Ca n\'Aurell y trabajamos en el resto de Terrassa. Con fotos de cada estancia y la planta aproximada ya podemos orientarte.',
+        'Sí. Trabajamos en Ca n\'Aurell y en el resto de Terrassa. Con fotos de cada estancia y la planta aproximada ya podemos orientarte.',
     },
     {
       question: '¿Se pueden reformar solo el baño y la cocina?',

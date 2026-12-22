@@ -10,6 +10,7 @@ import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } fr
 import Image from "next/image";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   WrenchScrewdriverIcon,
   ShieldCheckIcon,
@@ -459,6 +460,7 @@ export default async function FontaneriaPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="fontaneria" />
       <ServiceGeoFooter leafServiceSlug="fontaneria" />
       <CTA
         title="¿Listo para Ganar en Tranquilidad y Confort?"

@@ -25,6 +25,7 @@ export const PINTURA_SERVICE_META: AlcanceServiceMeta = {
   slug: PINTURA_SLUG,
   label: PINTURA_SERVICE_LABEL,
   path: `/alcance-proyecto/${PINTURA_SLUG}`,
+  kind: 'leaf',
 };
 
 export type PinturaAlcanceTipo =

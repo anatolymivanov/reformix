@@ -1,0 +1,65 @@
+[
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/antes-01-cesped-piscina.webp",
+    "file": "antes-01-cesped-piscina.webp",
+    "phase": "antes",
+    "title": "antes 01 cesped piscina",
+    "source": "20261220/jardin/IMG-20230402-WA0005.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/proceso-01-patio-obra.webp",
+    "file": "proceso-01-patio-obra.webp",
+    "phase": "proceso",
+    "title": "proceso 01 patio obra",
+    "source": "20261220/jardin/IMG_20230517_201630.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/proceso-02-malla-solera.webp",
+    "file": "proceso-02-malla-solera.webp",
+    "phase": "proceso",
+    "title": "proceso 02 malla solera",
+    "source": "20261220/jardin/IMG_20230519_211429.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/proceso-03-solera.webp",
+    "file": "proceso-03-solera.webp",
+    "phase": "proceso",
+    "title": "proceso 03 solera",
+    "source": "20261220/jardin/IMG_20230524_205330.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/proceso-04-base-piscina.webp",
+    "file": "proceso-04-base-piscina.webp",
+    "phase": "proceso",
+    "title": "proceso 04 base piscina",
+    "source": "20261220/jardin/IMG_20230529_214255.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/proceso-05-muro-escalones.webp",
+    "file": "proceso-05-muro-escalones.webp",
+    "phase": "proceso",
+    "title": "proceso 05 muro escalones",
+    "source": "20261220/jardin/IMG_20230531_191335.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/despues-01-gres-alrededor.webp",
+    "file": "despues-01-gres-alrededor.webp",
+    "phase": "despues",
+    "title": "despues 01 gres alrededor",
+    "source": "20261220/jardin/IMG_20230531_211500.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/despues-02-piscina-remate.webp",
+    "file": "despues-02-piscina-remate.webp",
+    "phase": "despues",
+    "title": "despues 02 piscina remate",
+    "source": "20261220/jardin/IMG_20230603_213347.jpg"
+  },
+  {
+    "src": "/images/proyectos/pavimento-entorno-piscina-castelldefels/despues-03-entorno-piscina.webp",
+    "file": "despues-03-entorno-piscina.webp",
+    "phase": "despues",
+    "title": "despues 03 entorno piscina",
+    "source": "20261220/jardin/IMG_20230606_211830.jpg"
+  }
+]

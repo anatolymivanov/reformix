@@ -8,6 +8,9 @@ export const PROJECTS_PAGE_SIZE = 6;
 /** Homepage ProjectsTeaser — keep the first viewport light; full catalog lives on /proyectos. */
 export const HOME_FEATURED_LIMIT = 3;
 
+/** Project landing “Más proyectos” — one teaser row; the rest stays on /proyectos. */
+export const PROJECT_SIBLING_LIMIT = 3;
+
 /** Core service area for homepage proof (brand + Vallès HQ). */
 export const HOME_PRIORITY_MUNICIPIOS = ['barcelona', 'sabadell'] as const;
 
@@ -280,6 +283,60 @@ function homeFeaturedScore(
   }
 
   return score;
+}
+
+function relatedProjectScore(
+  current: DiversifyProject,
+  candidate: DiversifyProject,
+  picked: readonly DiversifyProject[],
+  newestRank: number,
+): number {
+  const currentServices = new Set(current.serviceSlugs);
+  const currentType = primaryFilterId(current.serviceSlugs);
+  const candidateType = primaryFilterId(candidate.serviceSlugs);
+  const shared = candidate.serviceSlugs.filter((slug) => currentServices.has(slug)).length;
+
+  let score = -newestRank * 0.25;
+  score += shared * 12;
+  if (candidate.municipioSlug === current.municipioSlug) score += 10;
+  if (currentType && candidateType === currentType) score += 8;
+  if (picked.some((p) => p.municipioSlug === candidate.municipioSlug)) score -= 3;
+  if (picked.some((p) => primaryFilterId(p.serviceSlugs) === candidateType)) score -= 4;
+  return score;
+}
+
+/**
+ * Sibling teaser for /proyectos/[slug]: prefer same work and municipio,
+ * then fill with recent cases. Never returns the current project.
+ */
+export function selectRelatedProjects<T extends DiversifyProject>(
+  current: DiversifyProject,
+  projects: readonly T[],
+  limit: number = PROJECT_SIBLING_LIMIT,
+): T[] {
+  if (limit <= 0) return [];
+  const others = orderProjectsForIndex(projects.filter((p) => p.slug !== current.slug));
+  if (others.length <= limit) return others;
+
+  const remaining = [...others];
+  const picked: T[] = [];
+
+  while (picked.length < limit && remaining.length > 0) {
+    let bestIdx = 0;
+    let bestScore = Number.NEGATIVE_INFINITY;
+
+    for (let i = 0; i < remaining.length; i += 1) {
+      const score = relatedProjectScore(current, remaining[i]!, picked, i);
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+
+    picked.push(remaining.splice(bestIdx, 1)[0]!);
+  }
+
+  return picked;
 }
 
 /**

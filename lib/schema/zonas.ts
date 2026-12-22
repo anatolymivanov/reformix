@@ -146,12 +146,12 @@ export function buildGeoServiceJsonLd(input: {
       description,
       serviceType: input.serviceLabel,
       url: pageUrl,
-      inLanguage: 'es-ES',
       provider: providerLocalBusinessRef(),
       areaServed: areaServedForGeoPage(input.cityName),
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': pageUrl,
+        inLanguage: 'es-ES',
       },
     },
   ]

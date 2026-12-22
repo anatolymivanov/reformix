@@ -3,6 +3,16 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
 import MarkdownContent from "@/app/components/content/MarkdownContent";
+import {
+  ProductPage,
+  productPageMetadata,
+} from "@/lib/product-landings/product-page";
+import { getProductPageCopy } from "@/lib/product-landings/product-copy";
+import {
+  canRenderProductPage,
+  getProductBySlug,
+  listPublishableProducts,
+} from "@/lib/product-landings/registry";
 
 // Generate static params for all content files
 export async function generateStaticParams() {
@@ -24,11 +34,20 @@ export async function generateStaticParams() {
       return { slug: file.slug };
     });
 
-  return params;
+  const productParams = listPublishableProducts()
+    .filter((entry) => entry.slug !== 'cambio-banera-por-ducha')
+    .map((entry) => ({ slug: entry.slug }));
+
+  return [...params, ...productParams];
 }
 
 // Generate metadata for each page
 export async function generateMetadata({ params }: any): Promise<Metadata> {
+  const product = getProductBySlug(params.slug);
+  if (product && getProductPageCopy(product.productId)) {
+    return productPageMetadata(product.productId);
+  }
+
   const contentFiles = getAllContentFiles();
   const contentFile = contentFiles.find(file => {
     const parsed = parseContentFileName(file.slug);
@@ -65,6 +84,12 @@ export async function generateMetadata({ params }: any): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: any) {
+  const product = getProductBySlug(params.slug);
+  if (product && getProductPageCopy(product.productId)) {
+    if (!canRenderProductPage(product)) notFound();
+    return <ProductPage productId={product.productId} />;
+  }
+
   const contentFiles = getAllContentFiles();
   const contentFile = contentFiles.find(file => {
     const parsed = parseContentFileName(file.slug);

@@ -17,6 +17,8 @@ interface HeroProps {
   backgroundImage?: string;
   imageAlt?: string;
   overlayOpacity?: 'default' | 'strong' | 'stronger'; // Control overlay darkness
+  /** Match the next section: white (default) or brand-primary About. */
+  dividerFill?: 'white' | 'primary';
 }
 
 export default function Hero({
@@ -29,6 +31,7 @@ export default function Hero({
   backgroundImage,
   imageAlt,
   overlayOpacity = 'default',
+  dividerFill = 'white',
 }: HeroProps) {
   // Keep prepositions (de, en) and conjunction (y) with following words
   const processTitle = (text: string) => {
@@ -150,7 +153,10 @@ export default function Hero({
           preserveAspectRatio="none"
           className="relative block w-[calc(100%+1.3px)] h-[57px]"
         >
-          <path d="M0,0 L0,120 L1200,120 Z" className="fill-white" />
+          <path
+            d="M0,0 L0,120 L1200,120 Z"
+            className={dividerFill === 'primary' ? 'fill-brand-primary' : 'fill-white'}
+          />
         </svg>
       </div>
     </section>

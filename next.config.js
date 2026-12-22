@@ -150,6 +150,21 @@ const nextConfig = {
       },
       // Legacy slug variants -> current slugs
       {
+        source: '/reformas-comerciales',
+        destination: '/servicios-para-empresas',
+        permanent: true,
+      },
+      {
+        source: '/reformas-comerciales/',
+        destination: '/servicios-para-empresas',
+        permanent: true,
+      },
+      {
+        source: '/sitemap-reformas-comerciales.xml',
+        destination: '/sitemap-servicios-para-empresas.xml',
+        permanent: true,
+      },
+      {
         source: '/reformas-de-cocinas',
         destination: '/reformas-cocinas',
         permanent: true,

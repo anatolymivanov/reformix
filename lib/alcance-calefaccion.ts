@@ -25,6 +25,7 @@ export const CALEFACCION_SERVICE_META: AlcanceServiceMeta = {
   slug: CALEFACCION_SLUG,
   label: CALEFACCION_SERVICE_LABEL,
   path: `/alcance-proyecto/${CALEFACCION_SLUG}`,
+  kind: 'leaf',
 };
 
 export type CalefaccionSistema =

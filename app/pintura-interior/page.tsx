@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   PaintBrushIcon,
   ShieldCheckIcon,
@@ -329,6 +330,7 @@ export default async function PinturaInteriorPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="pintura-interior" />
       <ServiceGeoFooter leafServiceSlug="pintura-interior" />
       <CTA
         title="¿Listo para el Toque Final de tu Reforma?"

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       'rehabilitación fachada ejemplos',
       'casos reforma Sabadell',
     ],
-    image: '/images/rehabilitacion-integral-de-casas-en-barcelona.webp',
+    image: '/images/proyectos-hero.webp',
   }),
 };
 
@@ -48,8 +48,8 @@ export default function ProyectosIndexPage() {
         titleLines={['Proyectos realizados', 'en Barcelona y Vallès Occidental']}
         subtitle="Informes de obra con el reto, el proceso y el resultado. Transparencia real para decidir tu reforma con tranquilidad."
         primaryCTA={{ text: 'Pedir presupuesto', href: '/contacto' }}
-        backgroundImage="/images/rehabilitacion-integral-de-casas-en-barcelona.webp"
-        imageAlt="Proyectos de reforma y rehabilitación realizados por Reformix en Barcelona y Vallès Occidental"
+        backgroundImage="/images/proyectos-hero.webp"
+        imageAlt="Salón reformado con balcones y suelo de madera, resultado de reforma en Barcelona"
       />
 
       <section className="py-14 md:py-20 bg-white">

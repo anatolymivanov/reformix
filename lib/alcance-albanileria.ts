@@ -25,6 +25,7 @@ export const ALBANILERIA_SERVICE_META: AlcanceServiceMeta = {
   slug: ALBANILERIA_SLUG,
   label: ALBANILERIA_SERVICE_LABEL,
   path: `/alcance-proyecto/${ALBANILERIA_SLUG}`,
+  kind: 'leaf',
 };
 
 export type AlbanileriaTrabajoTipo =

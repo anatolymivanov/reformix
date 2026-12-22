@@ -121,7 +121,7 @@ export default function PrivacyPolicyPage() {
             El responsable del tratamiento de tus datos personales es:
           </p>
           <ul>
-            <li><strong>Titular:</strong> Irina Smirniakova</li>
+            <li><strong>Titular:</strong> Irina Smirniakova Balashova</li>
             <li><strong>NIF/DNI:</strong> 61389859F</li>
             <li><strong>Forma jurídica:</strong> Autónoma (Empresario Individual)</li>
             <li><strong>Marca comercial:</strong> Reformix Barcelona</li>
@@ -206,7 +206,7 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li><strong>Email:</strong> <BrandEmail className="text-brand-accent hover:underline" /></li>
             <li><strong>Dirección:</strong> Carrer de Concepción Arenal, 100, 08204 Sabadell, Barcelona, España</li>
-            <li><strong>Titular:</strong> Irina Smirniakova (DNI: 61389859F)</li>
+            <li><strong>Titular:</strong> Irina Smirniakova Balashova (DNI: 61389859F)</li>
           </ul>
         </section>
       </div>

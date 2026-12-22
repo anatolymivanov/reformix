@@ -24,6 +24,13 @@
 
 Индекс: [`/alcance-proyecto/`](https://www.reformix.barcelona/alcance-proyecto/).
 
+### Product (30 / 30 live)
+
+Спека `#5`: [`cambio-banera-por-ducha.md`](./cambio-banera-por-ducha.md) · status `live` · Questions `approved` (2026-12-21).  
+Actuaciones `#6–#19` (sin merge): опросники `live`, Questions `approved` (2026-12-21).  
+Problemas / Situaciones `#21–#35` excepto merge + wave2 `#36` `#39` `#40` `#41`: опросники `live`, Questions `approved`. Матрица: [`PLAN.md`](./PLAN.md) §1b.  
+CTA из заявки: лид с `productId` → product alcance, без подмены leaf.
+
 ## Код
 
 | Слой | Где |
@@ -35,7 +42,7 @@
 | Pages | `app/alcance-proyecto/{slug}/` + hub |
 | SEO / OG | `lib/alcance-metadata.ts` · copy `alcance-seo-copy.ts` · OG = montaje jpg |
 | API | `POST /api/alcance` (`payload.service`) |
-| CTA из заявки | все 28 leaf (`live`) через `hasLiveAlcanceQuestionnaire` |
+| CTA из заявки | 28 leaf + 30 product (`live`) через `hasLiveAlcanceQuestionnaire` / `getLiveLeadAlcance` |
 
 ## Как вести
 

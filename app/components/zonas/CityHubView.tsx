@@ -19,6 +19,7 @@ import ProjectsTeaser from '@/app/components/blocks/ProjectsTeaser';
 import SmartLink from '@/app/components/common/SmartLink';
 import { cardGridColsClass } from '@/app/components/zonas/cardGridCols';
 import DistrictsSection from '@/app/components/zonas/DistrictsSection';
+import CityFeaturedProducts from '@/app/components/product-landings/CityFeaturedProducts';
 import type {
   HubPageModel,
   LeafServiceGroupId,
@@ -30,6 +31,7 @@ import {
   LEAF_SERVICE_GROUP_ORDER,
   MIN_PROYECTOS_SECTION,
   entityDisplayName,
+  getCityHubHero,
   groupHubServicesForDisplay,
 } from '@/lib/zonas';
 import { hubProjectsSubtitle, hubTrustFeatures } from '@/lib/zonas/geo-ui-copy';
@@ -114,6 +116,7 @@ export default function CityHubView({ model }: Props) {
     comarca: city.comarca,
   };
   const faqItems = hubFaqItems(copyCity);
+  const hero = getCityHubHero(city.slug, city.name);
 
   // Montaje folds into técnicos on hub (Header parity) — no standalone H3;
   // append last inside técnicos, same as the nav submenu.
@@ -147,8 +150,8 @@ export default function CityHubView({ model }: Props) {
         subtitle={hubHeroSubtitle(copyCity)}
         primaryCTA={{ text: 'Solicitar presupuesto', href: contactHref }}
         secondaryCTA={{ text: 'Ver zonas de servicio', href: '/zonas' }}
-        backgroundImage="/images/reformas-barcelona-salon-hero.webp"
-        imageAlt={`Reformas en ${city.name}`}
+        backgroundImage={hero.src}
+        imageAlt={hero.alt}
         overlayOpacity="strong"
       />
 
@@ -219,6 +222,8 @@ export default function CityHubView({ model }: Props) {
           </div>
         </div>
       </section>
+
+      <CityFeaturedProducts citySlug={city.slug} cityName={city.name} />
 
       {districts && (
         <DistrictsSection

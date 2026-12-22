@@ -19,6 +19,7 @@ describe('resolveAlcanceServiceMeta', () => {
       resolved.meta.path,
       '/alcance-proyecto/montaje-muebles-cocinas',
     );
+    assert.equal(resolved.meta.kind, 'leaf');
   });
 
   it('resolves known wave-1 slugs from registry', () => {
@@ -33,6 +34,19 @@ describe('resolveAlcanceServiceMeta', () => {
     const bad = resolveAlcanceServiceMeta('no-existe');
     assert.equal(bad.ok, false);
   });
+
+  it('resolves live product questionnaire outside next dev', () => {
+    const product = resolveAlcanceServiceMeta('cambio-banera-por-ducha');
+    assert.equal(product.ok, true);
+    if (!product.ok) return;
+    assert.equal(product.meta.kind, 'product');
+    assert.equal(product.meta.productId, 'cambio-banera-por-ducha');
+    assert.equal(product.meta.scopeId, 'cambio-banera-por-ducha');
+    assert.equal(
+      product.meta.path,
+      '/alcance-proyecto/cambio-banera-por-ducha',
+    );
+  });
 });
 
 describe('isAlcanceBodyImplemented', () => {
@@ -41,6 +55,17 @@ describe('isAlcanceBodyImplemented', () => {
     assert.equal(isAlcanceBodyImplemented('fontaneria'), true);
     assert.equal(isAlcanceBodyImplemented('hoteles-alojamientos'), true);
     assert.equal(isAlcanceBodyImplemented('no-existe'), false);
+  });
+
+  it('wires the first product questionnaire body', () => {
+    assert.equal(isAlcanceBodyImplemented('cambio-banera-por-ducha'), true);
+  });
+
+  it('wires Actuaciones product questionnaire bodies', () => {
+    assert.equal(isAlcanceBodyImplemented('quitar-gotele-alisar-paredes'), true);
+    assert.equal(isAlcanceBodyImplemented('apertura-cocinas-al-salon'), true);
+    assert.equal(isAlcanceBodyImplemented('reparacion-humedades'), true);
+    assert.equal(isAlcanceBodyImplemented('reformas-pisos-para-alquilar'), true);
   });
 });
 

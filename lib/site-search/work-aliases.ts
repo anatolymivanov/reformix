@@ -1,0 +1,187 @@
+/**
+ * Extra Spanish and Catalan search aliases for works.
+ * Merged with ALCANCE_HUB_META; keeps questionnaire blurbs unchanged.
+ * Bare “terrassa” stays a city name; terrace work uses terrasses / balco.
+ */
+
+export const WORK_SEARCH_ALIASES: Record<string, readonly string[]> = {
+  'reformas-integrales-pisos': [
+    'reforma integral',
+    'reformes integrals',
+    'pis sencer',
+    'reforma completa',
+  ],
+  'rehabilitacion-casas': [
+    'rehabilitacio',
+    'casa unifamiliar',
+    'xalet',
+    'casa',
+  ],
+  'interiorismo-colaboracion': ['interiorisme', 'estudi', 'arquitecte'],
+  'rehabilitacion-fachadas': ['facana', 'fachada', 'rehabilitar facana'],
+  'reformas-banos': [
+    'bany',
+    'banys',
+    'reforma bany',
+    'inodor',
+    'wc',
+  ],
+  'cambio-banera-por-ducha': [
+    'banyera',
+    'dutxa',
+    'plat de dutxa',
+    'canviar banyera',
+    'canviar la banyera',
+  ],
+  'instalacion-mamparas': ['mampara', 'mampares', 'vidre dutxa'],
+  'adaptacion-viviendas-accesibilidad': [
+    'accessibilitat',
+    'mobilitat',
+    'bany adaptat',
+    'barres',
+  ],
+  'reformas-cocinas': ['cuina', 'cuines', 'reforma cuina'],
+  'renovacion-cocina-sin-obra': [
+    'cuina sense obra',
+    'fronts',
+    'mobles cuina',
+  ],
+  'instalacion-encimeras': ['taulell', 'taulells', 'encimera'],
+  'montaje-muebles-cocinas': ['muntatge', 'muntar mobles', 'kit cuina', 'ikea'],
+  'apertura-cocinas-al-salon': [
+    'cuina oberta',
+    'obrir cuina',
+    'envà cuina',
+  ],
+  alicatado: ['enrajolat', 'rajoles', 'alicatat', 'paviment', 'gres'],
+  'instalacion-parquet-laminado': ['parquet', 'laminat', 'terra laminat'],
+  'instalacion-suelo-vinilico': ['vinil', 'terra vinilic', 'spc'],
+  'acuchillado-barnizado-parquet': [
+    'polir parquet',
+    'envernissat',
+    'acutxillat',
+  ],
+  pladur: ['pladur', 'cartro guix', 'guix laminat'],
+  'instalacion-falsos-techos': ['fals sostre', 'sostres', 'cel ras'],
+  'division-espacios-pladur': ['enva', 'envans', 'dividir', 'separar espais'],
+  fontaneria: [
+    'lampisteria',
+    'lampista',
+    'canonades',
+    'aixeta',
+    'fuita',
+    'fontanero',
+  ],
+  impermeabilizaciones: [
+    'filtracio',
+    'goteres',
+    'impermeabilitzar',
+    'filtraciones',
+  ],
+  'reformas-terrazas-balcones': [
+    'terraza',
+    'terrazas',
+    'terrasses',
+    'balco',
+    'balcons',
+    'balcon',
+  ],
+  'reparacion-humedades': ['humitat', 'humitats', 'paret mullada'],
+  'reparacion-danos-por-agua': ['danys aigua', 'inundacio', 'seguro agua'],
+  'moho-y-condensacion': ['floridura', 'condensacio', 'moho'],
+  'reparacion-techos-tras-filtraciones': [
+    'sostre mullat',
+    'techo filtracion',
+  ],
+  'aislamiento-termico-acustico': [
+    'aillament',
+    'soroll',
+    'fred',
+    'sate',
+    'aislamiento',
+  ],
+  'insonorizacion-viviendas': [
+    'insonoritzar',
+    'insonoritzacio',
+    'soroll veins',
+  ],
+  'vivienda-fria-aislamiento': [
+    'vivienda fria',
+    'puentes termicos',
+    'pared fria',
+    'casa fria',
+  ],
+  'obra-en-vivienda-habitada': [
+    'obra habitada',
+    'viviendo en casa',
+    'reforma por fases',
+  ],
+  'reformas-vivienda-heredada': [
+    'piso herencia',
+    'vivienda heredada',
+    'piso de los padres',
+  ],
+  'reformas-segunda-residencia': [
+    'segunda residencia',
+    'segunda vivienda',
+    'fin de semana',
+  ],
+  'pintura-interior': ['pintura', 'pintar', 'pintor'],
+  'instalacion-papel-pintado': ['paper pintat', 'paper', 'mural'],
+  'quitar-gotele-alisar-paredes': ['gotele', 'gotelé', 'allisar', 'enlluit'],
+  electricidad: [
+    'electricitat',
+    'electricista',
+    'llum',
+    'endolls',
+    'quadre',
+  ],
+  'calefaccion-climatizacion': [
+    'calefaccio',
+    'aire condicionat',
+    'radiadors',
+    'clima',
+    'aire acondicionado',
+  ],
+  ventanas: ['finestres', 'finestra', 'alumini', 'tancaments', 'ventanas'],
+  carpinteria: ['fusteria', 'fuster', 'fusta', 'carpintero'],
+  albanileria: ['paleta', 'obra', 'regates', 'albanil'],
+  'instalacion-puertas-interiores': ['portes', 'porta interior', 'puertas'],
+  'instalacion-armarios-empotrados': [
+    'armari',
+    'encastat',
+    'vestidor',
+    'armario',
+  ],
+  'reformas-salones': ['salo', 'menjador', 'salon', 'comedor'],
+  'reformas-habitaciones': ['dormitori', 'habitacio', 'dormitorio'],
+  'reformas-recibidores': ['rebedor', 'entrada', 'recibidor'],
+  'puesta-a-punto-viviendas': ['posada a punt', 'lavado de cara'],
+  'reformas-pisos-para-alquilar': ['lloguer', 'llogar', 'alquiler'],
+  'reformas-viviendas-para-vender': ['vendre', 'venda pis', 'vender'],
+  'reparacion-desperfectos-fin-alquiler': [
+    'fianca',
+    'entrega pis',
+    'desperfectes',
+  ],
+  'reformas-oficinas': ['oficina', 'despatx', 'despacho'],
+  'locales-comerciales-retail': ['local', 'botiga', 'tienda'],
+  'restaurantes-bares': ['restaurant', 'bar', 'hostaleria'],
+  'clinicas-centros-sanitarios': ['clinica', 'consulta', 'sanitari'],
+  'gimnasios-centros-deportivos': ['gimnas', 'gym', 'gimnasio'],
+  'hoteles-alojamientos': ['hotel', 'hostal', 'allotjament'],
+  'adecuacion-locales-nuevos-inquilinos': [
+    'nou llogater',
+    'adecuacion local',
+  ],
+  'servicios-para-administradores-fincas': [
+    'administrador',
+    'finques',
+    'comunitat',
+    'fincas',
+  ],
+};
+
+export function listWorkSearchAliases(slug: string): readonly string[] {
+  return WORK_SEARCH_ALIASES[slug] ?? [];
+}

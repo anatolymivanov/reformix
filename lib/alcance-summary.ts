@@ -37,6 +37,7 @@ export const MONTAJE_SERVICE_META: AlcanceServiceMeta = {
   slug: ALCANCE_SLUG,
   label: ALCANCE_SERVICE_LABEL,
   path: `/alcance-proyecto/${ALCANCE_SLUG}`,
+  kind: 'leaf',
 };
 
 export {

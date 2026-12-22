@@ -37,12 +37,12 @@ const PILLAR_HERO_BY_SERVICE: Record<string, { src: string; alt: string }> = {
     alt: 'Reforma de habitaciones',
   },
   'reformas-terrazas-balcones': {
-    src: '/images/reformas-de-terrazas.webp',
-    alt: 'Reforma de terrazas y balcones',
+    src: '/images/reforma-terraza-balcon-hero.webp',
+    alt: 'Balcón reformado con pavimento cerámico y barandilla en Barcelona',
   },
   'reformas-recibidores': {
-    src: '/images/reforma-de-recibidores-en-barcelona.webp',
-    alt: 'Reforma de recibidores',
+    src: '/images/reforma-recibidor-entrada-hero.webp',
+    alt: 'Recibidor reformado con suelo hidráulico y puerta de entrada en Barcelona',
   },
   alicatado: {
     src: '/images/alicatado-y-solados.webp',
@@ -59,8 +59,8 @@ const PILLAR_HERO_BY_SERVICE: Record<string, { src: string; alt: string }> = {
     alt: 'Instalación de papel pintado',
   },
   'aislamiento-termico-acustico': {
-    src: '/images/aislamiento-termico-en-barcelona.webp',
-    alt: 'Aislamiento térmico y acústico',
+    src: '/images/aislamiento-termico-acustico-hero.webp',
+    alt: 'Trasdosado de aislamiento con lana mineral y placa de yeso en vivienda',
   },
   fontaneria: { src: '/images/fontaneria-en-barcelona.webp', alt: 'Fontanería en Barcelona' },
   electricidad: {
@@ -72,8 +72,8 @@ const PILLAR_HERO_BY_SERVICE: Record<string, { src: string; alt: string }> = {
     alt: 'Calefacción y climatización en Barcelona',
   },
   carpinteria: {
-    src: '/images/carpinteria-en-barcelona.webp',
-    alt: 'Carpintería',
+    src: '/images/carpinteria-puertas-armarios-hero.webp',
+    alt: 'Puerta de madera y armario empotrado en una vivienda de Barcelona',
   },
   albanileria: {
     src: '/images/albanileria-en-barcelona.webp',

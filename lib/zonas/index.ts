@@ -31,6 +31,9 @@ export {
 export { cityGeoMeta } from './city-geo-meta';
 export type { CityGeoInput, CityGeoMetaTags } from './city-geo-meta';
 
+export { getCityHubHero } from './city-hub-heroes';
+export type { CityHubHero } from './city-hub-heroes';
+
 export {
   CATEGORY_HUB_SLUGS,
   LEAF_SERVICES,
@@ -117,6 +120,8 @@ export {
   getProyectosForService,
   proyectosForPageSection,
   getServiceAreaGroups,
+  getLandingServiceAreaGroups,
+  getServiceAreaGroupsForLeaf,
 } from './derived';
 export type {
   GeoServicePageModel,

@@ -25,6 +25,7 @@ export const IMPERMEABILIZACIONES_SERVICE_META: AlcanceServiceMeta = {
   slug: IMPERMEABILIZACIONES_SLUG,
   label: IMPERMEABILIZACIONES_SERVICE_LABEL,
   path: `/alcance-proyecto/${IMPERMEABILIZACIONES_SLUG}`,
+  kind: 'leaf',
 };
 
 export type ImpermeabilizacionesZona =

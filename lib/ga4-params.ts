@@ -8,6 +8,7 @@ const NON_SERVICE_SLUGS = new Set([
   'sitemap',
   'api',
   'alcance-proyecto',
+  'buscar',
 ])
 
 /** Click-to-call / WhatsApp outbound channels for GA4 events. */

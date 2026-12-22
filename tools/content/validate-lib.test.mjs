@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import {
   extractLandingMeta,
   extractImagePaths,
+  findInterpolatedImagePaths,
   parseContentFileName,
   validateLandingFile,
   validateCorpusUniqueness,
@@ -74,6 +75,14 @@ image: "/images/bar.jpg"
       '/images/bar.jpg',
       '/images/foo.png',
       '/images/reformas-barcelona-salon-hero.webp',
+    ])
+  })
+
+  it('ignores interpolated template paths and reports them separately', () => {
+    const source = 'src={`/images/proceso-paso-0${index + 1}.webp`}'
+    assert.deepEqual(extractImagePaths(source), [])
+    assert.deepEqual(findInterpolatedImagePaths(source), [
+      '/images/proceso-paso-0${index + 1}.webp',
     ])
   })
 })

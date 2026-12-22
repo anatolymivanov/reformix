@@ -46,7 +46,7 @@ Ops **не** отменяет контентный приоритет (ленд�
 | SEO discovery | **GSC + Bing** + IndexNow | 🟡 GSC вероятно | ✅ + IndexNow Action |
 | SEO hygiene scripts | GSC snapshot/decay, suggest-links | ✅ | ✅ Phase E |
 | Schema | JsonLd helpers | ✅ contracts | ✅ shared `@id` · hubs · ContactPage |
-| Site search | — | ❌ | ⏸ нет каталога |
+| Site search | свой индекс registry | ✅ `/buscar` + шапка | ✅ без SaaS |
 | Auth / DB | — | ❌ | ⏸ нет кабинета |
 | Redis / shared rate limit | CF WAF | ✅ | `limit-api-contact` на `/api/contact` |
 
@@ -95,7 +95,7 @@ Owner-чеклист консолей: [`phase-b-owner.md`](./phase-b-owner.md).
 
 Цель: узнать, что сайт лежит, **до** звонка клиента. Не замена Sentry (ошибки JS) и не CWV.
 
-**Аккаунт:** Free · owner `Irina Smirnyakova` / `reformix.barcelona@gmail.com` · [uptimerobot.com](https://uptimerobot.com/)  
+**Аккаунт:** Free · owner `Irina Smirniakova Balashova` / `reformix.barcelona@gmail.com` · [uptimerobot.com](https://uptimerobot.com/)  
 **Интервал:** 5 min (free). **Алерты:** Email `reformix.barcelona@gmail.com`. Telegram/Slack на Free — paid only → hold.  
 **Dashboard:** https://dashboard.uptimerobot.com/monitors
 
@@ -128,7 +128,7 @@ Owner-чеклист консолей: [`phase-b-owner.md`](./phase-b-owner.md).
 Цель: Cursor/agent не задеплоит broken landing.
 
 - [x] Валидатор landings: frontmatter **или** Metadatos SEO / unique `title`+`description` / required sections (Hero + FAQ) — `tools/content/validate.mjs`
-- [x] Проверка ссылок на `public/**` images из MD + `app/**` heroes
+- [x] Проверка ссылок на `public/**` images из MD + `app/**` heroes (только полные имена файлов; интерполяция `/images/` — ошибка)
 - [x] Workflow `.github/workflows/content-validate.yml`
 - [x] `prebuild` = `npm run content:validate` (deploy gate на Vercel)
 - [ ] Required status check на merge — ⏸ пока private free без Pro (как у RUSO)
@@ -171,7 +171,7 @@ Owner-чеклист консолей: [`phase-b-owner.md`](./phase-b-owner.md).
 | Триггер | Действие |
 |---------|----------|
 | Крутим Meta ads | Meta Pixel (consent-gated) |
-| Большой раздел guías / catalog search нужен | оценить Pagefind / MiniSearch — не раньше |
+| Большой раздел guías | оценить Pagefind / MiniSearch поверх каталожного поиска |
 | Ассетов тысячи / отдельный CDN | R2 |
 | Shared counters / AI API между edge | Upstash Redis **или** CF Rate Limiting на новые paths |
 | Аккаунты / кабинет клиента | один путь DB (Supabase **или** D1) — не оба |
@@ -185,7 +185,7 @@ Owner-чеклист консолей: [`phase-b-owner.md`](./phase-b-owner.md).
 |---|------|-------------|
 | 1 | **PostHog** | Четвёртый analytics-слой; нет product sessions |
 | 2 | **Headless CMS** | Один владелец контента; GitHub+MD достаточно |
-| 3 | **Site search SaaS** | Нет поискового каталога |
+| 3 | **Site search SaaS** | Свой каталожный индекс достаточен; SaaS не нужен |
 | 4 | **Supabase / D1 как платформа** | Нет аккаунтов |
 | 5 | **Upstash Redis** | Сначала CF WAF на contact |
 | 6 | **Unified SEO dashboard** | Сначала snapshots + weekly review |
@@ -230,6 +230,11 @@ Owner-чеклист консолей: [`phase-b-owner.md`](./phase-b-owner.md).
 | 2026-09-12 | **Phase E (код + live):** schema contracts · hubs/ContactPage/legal · `gsc:*` / `seo:suggest-links` · SA `gsc-readonly@plasma-set-321616` added to GSC `sc-domain:reformix.barcelona` · live snapshot `2026-09-12` (31 pages / 588 queries). Canon [`phase-e-owner.md`](./phase-e-owner.md). Next: 2nd weekly snapshot → live decay. |
 | 2026-09-12 | **Phase B close:** Sentry org/project `reformix-barcelona` (EU) · DSN + `SENTRY_*` в Vercel · token `org:ci` · issue `REFORMIX-BARCELONA-1` · prod smoke 404 · prod redeploy. Consent: analytics off → no GA/Clarity; on → `G-960ZDYC95F` + Clarity. dataLayer: `cta_click` → `page_view` → `form_start`. `content:validate` OK. |
 | 2026-11-16 | **Phase B2 UptimeRobot 🟢 live:** Free · Irina / `reformix.barcelona@gmail.com` · monitors home + `/contacto` (5 min, Email) · status page skip · SSL Pro/hold · Telegram integration hold (paid). |
+| 2026-12-21 | **Site search v1:** каталожный индекс registry (leaf / products / zonas / proyectos) · шапка + `/buscar` · SearchAction · без SaaS и без LLM. Pagefind — только если появится раздел guías. |
+| 2026-12-21 | **Site search polish:** короткие имена городов · локальный ranking проектов · alias `wc` / `aire acondicionado` / `precio` · GA4 клики overlay · `/buscar?q=` · combobox · Ctrl+K. |
+| 2026-12-21 | **Site search bilingual:** испанские и каталанские имена городов и работ. `terrassa` остаётся городом; терраса на каталане — `terrasses` / `balcó`. |
+| 2026-12-21 | **Site search typos:** 1 правка на токен от 5 букв (пропуск, лишняя, замена, перестановка). |
+| 2026-12-22 | **Deploy gates:** `content:validate` не принимает интерполированные `/images/`; sanitize product-alcance принимает `Partial`; `next build` — реальный type gate. |
 
 ---
 

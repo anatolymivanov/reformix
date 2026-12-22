@@ -25,6 +25,7 @@ export const FONTANERIA_SERVICE_META: AlcanceServiceMeta = {
   slug: FONTANERIA_SLUG,
   label: FONTANERIA_SERVICE_LABEL,
   path: `/alcance-proyecto/${FONTANERIA_SLUG}`,
+  kind: 'leaf',
 };
 
 export type FontaneriaTrabajoTipo =

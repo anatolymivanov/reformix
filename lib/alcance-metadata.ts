@@ -6,6 +6,7 @@
 import type { Metadata } from 'next';
 import { generateStandardMetadata } from './metadata-utils';
 import { getAlcanceEntry, type AlcanceRegistryEntry } from './alcance-registry';
+import { getProductBySlug } from './product-landings/registry';
 import { DEFAULT_SITE_URL } from './site-url';
 import {
   ALCANCE_OG_IMAGE,
@@ -71,6 +72,25 @@ export function buildAlcanceLeafMetadata(slug: string): Metadata {
     description: buildAlcanceLeafDescription(entry.label),
     path: entry.path,
     keywords: leafKeywords(entry),
+  });
+}
+
+/** Metadata for product `/alcance-proyecto/{slug}` (`noindex`). */
+export function buildAlcanceProductMetadata(slug: string): Metadata {
+  const product = getProductBySlug(slug);
+  if (!product || product.type === 'hub') {
+    throw new Error(`Unknown product alcance slug for metadata: ${slug}`);
+  }
+  const path = `/alcance-proyecto/${product.slug}`;
+  return pageMetadata({
+    title: buildAlcanceLeafTitle(product.label),
+    description: buildAlcanceLeafDescription(product.label),
+    path,
+    keywords: [
+      `cuestionario de obra ${product.label.toLowerCase()}`,
+      `presupuesto ${product.label.toLowerCase()} Barcelona`,
+      'cuestionario de obra Reformix',
+    ],
   });
 }
 

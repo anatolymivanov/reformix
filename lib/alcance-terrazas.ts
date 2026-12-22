@@ -25,6 +25,7 @@ export const TERRAZAS_SERVICE_META: AlcanceServiceMeta = {
   slug: TERRAZAS_SLUG,
   label: TERRAZAS_SERVICE_LABEL,
   path: `/alcance-proyecto/${TERRAZAS_SLUG}`,
+  kind: 'leaf',
 };
 
 export type TerrazasExtra =

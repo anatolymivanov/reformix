@@ -150,8 +150,8 @@ export default async function ReformasRecibidoresPage() {
           text: "Optimiza tu Recibidor",
           href: "/contacto"
         }}
-        backgroundImage="/images/reforma-de-recibidores-en-barcelona.webp"
-        imageAlt="Recibidor moderno y luminoso tras reforma integral"
+        backgroundImage="/images/reforma-recibidor-entrada-hero.webp"
+        imageAlt="Recibidor reformado con suelo hidráulico y puerta de entrada en Barcelona"
       />
       <FeatureGrid
         title=""

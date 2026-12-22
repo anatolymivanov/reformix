@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   ChartBarIcon,
   ShieldCheckIcon,
@@ -152,8 +153,8 @@ export default async function AislamientoTermicoAcusticoPage() {
           text: "Mejora el Confort de tu Hogar",
           href: "/contacto"
         }}
-        backgroundImage="/images/aislamiento-termico-en-barcelona.webp"
-        imageAlt="Instalación de aislamiento térmico y acústico en vivienda"
+        backgroundImage="/images/aislamiento-termico-acustico-hero.webp"
+        imageAlt="Trasdosado de aislamiento con lana mineral y placa de yeso en vivienda"
       />
       <FeatureGrid
         title={
@@ -446,6 +447,7 @@ export default async function AislamientoTermicoAcusticoPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="aislamiento-termico-acustico" />
       <ServiceGeoFooter leafServiceSlug="aislamiento-termico-acustico" />
       <CTA
         title="¿Quieres una casa más confortable y eficiente?"

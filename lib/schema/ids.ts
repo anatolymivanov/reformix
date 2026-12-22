@@ -46,14 +46,13 @@ export function websiteRef(): { '@id': string } {
   return { '@id': schemaWebsiteId() }
 }
 
-/** Provider for Service schemas — points at LocalBusiness entity. */
-export function providerLocalBusinessRef(): Record<string, unknown> {
-  return {
-    '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
-    '@id': schemaLocalBusinessId(),
-    name: BRAND_NAME,
-    url: schemaBaseUrl(),
-  }
+/**
+ * Provider for Service schemas — lean @id only.
+ * Expanding @type/name/url here creates a second incomplete LocalBusiness that
+ * fails Google rich-results validation (missing address) on every spoke/geo page.
+ */
+export function providerLocalBusinessRef(): { '@id': string } {
+  return localBusinessRef()
 }
 
 export function publisherOrgRef(): Record<string, unknown> {

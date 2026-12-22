@@ -324,6 +324,8 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'rehabilitacion-casas',
       'reformas-banos',
       'interiorismo-colaboracion',
+      'alicatado',
+      'albanileria',
     ],
     relationship:
       'Sant Cugat orienta el régimen (comunicación previa frente a licencia) con el asesor municipal de trámites según emplazamiento y tipo de obra. Partimos de ese resultado para documentación y plazos.',
@@ -343,6 +345,8 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'reformas-integrales-pisos',
       'reformas-banos',
       'impermeabilizaciones',
+      'alicatado',
+      'albanileria',
     ],
     relationship:
       'Mezcla de pisos en el núcleo y casas unifamiliares / adosados en urbanizaciones: acceso de obra, residuos y alcance (fachada vs interior) cambian mucho. Lo valoramos en la visita previa.',
@@ -1175,6 +1179,7 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
       'reformas-banos',
       'reformas-integrales-pisos',
       'albanileria',
+      'alicatado',
       'rehabilitacion-casas',
     ],
     relationship:
@@ -1184,5 +1189,181 @@ export const D6_LIGHT_ENTITIES: LocalEntity[] = [
     surfaces: ['hub', 'geo'],
     url: 'https://transparencia.santcugat.cat/directori/punt-verd-de-can-calopa',
     notes: 'Punt Verd del Centre is the other fixed point; Can Calopa is the primary L3 cue for Wave 3.',
+  },
+
+  // —— New municipios with first-party proof ——
+  {
+    id: 'epr-comunicacio-previa-obres',
+    name: "Comunicació prèvia d'obres — Esparreguera",
+    displayName: 'Comunicación previa de obras — Esparreguera',
+    type: 'municipal',
+    citySlug: 'esparreguera',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'montaje-muebles-cocinas',
+      'alicatado',
+    ],
+    relationship:
+      'En Esparreguera, las obras interiores de escasa entidad que no tocan estructura, fachada ni el uso suelen ir por comunicación previa. Si hay redistribución o documentación técnica, el régimen cambia: lo encajamos antes de calendarizar baño y cocina.',
+    source:
+      'https://tramits.esparreguera.cat/Ciutadania/DetallTramit.aspx?IdTramit=32',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+    url: 'https://tramits.esparreguera.cat/Ciutadania/DetallTramit.aspx?IdTramit=32',
+  },
+  {
+    id: 'epr-housing-mixto',
+    name: 'Vivienda en Esparreguera',
+    type: 'housing-stock',
+    citySlug: 'esparreguera',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'montaje-muebles-cocinas',
+      'reformas-integrales-pisos',
+    ],
+    relationship:
+      'Pisos del núcleo y vivienda en el entorno del Baix Llobregat: el acceso de material y el tipo de finca cambian cómo se organiza un baño o una cocina.',
+    source: 'https://www.esparreguera.cat/',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+  },
+  {
+    id: 'pre-comunicacio-previa-obres',
+    name: "Comunicació prèvia d'obres menors — Premià de Mar",
+    displayName: 'Comunicación previa de obras menores — Premià de Mar',
+    type: 'municipal',
+    citySlug: 'premia-de-mar',
+    relatedServices: [
+      'reformas-habitaciones',
+      'pintura-interior',
+      'carpinteria',
+      'reformas-banos',
+    ],
+    relationship:
+      'Premià de Mar distingue licencia de obras menores y comunicación previa. Un cambio de armario, pintura y suelo en una habitación se encaja en el trámite que corresponda antes de empezar.',
+    source: 'https://premiademar.cat/organisme.php?id=169',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+    url: 'https://premiademar.cat/organisme.php?id=169',
+  },
+  {
+    id: 'pre-housing-maresme',
+    name: 'Vivienda en Premià de Mar',
+    type: 'housing-stock',
+    citySlug: 'premia-de-mar',
+    relatedServices: [
+      'reformas-habitaciones',
+      'pintura-interior',
+      'carpinteria',
+      'reformas-integrales-pisos',
+    ],
+    relationship:
+      'Núcleo residencial del Maresme, con pisos de trama y vivienda más abierta hacia el entorno: el portal, los vecinos y el acceso de material marcan una reforma de habitación.',
+    source: 'https://premiademar.cat/',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+  },
+  {
+    id: 'llo-comunicacio-previa-obres',
+    name: "Llicències d'obres menors (comunicació prèvia) — Lloret de Mar",
+    displayName: 'Obras menores y comunicación previa — Lloret de Mar',
+    type: 'municipal',
+    citySlug: 'lloret-de-mar',
+    relatedServices: [
+      'reformas-banos',
+      'alicatado',
+      'fontaneria',
+      'reformas-integrales-pisos',
+    ],
+    relationship:
+      'En Lloret de Mar las obras menores pueden ir por comunicación previa o por licencia, según alcance y presupuesto. Una reforma de baño se encaja en ese régimen municipal antes de picar.',
+    source: 'https://www.lloret.cat/ca/seccions/atencio-ciutadana-oiac/impresos',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.lloret.cat/ca/seccions/atencio-ciutadana-oiac/impresos',
+  },
+  {
+    id: 'llo-housing-costa',
+    name: 'Vivienda en Lloret de Mar',
+    type: 'housing-stock',
+    citySlug: 'lloret-de-mar',
+    relatedServices: [
+      'reformas-banos',
+      'alicatado',
+      'reformas-integrales-pisos',
+      'rehabilitacion-casas',
+    ],
+    relationship:
+      'Pisos de núcleo y vivienda en la costa de la Selva: el acceso, la temporada y el tipo de finca cambian plazos y logística de un baño, más que un bloque compacto del área metropolitana.',
+    source: 'https://www.lloret.cat/',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+  },
+
+  // —— Wave 4 proof-city waste (L3) ——
+  {
+    id: 'epr-deixalleria-can-comelles',
+    name: 'Deixalleria Municipal — Esparreguera',
+    displayName: 'Punto limpio municipal — Esparreguera',
+    type: 'waste-reuse',
+    citySlug: 'esparreguera',
+    relatedServices: [
+      'reformas-banos',
+      'reformas-cocinas',
+      'montaje-muebles-cocinas',
+      'alicatado',
+      'albanileria',
+    ],
+    relationship:
+      'El punto limpio de Can Comelles (c/ Rebló) admite fracciones que no van al contenedor de barrio; el volumen de un baño o una cocina suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no al portal ni al rellano.',
+    source: 'https://www.esparreguera.cat/ciutat/directori/equipaments/deixalleria',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.esparreguera.cat/ciutat/directori/equipaments/deixalleria',
+  },
+  {
+    id: 'pre-deixalleria-la-suissa',
+    name: 'Deixalleria mancomunada La Suïssa — Premià',
+    displayName: 'Punto limpio La Suïssa — Premià',
+    type: 'waste-reuse',
+    citySlug: 'premia-de-mar',
+    relatedServices: [
+      'reformas-habitaciones',
+      'pintura-interior',
+      'carpinteria',
+      'reformas-banos',
+      'albanileria',
+    ],
+    relationship:
+      'La deixalleria mancomunada La Suïssa (polígono en Premià de Dalt) admite fracciones que no van al contenedor de calle; un cierre de armario o cambio de suelo suele pedir contenedor o gestor si el volumen supera lo admisible. Planificamos la retirada en el alcance.',
+    source: 'https://premiademar.cat/document.php?id=10478',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+    url: 'https://premiademar.cat/document.php?id=10478',
+    notes:
+      'Physical site is in Premià de Dalt (La Suïssa); page citySlug stays Premià de Mar (service area of the case).',
+  },
+  {
+    id: 'llo-deixalleria-can-ribalaigua',
+    name: 'Deixalleria Municipal — Lloret de Mar',
+    displayName: 'Punto limpio municipal — Lloret de Mar',
+    type: 'waste-reuse',
+    citySlug: 'lloret-de-mar',
+    relatedServices: [
+      'reformas-banos',
+      'alicatado',
+      'fontaneria',
+      'albanileria',
+      'reformas-integrales-pisos',
+    ],
+    relationship:
+      'El punto limpio de Av. Can Ribalaigua admite runa de obras menores y otras fracciones que no van al contenedor de barrio; el volumen de un baño suele pedir contenedor o gestor. Planificamos la retirada en el alcance — no a la vía pública.',
+    source:
+      'https://www.lloret.cat/ca/seccions/medi-ambient/instal-lacions-municipals/deixalleria',
+    verifiedAt: '2026-12-21',
+    surfaces: ['hub', 'geo'],
+    url: 'https://www.lloret.cat/ca/seccions/medi-ambient/instal-lacions-municipals/deixalleria',
   },
 ];

@@ -115,7 +115,7 @@ export function generateOrganizationSchema({
 
 /**
  * Generate WebSite schema (full node — layout only; elsewhere use websiteRef).
- * Do not attach SearchAction until a real site search exists (ops Phase F).
+ * Attach SearchAction only when /buscar is a real site search.
  */
 export function generateWebSiteSchema({
   name,
@@ -298,13 +298,14 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
 export function generateServiceSchema({
   name,
   description,
-  provider,
+  provider: _provider,
   areaServed,
   serviceType,
   url,
 }: {
   name: string;
   description: string;
+  /** @deprecated Ignored — provider is always lean `/#localbusiness` @id. */
   provider: {
     '@type': string;
     name: string;
@@ -318,17 +319,13 @@ export function generateServiceSchema({
     areaServed && areaServed.length > 0
       ? areaServedCities(...areaServed.map((city) => city.name))
       : areaServedDefaultSpoke();
-  
+
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name,
     description,
-    provider: {
-      ...providerLocalBusinessRef(),
-      ...provider,
-      '@id': schemaLocalBusinessId(),
-    },
+    provider: providerLocalBusinessRef(),
     areaServed: finalAreaServed,
   };
 

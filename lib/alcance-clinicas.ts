@@ -26,6 +26,7 @@ export const CLINICAS_SERVICE_META: AlcanceServiceMeta = {
   slug: CLINICAS_SLUG,
   label: CLINICAS_SERVICE_LABEL,
   path: `/alcance-proyecto/${CLINICAS_SLUG}`,
+  kind: 'leaf',
 };
 
 export interface AlcanceClinicasPayload {

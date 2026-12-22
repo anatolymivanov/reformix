@@ -23,6 +23,8 @@
 | [`proposals-semrush-gsc-2026-11-30.md`](./proposals-semrush-gsc-2026-11-30.md) | Канон сигналов SEMrush+GSC; B1+B2 утверждены |
 | [`proof-gaps-sitewide.md`](./proof-gaps-sitewide.md) | Сайт целиком: где teaser Proyectos скрыт (pillars / geo / hubs) |
 | [`quality-gate-2026-11-21.md`](./quality-gate-2026-11-21.md) | Live quality gate: 56 geo + 32 hubs (tests + full smoke) |
+| [`wave4-g5-proof-cities.md`](./wave4-g5-proof-cities.md) | G5 Wave 4: EPR · Lloret · Premià · SCV +2 |
+| [`quality-gate-wave4-2026-12-21.md`](./quality-gate-wave4-2026-12-21.md) | Wave 4 QG post raise: 265 PASS · 0 SOFT · smoke 14/14 |
 
 **Эталоны:** hub `/zonas/barcelona/` · UI-воронка `/zonas/barcelona/reformas-integrales-pisos/` · editorial logic `/zonas/barcelona/pladur/` · SAB packs `geo-content-sabadell*.ts`
 

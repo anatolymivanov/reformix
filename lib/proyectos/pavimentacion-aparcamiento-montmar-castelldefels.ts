@@ -157,7 +157,7 @@ export const project: Project = {
     {
       question: '¿Trabajáis en Montmar y en el resto de Castelldefels?',
       answer:
-        'Sí. Este caso es en Montmar y cubrimos el resto de Castelldefels. Para orientarte basta con fotos del aparcamiento y los m² aproximados.',
+        'Sí. Cubrimos Montmar y el resto de Castelldefels. Para orientarte basta con fotos del aparcamiento y los m² aproximados.',
     },
     {
       question: '¿Se pueden revestir de piedra los pilares al mismo tiempo?',

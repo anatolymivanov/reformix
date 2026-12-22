@@ -59,7 +59,7 @@ export default function LegalNoticePage() {
             de la Información y de Comercio Electrónico, se informa de los siguientes datos:
           </p>
           <ul>
-            <li><strong>Titular:</strong> Irina Smirniakova</li>
+            <li><strong>Titular:</strong> Irina Smirniakova Balashova</li>
             <li><strong>NIF/DNI:</strong> 61389859F</li>
             <li><strong>Forma jurídica:</strong> Autónoma (Empresario Individual)</li>
             <li><strong>Marca comercial:</strong> Reformix Barcelona</li>
@@ -77,7 +77,7 @@ export default function LegalNoticePage() {
           </h2>
           <p>
             El presente aviso legal regula el uso del sitio web <strong>{baseUrl}</strong> (en adelante, el sitio web), 
-            del que es titular Irina Smirniakova, empresario individual que opera bajo la marca comercial Reformix Barcelona.
+            del que es titular Irina Smirniakova Balashova, empresario individual que opera bajo la marca comercial Reformix Barcelona.
           </p>
           <p>
             La navegación por el sitio web atribuye la condición de usuario del mismo 

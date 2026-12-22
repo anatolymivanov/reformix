@@ -42,7 +42,11 @@ export default function ServiceGeoFooter({
           subtitle="Obras reales documentadas en Barcelona y Vallès Occidental."
         />
       ) : null}
-      <ServiceAreas title={title} intro={intro} />
+      <ServiceAreas
+        title={title}
+        intro={intro}
+        leafServiceSlug={leafServiceSlug}
+      />
     </>
   );
 }

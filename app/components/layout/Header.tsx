@@ -4,6 +4,9 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import CtaLink from '@/app/components/analytics/CtaLink'
+import SiteSearchLauncher from '@/app/components/search/SiteSearchLauncher'
+import { listHeaderSections } from '@/lib/site-navigation'
+import type { SiteSearchItem } from '@/lib/site-search/types'
 
 // Inline SVG icons to avoid loading @heroicons/react bundle
 const Bars3Icon = ({ className }: { className?: string }) => (
@@ -50,68 +53,35 @@ const DesktopMenu = dynamic(() => import('./DesktopMenu'), {
   loading: () => null, // No placeholder to avoid any JS execution
 });
 
-const navigation = [
-  { 
-    name: 'Reformas Integrales', 
-    href: '/reformas-integrales',
-    icon: KeyIcon,
-    subservices: [
-      { name: 'Reformas Integrales de Pisos', href: '/reformas-integrales-pisos' },
-      { name: 'Rehabilitación de Casas', href: '/rehabilitacion-casas' },
-      { name: 'Interiorismo en Colaboración', href: '/interiorismo-colaboracion' },
-    ],
-  },
-  { 
-    name: 'Reformas por Estancia', 
-    href: '/reformas-por-estancia',
-    icon: Squares2X2Icon,
-    subservices: [
-      { name: 'Reformas de Cocinas', href: '/reformas-cocinas' },
-      { name: 'Reformas de Baños', href: '/reformas-banos' },
-      { name: 'Reformas de Salones', href: '/reformas-salones' },
-      { name: 'Reformas de Habitaciones', href: '/reformas-habitaciones' },
-      { name: 'Reformas de Terrazas y Balcones', href: '/reformas-terrazas-balcones' },
-      { name: 'Reformas de Recibidores', href: '/reformas-recibidores' },
-    ],
-  },
-  { 
-    name: 'Servicios Técnicos', 
-    href: '/servicios-tecnicos',
-    icon: WrenchScrewdriverIcon,
-    subservices: [
-      { name: 'Alicatado y Solados', href: '/alicatado' },
-      { name: 'Pladur y Falsos Techos', href: '/pladur' },
-      { name: 'Ventanas y Aluminio', href: '/ventanas' },
-      { name: 'Pintura Interior', href: '/pintura-interior' },
-      { name: 'Instalación de papel pintado', href: '/instalacion-papel-pintado' },
-      { name: 'Aislamiento Térmico y Acústico', href: '/aislamiento-termico-acustico' },
-      { name: 'Fontanería', href: '/fontaneria' },
-      { name: 'Electricidad', href: '/electricidad' },
-      { name: 'Calefacción y Climatización', href: '/calefaccion-climatizacion' },
-      { name: 'Carpintería', href: '/carpinteria' },
-      { name: 'Albañilería', href: '/albanileria' },
-      { name: 'Impermeabilizaciones', href: '/impermeabilizaciones' },
-      { name: 'Montaje de Muebles y Cocinas', href: '/montaje-muebles-cocinas' },
-    ],
-  },
-  { 
-    name: 'Reformas Comerciales', 
-    href: '/reformas-comerciales',
-    icon: BuildingStorefrontIcon,
-    subservices: [
-      { name: 'Reformas de Oficinas', href: '/reformas-oficinas' },
-      { name: 'Locales Comerciales y Retail', href: '/locales-comerciales-retail' },
-      { name: 'Restaurantes y Bares', href: '/restaurantes-bares' },
-      { name: 'Clínicas y Centros Sanitarios', href: '/clinicas-centros-sanitarios' },
-      { name: 'Gimnasios y Centros Deportivos', href: '/gimnasios-centros-deportivos' },
-      { name: 'Hoteles y Alojamientos', href: '/hoteles-alojamientos' },
-    ],
-  },
-]
+const SECTION_ICONS = {
+  reformas: KeyIcon,
+  tecnicos: WrenchScrewdriverIcon,
+  soluciones: Squares2X2Icon,
+  empresas: BuildingStorefrontIcon,
+} as const
 
-export default function Header() {
+function buildHeaderNavigation() {
+  return listHeaderSections().map((section) => ({
+    name: section.name,
+    href: section.href ?? '',
+    icon: SECTION_ICONS[section.id],
+    subservices: [...section.links],
+    groups: section.groups?.map((group) => ({
+      title: group.title,
+      href: group.href,
+      links: [...group.links],
+    })),
+  }))
+}
+
+export default function Header({
+  searchItems,
+}: {
+  searchItems: readonly SiteSearchItem[]
+}) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [shouldLoadDesktopMenu, setShouldLoadDesktopMenu] = useState(false)
+  const navigation = buildHeaderNavigation()
 
   // Defer DesktopMenu loading until after initial render to reduce TBT
   useEffect(() => {
@@ -153,25 +123,24 @@ export default function Header() {
             />
           </Link>
         </div>
-        <div className="flex lg:hidden">
+        {/* Desktop menu - lazy loaded, only renders when visible, deferred until interactive */}
+        <div className="hidden lg:flex lg:gap-x-6 xl:gap-x-8 lg:flex-shrink-0">
+          {shouldLoadDesktopMenu && <DesktopMenu navigation={navigation} />}
+        </div>
+        <div className="flex items-center gap-1 lg:flex-1 lg:justify-end lg:ml-6 lg:flex-shrink-0 lg:gap-3">
+          <SiteSearchLauncher items={searchItems} />
           <button
             type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-brand-text-heading"
+            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-brand-text-heading lg:hidden"
             onClick={() => setMobileMenuOpen(true)}
           >
             <span className="sr-only">Abrir menú principal</span>
             <Bars3Icon className="h-6 w-6" />
           </button>
-        </div>
-        {/* Desktop menu - lazy loaded, only renders when visible, deferred until interactive */}
-        <div className="hidden lg:flex lg:gap-x-10 lg:flex-shrink-0">
-          {shouldLoadDesktopMenu && <DesktopMenu navigation={navigation} />}
-        </div>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:ml-6 lg:flex-shrink-0 lg:items-center">
           <CtaLink
             href="/contacto"
             ctaId="header_presupuesto"
-            className="group relative rounded-lg bg-brand-primary px-4 py-2.5 xl:px-6 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:bg-brand-primary/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary transition-all duration-200 overflow-hidden whitespace-nowrap"
+            className="group relative hidden rounded-lg bg-brand-primary px-4 py-2.5 xl:px-6 text-sm font-semibold text-white shadow-md hover:shadow-lg hover:bg-brand-primary/95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary transition-all duration-200 overflow-hidden whitespace-nowrap lg:inline-flex"
           >
             <span className="relative z-10">Presupuesto Gratis</span>
             <span className="absolute inset-0 bg-gradient-to-r from-brand-accent to-brand-primary opacity-0 group-hover:opacity-100 transition-opacity duration-200"></span>

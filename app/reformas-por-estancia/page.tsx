@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     description: "Reformas por estancia en Barcelona y Vallès Occidental. Cocina, baño y salón con presupuesto cerrado y garantía. Solicita tu visita gratis.",
     url: "https://www.reformix.barcelona/reformas-por-estancia",
     pagePath: "/reformas-por-estancia",
+    image: "/images/reformas-por-estancia-hero.webp",
     keywords: ["reformas por estancia", "reforma cocina Barcelona", "reforma baño Barcelona", "reforma salón Barcelona", "reforma habitación Barcelona"],
   }),
 };
@@ -154,8 +155,8 @@ export default async function ReformasPorEstanciaPage() {
           text: "Pedir visita",
           href: "/contacto"
         }}
-        backgroundImage="/images/reforma-cocina-moderna.webp"
-        imageAlt="Cocina moderna reformada con isla y acabados en blanco"
+        backgroundImage="/images/reformas-por-estancia-hero.webp"
+        imageAlt="Salón y cocina reformados por estancias en un piso de Barcelona"
       />
       <FeatureGrid
         features={features}

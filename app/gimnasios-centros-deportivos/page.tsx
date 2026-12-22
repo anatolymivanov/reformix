@@ -200,7 +200,7 @@ export default async function GimnasiosCentrosDeportivosPage() {
         });
         const breadcrumbSchema = generateBreadcrumbSchema([
           { name: 'Inicio', url: '/' },
-          { name: 'Reformas Comerciales', url: '/reformas-comerciales' },
+          { name: 'Servicios para empresas', url: '/servicios-para-empresas' },
           { name: 'Gimnasios y Centros Deportivos', url: '/gimnasios-centros-deportivos' },
         ]);
         

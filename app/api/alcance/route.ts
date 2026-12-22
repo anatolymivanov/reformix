@@ -111,12 +111,18 @@ export async function POST(request: NextRequest) {
     try {
       const parsed = JSON.parse(payloadRaw) as Record<string, unknown> & {
         service?: string;
+        slug?: string;
         visitTrail?: unknown;
       };
       visitTrail = normalizeVisitTrail(parsed.visitTrail);
       serviceSlug =
-        typeof parsed.service === 'string' ? parsed.service : undefined;
-      const { visitTrail: _ignored, service: _service, ...rest } = parsed;
+        typeof parsed.service === 'string'
+          ? parsed.service
+          : typeof parsed.slug === 'string'
+            ? parsed.slug
+            : undefined;
+      const { visitTrail: _ignored, service: _service, slug: _slug, ...rest } =
+        parsed;
       payload = rest;
     } catch {
       return NextResponse.json(

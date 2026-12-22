@@ -25,6 +25,7 @@ export const CASAS_SERVICE_META: AlcanceServiceMeta = {
   slug: CASAS_SLUG,
   label: CASAS_SERVICE_LABEL,
   path: `/alcance-proyecto/${CASAS_SLUG}`,
+  kind: 'leaf',
 };
 
 export type CasasEnvolvente =

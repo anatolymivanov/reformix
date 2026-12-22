@@ -10,6 +10,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   HomeIcon,
   ShieldCheckIcon,
@@ -393,6 +394,7 @@ export default async function RehabilitacionCasasPage() {
           </a>
         </div>
       </section>
+      <ProductLeafForks leafSlug="rehabilitacion-casas" />
       <ServiceGeoFooter leafServiceSlug="rehabilitacion-casas" />
       <CTA
         title="¿Listo para Devolverle la Vida a tu Casa?"

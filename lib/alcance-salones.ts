@@ -25,6 +25,7 @@ export const SALONES_SERVICE_META: AlcanceServiceMeta = {
   slug: SALONES_SLUG,
   label: SALONES_SERVICE_LABEL,
   path: `/alcance-proyecto/${SALONES_SLUG}`,
+  kind: 'leaf',
 };
 
 export type SalonesTamanoModo = 'm2-aprox' | 'adjunto' | 'medir-visita' | '';

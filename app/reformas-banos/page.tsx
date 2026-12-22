@@ -32,6 +32,11 @@ import {
   ArrowTrendingUpIcon,
 } from '@heroicons/react/24/solid';
 import { FaShower } from 'react-icons/fa';
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
+import {
+  canRenderProductPage,
+  getProductById,
+} from '@/lib/product-landings';
 
 export const metadata: Metadata = {
   title: "Reformas de Baños en Barcelona y Vallès Occidental",
@@ -46,6 +51,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ReformasBanosPage() {
+  const baneraProduct = getProductById('cambio-banera-por-ducha');
+  const showBaneraFork = Boolean(
+    baneraProduct && canRenderProductPage(baneraProduct),
+  );
   const icon = (IconComponent: ComponentType<{ className?: string }>) => (
     <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-primary/10 text-brand-primary">
       <IconComponent className="w-8 h-8" />
@@ -100,11 +109,18 @@ export default async function ReformasBanosPage() {
   ];
 
   const solutions = [
-    {
-      title: "Cambio de Bañera por Ducha",
-      description: "Ganamos espacio y accesibilidad. Platos de ducha antideslizantes, mamparas a medida y grifería eficiente.",
-      icon: icon(FaShower),
-    },
+    showBaneraFork
+      ? {
+          title: "Ducha dentro de la reforma",
+          description:
+            "Si renovamos el baño entero, la bañera puede pasar a ducha junto con sanitarios, paredes e instalaciones.",
+          icon: icon(FaShower),
+        }
+      : {
+          title: "Cambio de Bañera por Ducha",
+          description: "Ganamos espacio y accesibilidad. Platos de ducha antideslizantes, mamparas a medida y grifería eficiente.",
+          icon: icon(FaShower),
+        },
     {
       title: "Renovación de Instalaciones",
       description: "Sustituimos la fontanería y electricidad antiguas para asegurar un funcionamiento óptimo y evitar averías.",
@@ -351,6 +367,7 @@ export default async function ReformasBanosPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="reformas-banos" />
       <ServiceGeoFooter leafServiceSlug="reformas-banos" />
       <CTA
         title="¿Listo para dar el paso y renovar tu baño?"

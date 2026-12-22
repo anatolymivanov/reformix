@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { getProyectoSlugs } from './proyectos-data';
+import { PRODUCT_LANDING_CATALOG } from './product-landings/catalog';
 
 export interface ContentMetadata {
   title?: string;
@@ -144,14 +145,23 @@ export function getAllStaticPages(appDir: string = 'app'): StaticPage[] {
       'sitemap-reformas-integrales.xml',
       'sitemap-reformas-estancia.xml',
       'sitemap-servicios-tecnicos.xml',
-      'sitemap-reformas-comerciales.xml',
+      'sitemap-servicios-para-empresas.xml',
       'sitemap-proyectos.xml',
       'sitemap-legal.xml',
+      'sitemap-soluciones.xml',
       'sitemap.xml',
       'site-map',
       'sentry-smoke',
+      'buscar',
       'proyectos',
       'alcance-proyecto',
+      'soluciones',
+      'actuaciones',
+      'problemas',
+      'situaciones',
+      ...PRODUCT_LANDING_CATALOG.filter((entry) => entry.type !== 'hub').map(
+        (entry) => entry.slug,
+      ),
       '_next',
     ];
 
@@ -267,11 +277,11 @@ function formatPageTitle(slug: string): string {
 }
 
 /**
- * Known reformas comerciales pages
+ * Known servicios para empresas pages
  * This includes the hub page and all subpages
  */
-export const REFORMAS_COMERCIALES_SLUGS = new Set([
-  'reformas-comerciales',
+export const SERVICIOS_PARA_EMPRESAS_SLUGS = new Set([
+  'servicios-para-empresas',
   'reformas-oficinas',
   'locales-comerciales-retail',
   'restaurantes-bares',
@@ -340,15 +350,15 @@ export const LEGAL_SLUGS = new Set([
 export const PROYECTOS_INDEX_SLUG = 'proyectos';
 
 /**
- * Gets pages for Reformas Comerciales based on known slugs
+ * Gets pages for Servicios para empresas based on known slugs
  */
-export function getReformasComercialesPages(): StaticPage[] {
+export function getServiciosParaEmpresasPages(): StaticPage[] {
   // Use known slugs instead of scanning directory to be safe in production
-  return Array.from(REFORMAS_COMERCIALES_SLUGS).map(slug => ({
+  return Array.from(SERVICIOS_PARA_EMPRESAS_SLUGS).map(slug => ({
     slug,
     lastModified: new Date(), // We could try to get real date but new Date() is safer fallback
     changeFrequency: 'monthly',
-    priority: slug === 'reformas-comerciales' ? 0.8 : 0.7,
+    priority: slug === 'servicios-para-empresas' ? 0.8 : 0.7,
     title: formatPageTitle(slug),
   }));
 }

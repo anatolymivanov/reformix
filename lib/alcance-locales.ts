@@ -26,6 +26,7 @@ export const LOCALES_SERVICE_META: AlcanceServiceMeta = {
   slug: LOCALES_SLUG,
   label: LOCALES_SERVICE_LABEL,
   path: `/alcance-proyecto/${LOCALES_SLUG}`,
+  kind: 'leaf',
 };
 
 export interface AlcanceLocalesPayload {

@@ -10,7 +10,7 @@ Entity-граф + контракт по типу страницы. Не densest 
 - FAQ / Review — только из **visible** UI
 - Полные Org / LocalBusiness / WebSite — только в **layout** (`/#organization`, `/#localbusiness`, `/#website`)
 - Остальные страницы ссылаются через `@id` (`lib/schema/ids.ts`)
-- SearchAction — только когда появится реальный site search (Phase F)
+- SearchAction — на `WebSite` в layout, цель `/buscar?q={search_term_string}`
 - Не мутировать Org / LocalBusiness **per-URL** (один `@id` → одни утверждения на всём сайте)
 
 ## Shared IDs
@@ -45,12 +45,12 @@ Entity-граф + контракт по типу страницы. Не densest 
 
 | Страница | Must | Builder |
 |----------|------|---------|
-| Layout (все) | Organization · LocalBusiness · WebSite | `app/layout.tsx` + `JsonLd.tsx` |
+| Layout (все) | Organization · LocalBusiness · WebSite + SearchAction `/buscar?q=` | `app/layout.tsx` + `JsonLd.tsx` |
 | Home | FAQ · Review (visible testimonials, `itemReviewed` → LocalBusiness; no self-serving AggregateRating) | `app/page.tsx` |
-| Hub (`/reformas-integrales`, `/reformas-por-estancia`, `/servicios-tecnicos`, `/reformas-comerciales`) | CollectionPage · ItemList · FAQ · Breadcrumb | `lib/schema/utility-pages.ts` |
-| Spoke service | Service · FAQ · Breadcrumb (`provider` → `/#localbusiness`) | `generateServiceSchema` |
+| Hub (`/reformas-integrales`, `/reformas-por-estancia`, `/servicios-tecnicos`, `/servicios-para-empresas`) | CollectionPage · ItemList · FAQ · Breadcrumb | `lib/schema/utility-pages.ts` |
+| Spoke service | Service · FAQ · Breadcrumb (`provider` → lean `/#localbusiness` `@id` only) | `generateServiceSchema` |
 | City hub (`/zonas/{city}/`) | CollectionPage · ItemList (каталог leaf) · FAQ (visible hub FAQ) · Breadcrumb; `name` = `Empresa de reformas en {ciudad}` | `buildCityHubJsonLd` |
-| Geo-service (`/zonas/{city}/{service}/`) | Service · FAQ (visible) · Breadcrumb; `areaServed` = BCN + Sabadell + city; `provider` → `/#localbusiness` | `buildGeoServiceJsonLd` |
+| Geo-service (`/zonas/{city}/{service}/`) | Service · FAQ (visible) · Breadcrumb; `areaServed` = BCN + Sabadell + city; `provider` → lean `/#localbusiness`; `inLanguage` on WebPage (`mainEntityOfPage`), not on Service | `buildGeoServiceJsonLd` |
 | Proyectos index (`/proyectos`) | CollectionPage · ItemList · Breadcrumb | `buildProyectosIndexJsonLd` |
 | Proyecto (`/proyectos/[slug]`) | Article · Breadcrumb · FAQ (si visible) | `buildProyectoArticleJsonLd` + `generateFAQSchema` |
 | Contacto | ContactPage · ContactPoint · Breadcrumb | `buildContactPageJsonLd` |
@@ -60,8 +60,10 @@ Entity-граф + контракт по типу страницы. Не densest 
 
 - FAQ / Review не из UI
 - Полный LocalBusiness / Organization на каждой странице без `@id`
+- Incomplete nested LocalBusiness in `Service.provider` (`@type`/`name`/`url` without `address`) — Google rich results fail
+- `inLanguage` on `Service` (schema.org: property of CreativeWork/Event, not Service)
 - Self-serving `AggregateRating` на LocalBusiness (Google rich results fail)
-- Fake SearchAction (`/?s=…`) без реального поиска
+- SearchAction на любой URL кроме реального `/buscar?q=`
 - Per-page смена `alternateName` / `knowsAbout` / footprint `areaServed` у layout-entity
 - Geo `Service.areaServed` только с «чужим» городом без primary BCN+Sabadell (или наоборот — только primary без города страницы, если он не primary)
 - Авто-правка MD ссылок без review

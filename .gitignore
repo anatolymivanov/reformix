@@ -44,6 +44,20 @@ localhost_*.json
 secrets/*
 !secrets/.gitkeep
 
+# Personal diploma scans + full transcription (GitHub remotes are public)
+docs/professional-authority/certificates/irina-formacion-previa/
+
+# Local / private working files (GitHub remotes are public)
+.agent-*.txt
+eng.traineddata
+next-dev-out.txt
+docs/comercial/clientes/
+docs/comercial/plantillas/
+docs/proyectos-drafts/
+docs/professional-authority/
+docs/seo/
+issues/**/*.json
+
 # vercel
 .vercel
 

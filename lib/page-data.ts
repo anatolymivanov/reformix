@@ -2,23 +2,23 @@
 // These are separated from page files because Next.js doesn't allow arbitrary exports from page components
 
 export const reformasIntegralesPageData = {
-  image: "/images/reformas-integrales-en-barcelona.webp",
-  imageAlt: "Salón moderno tras reforma integral en Barcelona",
+  image: "/images/reformas-integrales-categoria-hero.webp",
+  imageAlt: "Piso reformado de forma integral con salón y acceso a otras estancias en Barcelona",
 };
 
 export const reformasPorEstanciaPageData = {
-  image: "/images/reforma-cocina-moderna.webp",
-  imageAlt: "Cocina moderna tras reforma en Barcelona",
+  image: "/images/reformas-por-estancia-hero.webp",
+  imageAlt: "Salón y cocina reformados por estancias en un piso de Barcelona",
 };
 
 export const serviciosTecnicosPageData = {
-  image: "/images/servicios-tecnicos.webp",
-  imageAlt: "Servicios técnicos de reforma - planos y herramientas",
+  image: "/images/servicios-tecnicos-hero.webp",
+  imageAlt: "Ventana de aluminio y radiador tras trabajos técnicos de reforma en Barcelona",
 };
 
 export const reformasComercialesPageData = {
-  image: "/images/reforma-oficinas.webp",
-  imageAlt: "Oficina moderna tras reforma comercial en Barcelona",
+  image: "/images/servicios-para-empresas-hero.webp",
+  imageAlt: "Local comercial vacío tras obra, listo para una empresa en Barcelona",
 };
 
 export const reformasOficinasPageData = {

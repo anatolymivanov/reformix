@@ -200,7 +200,7 @@ export default async function HotelesAlojamientosPage() {
         });
         const breadcrumbSchema = generateBreadcrumbSchema([
           { name: 'Inicio', url: '/' },
-          { name: 'Reformas Comerciales', url: '/reformas-comerciales' },
+          { name: 'Servicios para empresas', url: '/servicios-para-empresas' },
           { name: 'Hoteles y Alojamientos', url: '/hoteles-alojamientos' },
         ]);
         

@@ -49,6 +49,18 @@ function isSantCugat(slug: string): boolean {
   return slug === 'sant-cugat-del-valles';
 }
 
+function isEsparreguera(slug: string): boolean {
+  return slug === 'esparreguera';
+}
+
+function isLloret(slug: string): boolean {
+  return slug === 'lloret-de-mar';
+}
+
+function isPremia(slug: string): boolean {
+  return slug === 'premia-de-mar';
+}
+
 /** Dense AMB cores where ZBE / carga often matter (not every Vallès village). */
 function mentionsDenseLogistics(slug: string): boolean {
   return (
@@ -91,6 +103,15 @@ export function hubHeroSubtitle(city: HubCopyCity): string {
   if (isSantCugat(city.slug)) {
     return `Reformas en Sant Cugat del Vallès: visita, alcance por escrito y presupuesto cerrado. Elige el servicio en el catálogo o cuéntanos tu caso.`;
   }
+  if (isEsparreguera(city.slug)) {
+    return `Reformas en Esparreguera: visita, alcance por escrito y presupuesto cerrado. Elige el servicio en el catálogo o cuéntanos tu caso.`;
+  }
+  if (isLloret(city.slug)) {
+    return `Reformas en Lloret de Mar: visita, alcance por escrito y presupuesto cerrado. Elige el servicio en el catálogo o cuéntanos tu caso.`;
+  }
+  if (isPremia(city.slug)) {
+    return `Reformas en Premià de Mar: visita, alcance por escrito y presupuesto cerrado. Elige el servicio en el catálogo o cuéntanos tu caso.`;
+  }
   return `Reformas en ${city.name} con visita, alcance por escrito y presupuesto cerrado. Elige el tipo de obra en el catálogo o cuéntanos tu caso.`;
 }
 
@@ -123,7 +144,16 @@ export function hubAboutText(city: HubCopyCity): string {
     return `En Cerdanyola del Vallès (${city.comarca}) pesan la comunicación simplificada de obras menores, si es piso del núcleo o casa/adosado, y cómo se retira el escombro (punto limpio municipal o contenedor). Debajo, el catálogo de trabajos en el municipio — con páginas locales de baños, cocinas, integrales y oficinas.`;
   }
   if (isSantCugat(city.slug)) {
-    return `En Sant Cugat del Vallès (${city.comarca}) pesan el asesor municipal de trámites (comunicación previa frente a licencia), si es piso del núcleo o casa en urbanización, y cómo se retira el escombro (punto limpio Can Calopa o contenedor). Debajo, el catálogo de trabajos en el municipio — con páginas locales de integrales y baños.`;
+    return `En Sant Cugat del Vallès (${city.comarca}) pesan el asesor municipal de trámites (comunicación previa frente a licencia), si es piso del núcleo o casa en urbanización, y cómo se retira el escombro (punto limpio Can Calopa o contenedor). Debajo, el catálogo de trabajos en el municipio — con páginas locales de integrales, baños, alicatado y albañilería.`;
+  }
+  if (isEsparreguera(city.slug)) {
+    return `En Esparreguera (${city.comarca}) pesan la comunicación previa de obras, si es piso del núcleo o vivienda del entorno, y cómo se retira el escombro (punto limpio Can Comelles o contenedor). Debajo, el catálogo de trabajos en el municipio — con páginas locales de baños y cocinas.`;
+  }
+  if (isLloret(city.slug)) {
+    return `En Lloret de Mar (${city.comarca}) pesan el régimen de obras menores, si es piso de núcleo o vivienda hacia la costa, y cómo se retira el escombro (punto limpio Can Ribalaigua o contenedor). Debajo, el catálogo de trabajos en el municipio — con páginas locales de baños y alicatado.`;
+  }
+  if (isPremia(city.slug)) {
+    return `En Premià de Mar (${city.comarca}) pesan el trámite de obras menores, la tipología de trama del Maresme y cómo se retira el escombro (deixalleria La Suïssa o contenedor). Debajo, el catálogo de trabajos en el municipio — con páginas locales de habitaciones y pintura.`;
   }
   return `Reformas de vivienda y local en ${city.name} (${city.comarca}). Debajo, el espectro de trabajos en este municipio y qué condiciona la ejecución según la finca y el acceso.`;
 }
@@ -166,6 +196,15 @@ export function hubLocalCuesSubtitle(city?: HubCopyCity): string {
   }
   if (city && isSantCugat(city.slug)) {
     return 'Asesor municipal de trámites, tipología núcleo o urbanización, y retirada de escombro (Can Calopa o contenedor).';
+  }
+  if (city && isEsparreguera(city.slug)) {
+    return 'Comunicación previa, tipología núcleo o entorno, y retirada de escombro (Can Comelles o contenedor).';
+  }
+  if (city && isLloret(city.slug)) {
+    return 'Régimen de obras menores, tipología núcleo o costa, y retirada de escombro (Can Ribalaigua o contenedor).';
+  }
+  if (city && isPremia(city.slug)) {
+    return 'Obras menores, tipología de trama del Maresme, y retirada de escombro (La Suïssa o contenedor).';
   }
   return 'Qué trámite, tipología y acceso suelen marcar plazos y logística antes del presupuesto.';
 }
@@ -293,11 +332,32 @@ export function hubFaqItems(city: HubCopyCity) {
                           answer:
                             'No: en el núcleo pesan portal, vecinos y bajante; en urbanización, el acceso de parcela y la descarga cambian el calendario. La visita fija tipología antes del presupuesto.',
                         }
-                      : {
-                          question: '¿Qué entra en el espectro de trabajos?',
-                          answer:
-                            'Reformas integrales y por estancia, servicios técnicos, montaje de muebles y proyectos comerciales. El listado de servicios de esta zona enlaza cada línea.',
-                        };
+                      : isEsparreguera(city.slug)
+                        ? {
+                            question:
+                              '¿Es lo mismo reformar un piso del núcleo que una vivienda del entorno?',
+                            answer:
+                              'No: en el núcleo pesan portal, vecinos y bajante; en vivienda del entorno, la descarga y el acceso cambian el calendario. La visita fija tipología antes del presupuesto.',
+                          }
+                        : isLloret(city.slug)
+                          ? {
+                              question:
+                                '¿Es lo mismo reformar un piso del núcleo que una vivienda hacia la costa?',
+                              answer:
+                                'No: acceso, temporada y tipo de finca cambian franjas de ruido y retirada. La visita fija tipología antes del presupuesto.',
+                            }
+                          : isPremia(city.slug)
+                            ? {
+                                question:
+                                  '¿Podéis reformar solo una habitación sin abrir el piso?',
+                                answer:
+                                  'Sí. Acotamos esa estancia y protegemos el resto. El alcance dice qué entra — pintura, suelo o carpintería — y qué queda fuera.',
+                              }
+                            : {
+                                question: '¿Qué entra en el espectro de trabajos?',
+                                answer:
+                                  'Reformas integrales y por estancia, servicios técnicos, montaje de muebles y proyectos comerciales. El listado de servicios de esta zona enlaza cada línea.',
+                              };
 
   const presupuesto = isVilanova(city.slug)
     ? {
@@ -378,7 +438,7 @@ export function hubMetaDescription(city: HubCopyCity): string {
     return `Empresa de reformas en Badalona: integrales, cocinas, baños y oficinas. Presupuesto cerrado tras visita; trámite municipal y logística de trama o ladera.`;
   }
   if (isCerdanyola(city.slug)) {
-    return `Empresa de reformas en Cerdanyola: baños, cocinas, integrales y oficinas. Presupuesto cerrado tras visita; comunicación simplificada y logística de núcleo o casa.`;
+    return `Empresa de reformas en Cerdanyola: baños, cocinas, integrales y oficinas. Presupuesto cerrado; comunicación simplificada y logística de núcleo o casa.`;
   }
   if (isSantCugat(city.slug)) {
     return `Empresa de reformas en Sant Cugat: integrales y baños. Presupuesto cerrado tras visita; asesoría de trámites y logística de núcleo o urbanización.`;

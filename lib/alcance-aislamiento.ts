@@ -25,6 +25,7 @@ export const AISLAMIENTO_SERVICE_META: AlcanceServiceMeta = {
   slug: AISLAMIENTO_SLUG,
   label: AISLAMIENTO_SERVICE_LABEL,
   path: `/alcance-proyecto/${AISLAMIENTO_SLUG}`,
+  kind: 'leaf',
 };
 
 export type AislamientoObjetivo =

@@ -1,0 +1,51 @@
+[
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/antes-01-muro-hormigon.webp",
+    "file": "antes-01-muro-hormigon.webp",
+    "phase": "antes",
+    "title": "antes 01 muro hormigon",
+    "source": "sant-cugat-still/VID_20250911_102030-t2_0.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/antes-02-bordillo-madera.webp",
+    "file": "antes-02-bordillo-madera.webp",
+    "phase": "antes",
+    "title": "antes 02 bordillo madera",
+    "source": "sant-cugat-still/VID_20250911_102030-t6_0.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/proceso-01-inicio-alicatado.webp",
+    "file": "proceso-01-inicio-alicatado.webp",
+    "phase": "proceso",
+    "title": "proceso 01 inicio alicatado",
+    "source": "20261221/Sant Cugat/IMG-20250912-WA0003.jpeg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/despues-01-muro-bordillo.webp",
+    "file": "despues-01-muro-bordillo.webp",
+    "phase": "despues",
+    "title": "despues 01 muro bordillo",
+    "source": "sant-cugat-still/VID_20250913_144832-t24_0.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/despues-02-rincon-muros.webp",
+    "file": "despues-02-rincon-muros.webp",
+    "phase": "despues",
+    "title": "despues 02 rincon muros",
+    "source": "sant-cugat-still/VID_20250913_144832-t28_0.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/despues-03-muro-jardin.webp",
+    "file": "despues-03-muro-jardin.webp",
+    "phase": "despues",
+    "title": "despues 03 muro jardin",
+    "source": "sant-cugat-still/VID_20250913_144832-t32_0.jpg"
+  },
+  {
+    "src": "/images/proyectos/alicatado-muro-jardin-sant-cugat-del-valles/despues-04-rincon-acabado.webp",
+    "file": "despues-04-rincon-acabado.webp",
+    "phase": "despues",
+    "title": "despues 04 rincon acabado",
+    "source": "sant-cugat-still/VID_20250913_144832-t35_8.jpg"
+  }
+]

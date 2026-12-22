@@ -11,6 +11,8 @@ describe('inferServiceFromPath', () => {
     assert.equal(inferServiceFromPath('/privacidad'), '')
     assert.equal(inferServiceFromPath('/aviso-legal'), '')
     assert.equal(inferServiceFromPath('/alcance-proyecto/montaje-muebles-cocinas'), '')
+    assert.equal(inferServiceFromPath('/buscar'), '')
+    assert.equal(inferServiceFromPath('/buscar?q=bano'), '')
   })
 
   it('returns service slug from landing paths', () => {

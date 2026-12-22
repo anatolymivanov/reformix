@@ -123,11 +123,25 @@ export function extractImagePaths(text) {
   const found = new Set()
   for (const m of text.matchAll(IMAGE_PATH_RE)) {
     const p = m[1] || m[2] || m[3] || m[4]
-    if (p) found.add(p.split(/[?#]/)[0])
+    if (!p || p.includes('${')) continue
+    found.add(p.split(/[?#]/)[0])
   }
   // Frontmatter-style bare paths
   for (const m of text.matchAll(/^\s*(?:image|heroImage|backgroundImage)\s*:\s*["']?(\/images\/[^"'\s]+)/gim)) {
     found.add(m[1].split(/[?#]/)[0])
+  }
+  return [...found].sort()
+}
+
+/**
+ * Dynamic `/images/...${}` refs cannot be existence-checked. Treat as errors.
+ * @param {string} text
+ * @returns {string[]}
+ */
+export function findInterpolatedImagePaths(text) {
+  const found = new Set()
+  for (const m of text.matchAll(/\/images\/[^\s"'`)\\]*\$\{[^}]*\}[^\s"'`)\\]*/g)) {
+    found.add(m[0])
   }
   return [...found].sort()
 }
@@ -148,11 +162,11 @@ export function checkPublicImages(root, paths) {
 /**
  * Scan app TSX for static `/images/` refs (live heroes).
  * @param {string} root
- * @returns {{ file: string, paths: string[] }[]}
+ * @returns {{ file: string, paths: string[], interpolated?: string[] }[]}
  */
 export function collectAppImageRefs(root) {
   const appDir = path.join(root, 'app')
-  /** @type {{ file: string, paths: string[] }[]} */
+  /** @type {{ file: string, paths: string[], interpolated?: string[] }[]} */
   const out = []
   if (!fs.existsSync(appDir)) return out
 
@@ -172,10 +186,12 @@ export function collectAppImageRefs(root) {
       if (!/\.(tsx|ts|jsx|js)$/.test(ent.name)) continue
       const text = fs.readFileSync(full, 'utf8')
       const paths = extractImagePaths(text)
-      if (paths.length) {
+      const interpolated = findInterpolatedImagePaths(text)
+      if (paths.length || interpolated.length) {
         out.push({
           file: path.relative(root, full).replace(/\\/g, '/'),
           paths,
+          interpolated,
         })
       }
     }
@@ -346,7 +362,14 @@ export function validateAppImages(root) {
   /** @type {Finding[]} */
   const findings = []
   const refs = collectAppImageRefs(root)
-  for (const { file, paths } of refs) {
+  for (const { file, paths, interpolated } of refs) {
+    for (const snippet of interpolated ?? []) {
+      findings.push({
+        severity: 'error',
+        file,
+        message: `interpolated image path (use an explicit filename map): ${snippet}`,
+      })
+    }
     for (const check of checkPublicImages(root, paths)) {
       if (!check.exists) {
         findings.push({

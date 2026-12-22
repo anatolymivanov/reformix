@@ -34,6 +34,11 @@ interface NavigationItem {
   href: string
   icon: React.ComponentType<{ className?: string }>
   subservices?: Array<{ name: string; href: string }>
+  groups?: Array<{
+    title: string
+    href?: string
+    links: Array<{ name: string; href: string }>
+  }>
 }
 
 interface MobileMenuProps {
@@ -96,20 +101,32 @@ export default function MobileMenu({ mobileMenuOpen, setMobileMenuOpen, navigati
 
           <div className="space-y-1">
             {navigation.map((item) => {
-              const hasSubs = Boolean(item.subservices?.length)
+              const hasSubs = Boolean(item.groups?.length || item.subservices?.length)
               const isOpen = Boolean(openSections[item.name])
 
               return (
                 <div key={item.name} className="mb-2">
                   <div className="flex items-center gap-1 rounded-xl hover:bg-brand-accent-neutral transition-colors">
-                    <Link
-                      href={item.href}
-                      className="flex flex-1 items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold leading-7 text-brand-text-heading hover:text-brand-primary transition-colors"
-                      onClick={closeMenu}
-                    >
-                      <item.icon className="h-5 w-5 text-brand-primary shrink-0" />
-                      <span>{item.name}</span>
-                    </Link>
+                    {item.href ? (
+                      <Link
+                        href={item.href}
+                        className="flex flex-1 items-center gap-2 rounded-xl px-4 py-3 text-base font-semibold leading-7 text-brand-text-heading hover:text-brand-primary transition-colors"
+                        onClick={closeMenu}
+                      >
+                        <item.icon className="h-5 w-5 text-brand-primary shrink-0" />
+                        <span>{item.name}</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        className="flex flex-1 items-center gap-2 rounded-xl px-4 py-3 text-left text-base font-semibold leading-7 text-brand-text-heading hover:text-brand-primary transition-colors"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleSection(item.name)}
+                      >
+                        <item.icon className="h-5 w-5 text-brand-primary shrink-0" />
+                        <span>{item.name}</span>
+                      </button>
+                    )}
                     {hasSubs && (
                       <button
                         type="button"
@@ -128,20 +145,58 @@ export default function MobileMenu({ mobileMenuOpen, setMobileMenuOpen, navigati
                   {hasSubs && (
                     <div
                       className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                        isOpen ? 'max-h-[40rem] opacity-100' : 'max-h-0 opacity-0'
+                        isOpen ? 'max-h-[48rem] opacity-100' : 'max-h-0 opacity-0'
                       }`}
                     >
                       <div className="ml-6 mt-1 space-y-1 border-l-2 border-brand-accent-neutral pl-4 pb-2">
-                        {item.subservices!.map((subservice) => (
+                        {item.groups?.length
+                          ? item.groups.map((group) => (
+                              <div key={group.title} className="pt-2">
+                                <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-text-heading">
+                                  {group.title}
+                                </p>
+                                {group.links.map((subservice) => (
+                                  <Link
+                                    key={subservice.href}
+                                    href={subservice.href}
+                                    className="block rounded-lg px-4 py-2.5 text-sm leading-6 text-gray-600 hover:bg-brand-accent-neutral hover:text-brand-primary transition-all duration-200"
+                                    onClick={closeMenu}
+                                  >
+                                    {subservice.name}
+                                  </Link>
+                                ))}
+                                {group.href ? (
+                                  <Link
+                                    href={group.href}
+                                    className="block rounded-lg px-4 py-2.5 text-sm font-semibold leading-6 text-brand-primary hover:bg-brand-accent-neutral transition-all duration-200"
+                                    onClick={closeMenu}
+                                  >
+                                    Ver todos
+                                  </Link>
+                                ) : null}
+                              </div>
+                            ))
+                          : item.subservices!.map((subservice) => (
+                              <Link
+                                key={subservice.name}
+                                href={subservice.href}
+                                className="block rounded-lg px-4 py-2.5 text-sm leading-6 text-gray-600 hover:bg-brand-accent-neutral hover:text-brand-primary transition-all duration-200"
+                                onClick={closeMenu}
+                              >
+                                {subservice.name}
+                              </Link>
+                            ))}
+                        {item.href &&
+                        (!item.groups?.length ||
+                          !item.groups.some((group) => group.href === item.href)) ? (
                           <Link
-                            key={subservice.name}
-                            href={subservice.href}
-                            className="block rounded-lg px-4 py-2.5 text-sm leading-6 text-gray-600 hover:bg-brand-accent-neutral hover:text-brand-primary transition-all duration-200"
+                            href={item.href}
+                            className="mt-2 block rounded-lg px-4 py-2.5 text-sm font-semibold leading-6 text-brand-primary hover:bg-brand-accent-neutral transition-all duration-200"
                             onClick={closeMenu}
                           >
-                            {subservice.name}
+                            Ver todas las opciones
                           </Link>
-                        ))}
+                        ) : null}
                       </div>
                     </div>
                   )}

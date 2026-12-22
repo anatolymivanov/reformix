@@ -25,6 +25,7 @@ export const PAPEL_SERVICE_META: AlcanceServiceMeta = {
   slug: PAPEL_SLUG,
   label: PAPEL_SERVICE_LABEL,
   path: `/alcance-proyecto/${PAPEL_SLUG}`,
+  kind: 'leaf',
 };
 
 export type PapelAlcanceTipo =

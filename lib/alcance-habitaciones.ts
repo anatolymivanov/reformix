@@ -25,6 +25,7 @@ export const HABITACIONES_SERVICE_META: AlcanceServiceMeta = {
   slug: HABITACIONES_SLUG,
   label: HABITACIONES_SERVICE_LABEL,
   path: `/alcance-proyecto/${HABITACIONES_SLUG}`,
+  kind: 'leaf',
 };
 
 export type HabitacionesTamanoModo = 'm2-aprox' | 'adjunto' | 'medir-visita' | '';

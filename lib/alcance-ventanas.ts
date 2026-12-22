@@ -25,6 +25,7 @@ export const VENTANAS_SERVICE_META: AlcanceServiceMeta = {
   slug: VENTANAS_SLUG,
   label: VENTANAS_SERVICE_LABEL,
   path: `/alcance-proyecto/${VENTANAS_SLUG}`,
+  kind: 'leaf',
 };
 
 export type VentanasNumHuecos =

@@ -25,6 +25,7 @@ export const INTERIORISMO_SERVICE_META: AlcanceServiceMeta = {
   slug: INTERIORISMO_SLUG,
   label: INTERIORISMO_SERVICE_LABEL,
   path: `/alcance-proyecto/${INTERIORISMO_SLUG}`,
+  kind: 'leaf',
 };
 
 export type InteriorismoTipoLocal =

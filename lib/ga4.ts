@@ -9,6 +9,10 @@ import {
   inferServiceFromPath,
   type ContactChannel,
 } from '@/lib/ga4-params'
+import {
+  inferProductIdFromPath,
+  inferProductPrimaryServiceFromPath,
+} from '@/lib/product-landings/tracking'
 
 export type GaEventParams = Record<string, string | number | boolean | undefined>
 
@@ -74,7 +78,11 @@ function trackLeadClick(eventName: string, opts: LeadClickOpts): void {
   const pagePath = currentPagePath()
   trackGaEvent(eventName, {
     page_path: pagePath,
-    service: opts.service ?? inferServiceFromPath(pagePath),
+    service:
+      opts.service ??
+      (inferProductPrimaryServiceFromPath(pagePath) ||
+        inferServiceFromPath(pagePath)),
+    product_id: inferProductIdFromPath(pagePath) || undefined,
     link_url: opts.linkUrl,
     link_text: opts.linkText,
     cta_id: opts.ctaId,
@@ -119,6 +127,7 @@ export function trackFormStart(opts: { service?: string } = {}): void {
   trackGaEvent('form_start', {
     page_path: pagePath,
     service: opts.service || inferServiceFromPath(pagePath) || undefined,
+    product_id: inferProductIdFromPath(pagePath) || undefined,
   })
 }
 
@@ -127,6 +136,7 @@ export function trackFormSubmit(opts: { service?: string } = {}): void {
   trackGaEvent('form_submit', {
     page_path: pagePath,
     service: opts.service || inferServiceFromPath(pagePath) || undefined,
+    product_id: inferProductIdFromPath(pagePath) || undefined,
   })
 }
 
@@ -138,6 +148,7 @@ export function trackFormError(opts: {
   trackGaEvent('form_error', {
     page_path: pagePath,
     service: opts.service || inferServiceFromPath(pagePath) || undefined,
+    product_id: inferProductIdFromPath(pagePath) || undefined,
     error_type: opts.errorType,
   })
 }

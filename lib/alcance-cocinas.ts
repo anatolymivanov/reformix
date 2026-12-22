@@ -25,6 +25,7 @@ export const COCINAS_SERVICE_META: AlcanceServiceMeta = {
   slug: COCINAS_SLUG,
   label: COCINAS_SERVICE_LABEL,
   path: `/alcance-proyecto/${COCINAS_SLUG}`,
+  kind: 'leaf',
 };
 
 export type CocinasAlcanceTipo =

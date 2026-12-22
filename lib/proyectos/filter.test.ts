@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {
   HOME_FEATURED_LIMIT,
+  PROJECT_SIBLING_LIMIT,
   PROJECTS_PAGE_SIZE,
   diversifyProjectsForIndex,
   filterProjectsByType,
@@ -10,10 +11,12 @@ import {
   primaryFilterId,
   projectMatchesFilter,
   selectHomeFeaturedProjects,
+  selectRelatedProjects,
 } from './filter.ts';
 
 assert.equal(PROJECTS_PAGE_SIZE, 6);
 assert.equal(HOME_FEATURED_LIMIT, 3);
+assert.equal(PROJECT_SIBLING_LIMIT, 3);
 
 const sample = [
   { slug: 'old', serviceSlugs: ['rehabilitacion-casas'], municipioSlug: 'castelldefels' },
@@ -212,6 +215,24 @@ assert.equal(
 
 assert.deepEqual(selectHomeFeaturedProjects([]), []);
 assert.equal(selectHomeFeaturedProjects(homePool, 0).length, 0);
+
+const siblingPool = [
+  { slug: 'current-bath', serviceSlugs: ['reformas-banos', 'alicatado'], municipioSlug: 'esparreguera' },
+  { slug: 'other-bath-same-city', serviceSlugs: ['reformas-banos'], municipioSlug: 'esparreguera' },
+  { slug: 'kitchen-same-city', serviceSlugs: ['reformas-cocinas'], municipioSlug: 'esparreguera' },
+  { slug: 'bath-bcn', serviceSlugs: ['reformas-banos', 'fontaneria'], municipioSlug: 'barcelona' },
+  { slug: 'fachada', serviceSlugs: ['rehabilitacion-casas'], municipioSlug: 'castelldefels' },
+  { slug: 'papel', serviceSlugs: ['instalacion-papel-pintado'], municipioSlug: 'barcelona' },
+];
+const siblings = selectRelatedProjects(siblingPool[0]!, siblingPool);
+assert.equal(siblings.length, PROJECT_SIBLING_LIMIT);
+assert.ok(siblings.every((p) => p.slug !== 'current-bath'), 'related teaser excludes current project');
+assert.ok(
+  siblings.some((p) => p.slug === 'other-bath-same-city' || p.slug === 'bath-bcn'),
+  `related teaser prefers same work type: ${siblings.map((p) => p.slug).join(',')}`,
+);
+assert.equal(selectRelatedProjects(siblingPool[0]!, siblingPool, 0).length, 0);
+assert.deepEqual(selectRelatedProjects(siblingPool[0]!, [siblingPool[0]!]), []);
 
 console.log('proyectos filter tests: ok');
 console.log('first-6 diversified:', firstSix.map((p) => `${p.slug}/${p.municipioSlug}`).join(' · '));

@@ -140,6 +140,11 @@ export function buildAlcanceOpsEmailHtml(opts: {
       <h2 style="color:#1a1a1a;border-bottom:2px solid #d97706;padding-bottom:10px;">
         Alcance de proyecto — ${escapeHtml(meta.label)}
       </h2>
+      ${
+        meta.kind === 'product'
+          ? `<p style="margin:8px 0;font-size:13px;color:#4b5563;">kind: product · productId: ${escapeHtml(meta.productId || meta.slug)} · scopeId: ${escapeHtml(meta.scopeId || meta.slug)}</p>`
+          : ''
+      }
       <p style="margin:12px 0 4px;font-size:15px;color:#111827;">
         <strong>${escapeHtml(fullName)}</strong><br />
         <span style="color:#4b5563;font-size:13px;">
@@ -190,6 +195,11 @@ export function buildAlcanceOpsTelegramHtml(opts: {
   const parts: string[] = [
     '<b>📋 Alcance proyecto</b>',
     `<b>${escapeHtml(meta.label)}</b> — ${fullName}`,
+    ...(meta.kind === 'product'
+      ? [
+          `kind: product · productId: ${escapeHtml(meta.productId || meta.slug)} · scopeId: ${escapeHtml(meta.scopeId || meta.slug)}`,
+        ]
+      : []),
     `Nombre: ${escapeHtml(data.nombre.trim())} · Apellidos: ${escapeHtml(data.apellidos.trim())}`,
   ];
 
@@ -247,6 +257,9 @@ export function buildAlcanceOpsVCard(
     obra ? `Obra: ${obra}` : null,
     mapsUrl ? `Mapa: ${mapsUrl}` : null,
     `Fuente: reformix.barcelona/${sourcePath}`,
+    meta.kind === 'product'
+      ? `kind: product · productId: ${meta.productId || meta.slug} · scopeId: ${meta.scopeId || meta.slug}`
+      : null,
   ].filter(Boolean) as string[];
 
   const lines = [

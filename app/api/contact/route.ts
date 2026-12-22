@@ -11,6 +11,7 @@ import {
   shouldAttachMontajeNotify,
 } from '@/lib/contact-montaje-notify';
 import { normalizeContactService } from '@/lib/contact-services';
+import { resolveContactLead } from '@/lib/product-landings';
 import {
   formatVisitTrailHtml,
   formatVisitTrailText,
@@ -35,6 +36,8 @@ async function sendTelegramNotification(data: {
   email: string;
   phone: string;
   service?: string;
+  productId?: string;
+  relatedServices?: string[];
   message: string;
   visitTrail: VisitTrail;
 }) {
@@ -52,6 +55,8 @@ async function sendTelegramNotification(data: {
 📧 Email: ${data.email}
 📱 Teléfono: ${data.phone}
 ${serviceLabel ? `🔧 Servicio: ${serviceLabel}` : ''}
+${data.productId ? `📦 Producto: ${data.productId}` : ''}
+${data.relatedServices?.length ? `🧩 Oficios: ${data.relatedServices.join(', ')}` : ''}
 
 💬 Mensaje:
 ${data.message}
@@ -79,11 +84,12 @@ ${formatVisitTrailText(data.visitTrail)}
       console.error('Telegram API error:', response.status, responseData);
     }
 
-    if (shouldAttachMontajeNotify(data.service)) {
+    if (shouldAttachMontajeNotify(data.service, data.productId)) {
       const montajeHtml = buildMontajeContactTelegramHtml({
         name: data.name,
         phone: data.phone,
         service: data.service,
+        productId: data.productId,
       });
 
       const montajeRes = await fetch(
@@ -116,8 +122,16 @@ ${formatVisitTrailText(data.visitTrail)}
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, phone, message, service, turnstileToken, visitTrail: rawVisitTrail } =
-      body;
+    const {
+      name,
+      email,
+      phone,
+      message,
+      service,
+      productId,
+      turnstileToken,
+      visitTrail: rawVisitTrail,
+    } = body;
     const visitTrail = normalizeVisitTrail(rawVisitTrail);
 
     // Verify Cloudflare Turnstile token if configured
@@ -254,12 +268,22 @@ export async function POST(request: NextRequest) {
       email,
       phone,
       service,
+      productId,
       message,
       visitTrail,
       timestamp: new Date().toISOString(),
     });
 
-    const normalizedService = normalizeContactService(service);
+    const lead = resolveContactLead({ productId, service });
+    if (!lead.ok) {
+      return NextResponse.json({ error: lead.error }, { status: 400 });
+    }
+
+    const normalizedService = normalizeContactService(
+      lead.service ?? service,
+    );
+    const resolvedProductId = lead.product?.productId;
+    const relatedServices = lead.product?.relatedServices;
 
     // Send Telegram notification
     try {
@@ -268,6 +292,8 @@ export async function POST(request: NextRequest) {
         email,
         phone,
         service: normalizedService,
+        productId: resolvedProductId,
+        relatedServices,
         message,
         visitTrail,
       });
@@ -277,11 +303,15 @@ export async function POST(request: NextRequest) {
 
     const serviceLabel = resolveServiceLabel(normalizedService);
     const emailSubject = buildContactEmailSubject(name, normalizedService);
-    const montajeBlock = shouldAttachMontajeNotify(normalizedService)
+    const montajeBlock = shouldAttachMontajeNotify(
+      normalizedService,
+      resolvedProductId,
+    )
       ? buildMontajeContactEmailBlock({
           name,
           phone,
           service: normalizedService,
+          productId: resolvedProductId,
         })
       : '';
     const trailHtml = formatVisitTrailHtml(visitTrail);
@@ -295,6 +325,8 @@ export async function POST(request: NextRequest) {
           <p style="margin: 10px 0;"><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
           <p style="margin: 10px 0;"><strong>Teléfono:</strong> ${phone}</p>
           <p style="margin: 10px 0;"><strong>Servicio:</strong> ${serviceLabel || 'No especificado'}</p>
+          ${resolvedProductId ? `<p style="margin: 10px 0;"><strong>Producto:</strong> ${resolvedProductId}</p>` : ''}
+          ${relatedServices?.length ? `<p style="margin: 10px 0;"><strong>Oficios:</strong> ${relatedServices.join(', ')}</p>` : ''}
         </div>
         <div style="margin-top: 20px; padding: 20px; background-color: #ffffff; border-left: 4px solid #d97706;">
           <h3 style="color: #1a1a1a; margin-top: 0;">Mensaje:</h3>

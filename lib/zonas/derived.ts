@@ -17,7 +17,11 @@ import {
   LEAF_SERVICES,
   servicePillarPath,
 } from './leaf-services';
-import { getCoveredForCity, getLandingsForCity } from './matrix';
+import {
+  getCoveredForCity,
+  getLandingsForCity,
+  getLandingsForService,
+} from './matrix';
 import type {
   City,
   GeoPageContent,
@@ -37,16 +41,55 @@ export type ServiceAreaGroupView = {
   cities: ServiceAreaCityLink[];
 };
 
-/** Groups for ServiceAreas /zonas index — linked to city hubs. */
-export function getServiceAreaGroups(): ServiceAreaGroupView[] {
-  return CITY_GROUPS.map((group) => ({
+/** Two-column groups on homepage / service landings. Garraf stays on /zonas. */
+export const LANDING_SERVICE_AREA_GROUP_IDS = [
+  'barcelona-amb',
+  'valles-occidental',
+] as const;
+
+function groupsForDisplay(
+  groupIds: readonly string[] | undefined,
+  hrefForCity: (slug: string) => string,
+): ServiceAreaGroupView[] {
+  const groups = groupIds
+    ? CITY_GROUPS.filter((group) => groupIds.includes(group.id))
+    : CITY_GROUPS;
+  return groups.map((group) => ({
     title: group.title,
     cities: CITIES.filter((c) => c.groupId === group.id).map((c) => ({
       name: c.name,
       slug: c.slug,
-      href: cityHubPath(c.slug),
+      href: hrefForCity(c.slug),
     })),
   }));
+}
+
+/** Groups for /zonas index — all registry groups, linked to city hubs. */
+export function getServiceAreaGroups(): ServiceAreaGroupView[] {
+  return groupsForDisplay(undefined, cityHubPath);
+}
+
+/** Groups for ServiceAreas on homepage and main landings: two columns, no orphan row. */
+export function getLandingServiceAreaGroups(): ServiceAreaGroupView[] {
+  return groupsForDisplay(LANDING_SERVICE_AREA_GROUP_IDS, cityHubPath);
+}
+
+/**
+ * ServiceAreas on a spoke leaf: cities with a geo landing for this service
+ * link to `/zonas/{city}/{service}` (extra dofollow inlink); others → city hub.
+ * Same two landing groups as homepage.
+ */
+export function getServiceAreaGroupsForLeaf(
+  serviceSlug: string,
+): ServiceAreaGroupView[] {
+  const landingCities = new Set(
+    getLandingsForService(serviceSlug).map((c) => c.citySlug),
+  );
+  return groupsForDisplay(LANDING_SERVICE_AREA_GROUP_IDS, (slug) =>
+    landingCities.has(slug)
+      ? geoServicePath(slug, serviceSlug)
+      : cityHubPath(slug),
+  );
 }
 
 export type HubServiceLink = {

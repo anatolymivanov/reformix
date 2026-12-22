@@ -2,7 +2,11 @@
 // Using inline SVG instead of react-icons to avoid client-side JavaScript
 
 import Link from 'next/link';
-import { getCityByName, getServiceAreaGroups } from '@/lib/zonas';
+import {
+  getCityByName,
+  getLandingServiceAreaGroups,
+  getServiceAreaGroupsForLeaf,
+} from '@/lib/zonas';
 
 interface ServiceArea {
   title: string;
@@ -14,6 +18,11 @@ interface ServiceAreasProps {
   intro?: string;
   /** Defaults to registry groups from `lib/zonas`. */
   areas?: ServiceArea[];
+  /**
+   * When set (spoke leaf), city links prefer `/zonas/{city}/{leaf}` landings
+   * so geo pages get a second dofollow inlink from the pillar.
+   */
+  leafServiceSlug?: string;
 }
 
 const MapIcon = () => (
@@ -31,10 +40,21 @@ export default function ServiceAreas({
   title = 'Áreas de Servicio',
   intro = 'Con base en Sabadell, nuestro principal radio de acción es el Vallès Occidental, aunque también realizamos proyectos en Barcelona y las ciudades más cercanas.',
   areas,
+  leafServiceSlug,
 }: ServiceAreasProps) {
+  const registryGroups = leafServiceSlug
+    ? getServiceAreaGroupsForLeaf(leafServiceSlug)
+    : getLandingServiceAreaGroups();
+
+  const hrefByCityName = new Map(
+    registryGroups.flatMap((group) =>
+      group.cities.map((c) => [c.name, c.href] as const),
+    ),
+  );
+
   const resolved =
     areas ??
-    getServiceAreaGroups().map((group) => ({
+    registryGroups.map((group) => ({
       title: group.title,
       cities: group.cities.map((c) => c.name),
     }));
@@ -66,7 +86,7 @@ export default function ServiceAreas({
                 </h3>
                 <p className="text-brand-text-body leading-relaxed">
                   {area.cities.map((name, i) => {
-                    const href = cityHref(name);
+                    const href = hrefByCityName.get(name) ?? cityHref(name);
                     const sep = i < area.cities.length - 1 ? ', ' : '';
                     if (!href) {
                       return (

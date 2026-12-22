@@ -88,6 +88,10 @@ const ContactSection = dynamic(() => import("@/app/components/blocks/ContactSect
   loading: () => <div className="py-16" />, // Placeholder
 });
 
+const HomeProfiler = dynamic(() => import("@/app/components/blocks/HomeProfiler"), {
+  loading: () => <div className="py-16 bg-gray-50" />,
+});
+
 // Use inline SVG instead of icons to avoid loading @heroicons/react bundle
 // This reduces initial JavaScript bundle size significantly
 const DocumentIcon = () => (
@@ -177,6 +181,7 @@ export default async function HomePage() {
         features={features}
         columns={4}
       />
+      <HomeProfiler />
       <AboutSection
         logoPath="/images/reformix-logo-vertical-white.webp"
         text="Con sede en Sabadell, Reformix Barcelona es una empresa de reformas que sirve a toda el área de Barcelona y el Vallès Occidental. Contamos con equipo propio de profesionales para la rehabilitación completa de pisos, asegurando siempre la coordinación de gremios y el cumplimiento de plazos."
@@ -193,7 +198,7 @@ export default async function HomePage() {
             services: [
               "Reformas integrales de pisos",
               "Rehabilitación de casas",
-              "Proyectos de interiorismo"
+              "Proyectos llave en mano"
             ],
             image: reformasIntegralesData.image,
             imageAlt: reformasIntegralesData.imageAlt,
@@ -229,7 +234,7 @@ export default async function HomePage() {
             ctaHref: "/servicios-tecnicos"
           },
           {
-            title: "Reformas Comerciales",
+            title: "Servicios para empresas",
             subtitle: "— Impulsa Tu Negocio",
             description: "Un espacio de trabajo funcional o un local atractivo son clave para tu éxito. Realizamos reformas de oficinas y locales comerciales que no solo renuevan la estética, sino que mejoran la productividad y la experiencia de tus clientes, cumpliendo siempre la normativa vigente.",
             services: [
@@ -240,7 +245,7 @@ export default async function HomePage() {
             image: reformasComercialesData.image,
             imageAlt: reformasComercialesData.imageAlt,
             ctaText: "Ver soluciones para empresas",
-            ctaHref: "/reformas-comerciales"
+            ctaHref: "/servicios-para-empresas"
           }
         ]}
       />

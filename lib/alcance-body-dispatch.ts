@@ -27,6 +27,12 @@ import {
   validateBanosAlcancePayload,
 } from './alcance-banos';
 import {
+  buildCambioBaneraSummaryHtml,
+  buildCambioBaneraSummaryTelegramHtml,
+  buildCambioBaneraVCard,
+  validateCambioBaneraAlcancePayload,
+} from './alcance-cambio-banera';
+import {
   buildCalefaccionSummaryHtml,
   buildCalefaccionSummaryTelegramHtml,
   buildCalefaccionVCard,
@@ -152,6 +158,16 @@ import {
   buildSalonesVCard,
   validateSalonesAlcancePayload,
 } from './alcance-salones';
+import {
+  buildProductAlcanceSummaryHtml,
+  buildProductAlcanceSummaryTelegramHtml,
+  buildProductAlcanceVCard,
+  getProductAlcanceConfig,
+  listProductAlcanceSlugs,
+  sanitizeProductAlcancePayload,
+  validateProductAlcancePayload,
+  type AlcanceProductPayload,
+} from './alcance-product/index';
 import type { AlcanceServiceMeta } from './alcance-shared';
 import {
   alcanceFullName,
@@ -235,6 +251,12 @@ const HANDLERS: Record<string, Handler> = {
     buildBanosSummaryTelegramHtml,
     buildBanosSummaryHtml,
     buildBanosVCard,
+  ),
+  'cambio-banera-por-ducha': wrap(
+    validateCambioBaneraAlcancePayload,
+    buildCambioBaneraSummaryTelegramHtml,
+    buildCambioBaneraSummaryHtml,
+    buildCambioBaneraVCard,
   ),
   'pintura-interior': wrap(
     validatePinturaAlcancePayload,
@@ -388,12 +410,43 @@ const HANDLERS: Record<string, Handler> = {
   ),
 };
 
+function productHandler(slug: string): Handler | undefined {
+  const config = getProductAlcanceConfig(slug);
+  if (!config) return undefined;
+  return wrap<AlcanceProductPayload>(
+    (data) =>
+      validateProductAlcancePayload(
+        config,
+        sanitizeProductAlcancePayload(config, data),
+      ),
+    (data, fileNames, meta) =>
+      buildProductAlcanceSummaryTelegramHtml(
+        config,
+        sanitizeProductAlcancePayload(config, data),
+        fileNames,
+        meta,
+      ),
+    (data, fileNames, meta) =>
+      buildProductAlcanceSummaryHtml(
+        config,
+        sanitizeProductAlcancePayload(config, data),
+        fileNames,
+        meta,
+      ),
+    (data, submittedAt, meta) =>
+      buildProductAlcanceVCard(config, data, submittedAt, meta),
+  );
+}
+
 export function isAlcanceBodySlugImplemented(slug: string): boolean {
-  return Object.prototype.hasOwnProperty.call(HANDLERS, slug);
+  return (
+    Object.prototype.hasOwnProperty.call(HANDLERS, slug) ||
+    Boolean(getProductAlcanceConfig(slug))
+  );
 }
 
 export function listImplementedAlcanceBodySlugs(): string[] {
-  return Object.keys(HANDLERS);
+  return [...Object.keys(HANDLERS), ...listProductAlcanceSlugs()];
 }
 
 export function dispatchAlcanceBody(
@@ -402,7 +455,7 @@ export function dispatchAlcanceBody(
   fileNames: string[],
   meta: AlcanceServiceMeta,
 ): { ok: true; summary: AlcanceBuiltSummary } | { ok: false; error: string } {
-  const handler = HANDLERS[slug];
+  const handler = HANDLERS[slug] ?? productHandler(slug);
   if (!handler) {
     return {
       ok: false,

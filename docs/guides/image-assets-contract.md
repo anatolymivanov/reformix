@@ -39,9 +39,10 @@ Embedded XMP — **rights / hygiene / provenance**, не рычаг под кл�
 
 ### Strip (обязательно)
 
-- GPS / координаты
+- GPS / координаты — **кроме** AI-обложек geo city hub (`reformas-{city}-hub-hero.webp`): туда писать центроид municipio (решение 2026-12-22, [`hero-ai-tracker.md`](../product-landings/hero-ai-tracker.md) §P8). Proyectos и прочие растры — по-прежнему без GPS.
 - Модель камеры, серийники
 - Мусор экспорта (Canva titles вроде «Proyecto 2 - 22», чужие CreatorTool)
+- Следы AI-генерации (C2PA, prompt, OpenAI/ChatGPT в Software/CreatorTool) — на hero из пайплайна P8
 
 Практически: **re-encode → записать только канонический XMP**.
 

@@ -13,6 +13,14 @@ export const CITY_GROUPS: CityGroup[] = [
     id: 'garraf',
     title: 'Garraf',
   },
+  {
+    id: 'maresme',
+    title: 'Maresme',
+  },
+  {
+    id: 'selva',
+    title: 'Selva',
+  },
 ];
 
 /**
@@ -96,6 +104,12 @@ export const CITIES: City[] = [
   {
     slug: 'gava',
     name: 'Gavà',
+    groupId: 'barcelona-amb',
+    comarca: 'Baix Llobregat',
+  },
+  {
+    slug: 'esparreguera',
+    name: 'Esparreguera',
     groupId: 'barcelona-amb',
     comarca: 'Baix Llobregat',
   },
@@ -227,6 +241,20 @@ export const CITIES: City[] = [
     groupId: 'garraf',
     comarca: 'Garraf',
   },
+  // Maresme
+  {
+    slug: 'premia-de-mar',
+    name: 'Premià de Mar',
+    groupId: 'maresme',
+    comarca: 'Maresme',
+  },
+  // Selva
+  {
+    slug: 'lloret-de-mar',
+    name: 'Lloret de Mar',
+    groupId: 'selva',
+    comarca: 'Selva',
+  },
 ];
 
 const BY_SLUG = new Map(CITIES.map((c) => [c.slug, c]));
@@ -241,6 +269,7 @@ export const GEO_LANDING_CITY_SLUGS = ['barcelona', 'sabadell'] as const;
  * Wave 1: docs/local-landings/wave1-g5-montcada-barbera.md
  * Wave 2: docs/local-landings/wave2-g5-terrassa-badalona.md
  * Wave 3: docs/local-landings/wave3-g5-cerdanyola-sant-cugat.md
+ * Wave 4 (proof cities): docs/local-landings/wave4-g5-proof-cities.md
  */
 export const GEO_SELECTIVE_LANDINGS = [
   { citySlug: 'montcada-i-reixac', serviceSlug: 'reformas-banos' },
@@ -263,6 +292,14 @@ export const GEO_SELECTIVE_LANDINGS = [
   { citySlug: 'cerdanyola-del-valles', serviceSlug: 'reformas-oficinas' },
   { citySlug: 'sant-cugat-del-valles', serviceSlug: 'reformas-integrales-pisos' },
   { citySlug: 'sant-cugat-del-valles', serviceSlug: 'reformas-banos' },
+  { citySlug: 'sant-cugat-del-valles', serviceSlug: 'alicatado' },
+  { citySlug: 'sant-cugat-del-valles', serviceSlug: 'albanileria' },
+  { citySlug: 'esparreguera', serviceSlug: 'reformas-banos' },
+  { citySlug: 'esparreguera', serviceSlug: 'reformas-cocinas' },
+  { citySlug: 'lloret-de-mar', serviceSlug: 'reformas-banos' },
+  { citySlug: 'lloret-de-mar', serviceSlug: 'alicatado' },
+  { citySlug: 'premia-de-mar', serviceSlug: 'reformas-habitaciones' },
+  { citySlug: 'premia-de-mar', serviceSlug: 'pintura-interior' },
 ] as const;
 
 export function getCityBySlug(slug: string): City | undefined {

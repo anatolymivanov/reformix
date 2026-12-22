@@ -200,7 +200,7 @@ export default async function ClinicasCentrosSanitariosPage() {
         });
         const breadcrumbSchema = generateBreadcrumbSchema([
           { name: 'Inicio', url: '/' },
-          { name: 'Reformas Comerciales', url: '/reformas-comerciales' },
+          { name: 'Servicios para empresas', url: '/servicios-para-empresas' },
           { name: 'Clínicas y Centros Sanitarios', url: '/clinicas-centros-sanitarios' },
         ]);
         

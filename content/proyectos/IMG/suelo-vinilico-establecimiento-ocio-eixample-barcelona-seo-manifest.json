@@ -1,0 +1,58 @@
+[
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/antes-01-suelo-gris.webp",
+    "file": "antes-01-suelo-gris.webp",
+    "phase": "antes",
+    "title": "antes 01 suelo gris",
+    "source": "ocio/IMG_20250620_200101.jpg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/antes-02-moqueta-verde.webp",
+    "file": "antes-02-moqueta-verde.webp",
+    "phase": "antes",
+    "title": "antes 02 moqueta verde",
+    "source": "ocio/IMG-20250725-WA0015.jpg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/proceso-01-vinilo-podio.webp",
+    "file": "proceso-01-vinilo-podio.webp",
+    "phase": "proceso",
+    "title": "proceso 01 vinilo podio",
+    "source": "ocio/IMG-20250726-WA0008.jpeg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/proceso-02-vinilo-pasillo.webp",
+    "file": "proceso-02-vinilo-pasillo.webp",
+    "phase": "proceso",
+    "title": "proceso 02 vinilo pasillo",
+    "source": "ocio/IMG-20250727-WA0001.jpeg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/proceso-03-escalones.webp",
+    "file": "proceso-03-escalones.webp",
+    "phase": "proceso",
+    "title": "proceso 03 escalones",
+    "source": "ocio/IMG-20250728-WA0003.jpeg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/despues-01-escalones-perfil.webp",
+    "file": "despues-01-escalones-perfil.webp",
+    "phase": "despues",
+    "title": "despues 01 escalones perfil",
+    "source": "ocio/IMG_20250728_190826.jpg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/despues-02-sala-acabada.webp",
+    "file": "despues-02-sala-acabada.webp",
+    "phase": "despues",
+    "title": "despues 02 sala acabada",
+    "source": "ocio/IMG_20250728_190835.jpg"
+  },
+  {
+    "src": "/images/proyectos/suelo-vinilico-establecimiento-ocio-eixample-barcelona/despues-03-podio-dorado.webp",
+    "file": "despues-03-podio-dorado.webp",
+    "phase": "despues",
+    "title": "despues 03 podio dorado",
+    "source": "ocio/IMG-20250729-WA0005.jpeg"
+  }
+]

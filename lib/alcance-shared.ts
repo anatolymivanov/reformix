@@ -6,6 +6,10 @@
 
 import { getMunicipioSuggestionNames } from './zonas/cities';
 import { getAlcanceEntry } from './alcance-registry';
+import {
+  canRenderProductPage,
+  getProductBySlug,
+} from './product-landings/registry';
 
 export const MAX_ALCANCE_FILES = 5;
 export const MAX_ALCANCE_FILE_BYTES = 10 * 1024 * 1024;
@@ -44,6 +48,9 @@ export type AlcanceServiceMeta = {
   slug: string;
   label: string;
   path: string;
+  kind: 'leaf' | 'product';
+  productId?: string;
+  scopeId?: string;
 };
 
 export function isAlcanceMimeAllowed(mime: string): boolean {
@@ -215,24 +222,77 @@ export function resolveAlcanceServiceMeta(
 ): { ok: true; meta: AlcanceServiceMeta } | { ok: false; error: string } {
   const slug = (service || 'montaje-muebles-cocinas').trim();
   const entry = getAlcanceEntry(slug);
-  if (!entry) {
+  if (entry) {
     return {
-      ok: false,
-      error: 'Servicio de cuestionario no reconocido.',
+      ok: true,
+      meta: {
+        slug: entry.slug,
+        label: entry.label,
+        path: entry.path,
+        kind: 'leaf',
+      },
     };
   }
+
+  const product = getProductBySlug(slug);
+  if (product && product.type !== 'hub') {
+    if (!canRenderProductPage(product)) {
+      return {
+        ok: false,
+        error: 'Este cuestionario aún no está disponible. Usa el enlace de la solicitud o WhatsApp.',
+      };
+    }
+    return {
+      ok: true,
+      meta: {
+        slug: product.slug,
+        label: product.label,
+        path: `/alcance-proyecto/${product.slug}`,
+        kind: 'product',
+        productId: product.productId,
+        scopeId: product.scopeId,
+      },
+    };
+  }
+
   return {
-    ok: true,
-    meta: {
-      slug: entry.slug,
-      label: entry.label,
-      path: entry.path,
-    },
+    ok: false,
+    error: 'Servicio de cuestionario no reconocido.',
   };
 }
 
-/** All 28 leaf bodies are wired in `alcance-body-dispatch.ts`. */
+/** Leaf bodies + product bodies wired in `alcance-body-dispatch.ts`. */
 const IMPLEMENTED_ALCANCE_BODIES = new Set([
+  'cambio-banera-por-ducha',
+  'quitar-gotele-alisar-paredes',
+  'renovacion-cocina-sin-obra',
+  'instalacion-parquet-laminado',
+  'instalacion-suelo-vinilico',
+  'instalacion-puertas-interiores',
+  'rehabilitacion-fachadas',
+  'instalacion-armarios-empotrados',
+  'acuchillado-barnizado-parquet',
+  'instalacion-encimeras',
+  'instalacion-mamparas',
+  'instalacion-falsos-techos',
+  'division-espacios-pladur',
+  'apertura-cocinas-al-salon',
+  'reparacion-humedades',
+  'reparacion-danos-por-agua',
+  'moho-y-condensacion',
+  'insonorizacion-viviendas',
+  'reparacion-techos-tras-filtraciones',
+  'vivienda-fria-aislamiento',
+  'puesta-a-punto-viviendas',
+  'adaptacion-viviendas-accesibilidad',
+  'servicios-para-administradores-fincas',
+  'reformas-pisos-para-alquilar',
+  'reformas-viviendas-para-vender',
+  'adecuacion-locales-nuevos-inquilinos',
+  'reparacion-desperfectos-fin-alquiler',
+  'obra-en-vivienda-habitada',
+  'reformas-vivienda-heredada',
+  'reformas-segunda-residencia',
   'montaje-muebles-cocinas',
   'reformas-cocinas',
   'reformas-banos',

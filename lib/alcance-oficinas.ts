@@ -26,6 +26,7 @@ export const OFICINAS_SERVICE_META: AlcanceServiceMeta = {
   slug: OFICINAS_SLUG,
   label: OFICINAS_SERVICE_LABEL,
   path: `/alcance-proyecto/${OFICINAS_SLUG}`,
+  kind: 'leaf',
 };
 
 export interface AlcanceOficinasPayload {

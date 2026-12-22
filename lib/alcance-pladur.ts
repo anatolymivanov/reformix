@@ -25,6 +25,7 @@ export const PLADUR_SERVICE_META: AlcanceServiceMeta = {
   slug: PLADUR_SLUG,
   label: PLADUR_SERVICE_LABEL,
   path: `/alcance-proyecto/${PLADUR_SLUG}`,
+  kind: 'leaf',
 };
 
 export type PladurTrabajoTipo =

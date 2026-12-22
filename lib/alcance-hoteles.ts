@@ -26,6 +26,7 @@ export const HOTELES_SERVICE_META: AlcanceServiceMeta = {
   slug: HOTELES_SLUG,
   label: HOTELES_SERVICE_LABEL,
   path: `/alcance-proyecto/${HOTELES_SLUG}`,
+  kind: 'leaf',
 };
 
 export interface AlcanceHotelesPayload {

@@ -25,6 +25,7 @@ export const INTEGRALES_SERVICE_META: AlcanceServiceMeta = {
   slug: INTEGRALES_SLUG,
   label: INTEGRALES_SERVICE_LABEL,
   path: `/alcance-proyecto/${INTEGRALES_SLUG}`,
+  kind: 'leaf',
 };
 
 export type IntegralesAlcanceTipo =

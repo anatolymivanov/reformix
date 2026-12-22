@@ -22,6 +22,7 @@ export default function ContactForm({ service }: ContactFormProps) {
   const donorService = normalizeContactService(
     searchParams.get('service') || service || '',
   );
+  const donorProductId = searchParams.get('productId')?.trim() || '';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -408,6 +409,7 @@ export default function ContactForm({ service }: ContactFormProps) {
         },
         body: JSON.stringify({
           ...formData,
+          ...(donorProductId ? { productId: donorProductId } : {}),
           turnstileToken,
           visitTrail,
         }),

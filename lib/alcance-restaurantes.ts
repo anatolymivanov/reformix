@@ -26,6 +26,7 @@ export const RESTAURANTES_SERVICE_META: AlcanceServiceMeta = {
   slug: RESTAURANTES_SLUG,
   label: RESTAURANTES_SERVICE_LABEL,
   path: `/alcance-proyecto/${RESTAURANTES_SLUG}`,
+  kind: 'leaf',
 };
 
 export interface AlcanceRestaurantesPayload {

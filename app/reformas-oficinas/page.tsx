@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   BuildingOfficeIcon,
   UserGroupIcon,
@@ -201,7 +202,7 @@ export default async function ReformasOficinasPage() {
         });
         const breadcrumbSchema = generateBreadcrumbSchema([
           { name: 'Inicio', url: '/' },
-          { name: 'Reformas Comerciales', url: '/reformas-comerciales' },
+          { name: 'Servicios para empresas', url: '/servicios-para-empresas' },
           { name: 'Reformas de Oficinas', url: '/reformas-oficinas' },
         ]);
         
@@ -214,6 +215,7 @@ export default async function ReformasOficinasPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="reformas-oficinas" />
       <ServiceGeoFooter leafServiceSlug="reformas-oficinas" />
       <CTA
         title="Transforma tu Espacio de Trabajo"

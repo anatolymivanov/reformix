@@ -41,7 +41,7 @@
     *   Aislamiento térmico y acústico
 *   **Enlace:** `Conoce nuestros servicios técnicos ->`
 
-#### **4. Reformas Comerciales y de Oficinas: Impulsa Tu Negocio**
+#### **4. Servicios para empresas: Impulsa Tu Negocio**
 *   **Descripción:** Creamos espacios de trabajo y comerciales funcionales, modernos y listos para recibir a tus clientes.
 *   **Lista de servicios:**
     *   Reformas de oficinas

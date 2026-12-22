@@ -1,12 +1,10 @@
 import type { GeoPageContent } from './types';
 
 /**
- * Unique geo-service copy — Sant Cugat del Vallès (G5 Wave 3 pack ×2).
- * L3 angles live in entities (Assessor, housing núcleo/urbanización, Can Calopa)
- * — body must not restate them.
- * Editorial raise 2026-12-06: cut tipología/Assessor/Can Calopa spam; diverge from Terrassa clone.
- * Voice pass 2026-12-06: cut telegraphic process stamps.
- * Diverge pass 2026-12-06: spine = habitado/fases + núcleo↔urbanización (≠ TER scale / BAD denseness / CER S-587 lead).
+ * Unique geo-service copy — Sant Cugat del Vallès
+ * (Wave 3 pack ×2 + Wave 4 alicatado/albañilería).
+ * Wave 4 alicatado spine = muro/jardín + núcleo↔urbanización (≠ Lloret costa/baño).
+ * L3 angles live in entities — body must not restate them.
  */
 export const GEO_PAGE_CONTENT_SANT_CUGAT: GeoPageContent[] = [
   {
@@ -36,7 +34,7 @@ export const GEO_PAGE_CONTENT_SANT_CUGAT: GeoPageContent[] = [
       },
     ],
     sectionsIntro:
-      'El coste de una integral en Sant Cugat se mueve por si convives con la obra, por núcleo o urbanización, por cuánto se abre la planta y por los acabados.',
+      'En Sant Cugat el presupuesto de una integral depende de si convives con la obra, de núcleo o urbanización, de cuánto se abre la planta y de los acabados.',
     sections: [
       {
         heading: 'Obra por fases',
@@ -58,7 +56,7 @@ export const GEO_PAGE_CONTENT_SANT_CUGAT: GeoPageContent[] = [
     districts: {
       title: 'Integrales que pedimos medir en Sant Cugat',
       intro:
-        'Cómo se vive la obra y cómo se entra a la vivienda marcan el plan. Tres encargos:',
+        'Cómo se vive la obra y cómo se entra a la vivienda marcan el plan. Casos que pedimos medir:',
       items: [
         {
           name: 'Familia en casa durante la obra',
@@ -186,5 +184,180 @@ export const GEO_PAGE_CONTENT_SANT_CUGAT: GeoPageContent[] = [
       },
     ],
   },
-];
 
+  {
+    citySlug: 'sant-cugat-del-valles',
+    serviceSlug: 'alicatado',
+    metaTitle: 'Alicatado en Sant Cugat del Vallès | Presupuesto cerrado',
+    metaDescription:
+      'Alicatado en Sant Cugat: baño, cocina o muro de jardín con soporte y pendientes medidos. Núcleo o urbanización, restos planificados.',
+    intro: [
+      'En Sant Cugat el alicatado interior y el revestimiento de un muro de jardín no comparten el mismo plan: humedad, pendientes y acceso de parcela cambian el desglose.',
+      'Medimos soporte y formato en visita. En el núcleo pesan portal y vecinos; en urbanización, la descarga de piezas. Los restos salen según el plan — no al rellano.',
+    ],
+    workAreasIntro:
+      'Separamos interior húmedo, obra de parcela y retirada de restos antes de pedir material.',
+    workAreas: [
+      {
+        heading: 'Interior húmedo',
+        body: 'Baño o cocina: planeidad, sellado y encuentros de ducha o fregadero. No se presupuesta como un solado seco.',
+      },
+      {
+        heading: 'Muro de parcela',
+        body: 'Hormigón, bordillo o zócalo exterior: pendientes y drenaje se miran in situ antes de revestir.',
+      },
+      {
+        heading: 'Runa y remates',
+        body: 'Recortes y escombro salen con contenedor, gestor o Can Calopa según volumen. Remates cierran el encargo.',
+      },
+    ],
+    sectionsIntro:
+      'Lo que diferencia el presupuesto es si el trabajo es de baño, de jardín, si hay que picar y cómo se llega al inmueble.',
+    sections: [
+      {
+        heading: 'Baño frente a cocina',
+        body: 'Sellado y encuentros pesan tanto como la pieza. Zona húmeda ≠ revestir un muro al aire.',
+      },
+      {
+        heading: 'Jardín y bordillo',
+        body: 'Revestir exterior exige soporte y pendientes distintas. La visita fija tipología de parcela.',
+      },
+      {
+        heading: 'Picar lo viejo',
+        body: 'Demoler revestimiento alarga jornadas frente a colocar sobre base ya estable.',
+      },
+      {
+        heading: 'Núcleo o parcela',
+        body: 'Subida de cajas y salida de restos cambian con portal o acceso de parcela.',
+      },
+    ],
+    districts: {
+      title: 'Alicatados que pedimos medir en Sant Cugat',
+      intro: 'El desglose sale del soporte y del acceso. Encargos que vemos:',
+      items: [
+        {
+          name: 'Muro de jardín o zócalo',
+          note: 'Pendientes y bordillo medidos; no es el mismo plan que un alicatado de piso.',
+        },
+        {
+          name: 'Baño en urbanización',
+          note: 'Descarga más holgada; igual sellamos encuentros de ducha como en cualquier zona húmeda.',
+        },
+        {
+          name: 'Paño puntual en piso de núcleo',
+          note: 'Limitamos la zona; franjas de polvo y escombro se acuerdan con la finca.',
+        },
+      ],
+    },
+    faq: [
+      {
+        question: '¿Alicatáis muros de jardín y bordillos?',
+        answer:
+          'Sí, si el soporte y el acceso lo permiten. Medimos pendientes; no es el mismo alcance que un baño.',
+      },
+      {
+        question: '¿Incluís demoler el revestimiento viejo?',
+        answer:
+          'Si está en el alcance, sí. Sobre soporte listo, la demolición queda fuera.',
+      },
+      {
+        question: '¿Núcleo y urbanización se organizan igual?',
+        answer:
+          'La pieza se mide igual; la descarga y el escombro no. El plan refleja portal o parcela.',
+      },
+      {
+        question: '¿Comunicación previa para un muro exterior?',
+        answer:
+          'Revestir en el mismo perímetro no es lo mismo que demoler y rehacer soporte. Lo contrastamos en la visita.',
+      },
+    ],
+  },
+
+  {
+    citySlug: 'sant-cugat-del-valles',
+    serviceSlug: 'albanileria',
+    metaTitle: 'Albañilería en Sant Cugat del Vallès | Presupuesto cerrado',
+    metaDescription:
+      'Albañilería en Sant Cugat: tabiques, derribos y bordillos de jardín con runa planificada. Alcance cerrado tras visita a la parcela o al piso.',
+    intro: [
+      'En Sant Cugat la albañilería de piso y la de jardín no se presupuestan igual: un tabique en núcleo no es un bordillo con acceso de parcela.',
+      'Picamos solo lo pedido. Contenedor o gestor quedan escritos antes de abrir; Can Calopa entra si el volumen y la fracción encajan.',
+    ],
+    workAreasIntro:
+      'Acotamos el derribo, el cerramiento y la obra de jardín con la tipología delante.',
+    workAreas: [
+      {
+        heading: 'Derribo acotado',
+        body: 'Abrimos solo el hueco o tabique pedido. Protegemos lo que queda y sacamos la runa el mismo día.',
+      },
+      {
+        heading: 'Tabiques nuevos',
+        body: 'Levantamos y rematamos listos para pintura o revestimiento. Cotas reales antes de levantar.',
+      },
+      {
+        heading: 'Jardín y bordillo',
+        body: 'Bordillos, soleras menores o encuentros con muro: pendientes y drenaje se miran in situ.',
+      },
+    ],
+    sectionsIntro:
+      'El presupuesto de albañilería en Sant Cugat cambia con el volumen de derribo, con si es interior o de parcela y con cómo se saca la runa.',
+    sections: [
+      {
+        heading: 'Hueco o tabique',
+        body: 'Encargo corto sin redistribución completa. El resto de la planta queda fuera.',
+      },
+      {
+        heading: 'Tabiquería nueva',
+        body: 'Remates para el siguiente oficio. Instalaciones que cruzan se coordinan en el plan.',
+      },
+      {
+        heading: 'Obra de jardín',
+        body: 'Bordillo, muro bajo o solera: no se presupuesta como un tabique de piso.',
+      },
+      {
+        heading: 'Parcela o portal',
+        body: 'La logística de escombro cambia el calendario aunque el m² se parezca.',
+      },
+    ],
+    districts: {
+      title: 'Albañilería que pedimos medir en Sant Cugat',
+      intro: 'El presupuesto sale del encargo real. Casos frecuentes:',
+      items: [
+        {
+          name: 'Bordillo o muro de jardín',
+          note: 'Acceso de parcela y runa dimensionados; no es obra de portal de núcleo.',
+        },
+        {
+          name: 'Tabique en piso habitado',
+          note: 'Franjas de ruido de la finca acordadas antes de picar; el resto protegido.',
+        },
+        {
+          name: 'Cierre menor acotado',
+          note: 'Solo lo pedido: sin abrir partidas vecinas ni redistribuir la planta.',
+        },
+      ],
+    },
+    faq: [
+      {
+        question: '¿Hacéis bordillos y muros de jardín?',
+        answer:
+          'Sí, en encargos acotados. Medimos acceso, pendientes y runa; no es el mismo plan que un tabique interior.',
+      },
+      {
+        question: '¿La retirada de escombro va incluida?',
+        answer:
+          'Sí, en el alcance. Contenedor, gestor o Can Calopa según volumen — no al portal.',
+      },
+      {
+        question: '¿Podéis demoler solo un tabique?',
+        answer:
+          'Sí. Acotamos ese elemento y protegemos el resto. Redistribución completa es otro alcance.',
+      },
+      {
+        question: '¿Hace falta licencia para un bordillo?',
+        answer:
+          'Un derribo menor no es tocar estructura o fachada. Identificamos el régimen con el alcance medido.',
+      },
+    ],
+  },
+];

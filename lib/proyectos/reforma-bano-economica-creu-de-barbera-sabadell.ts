@@ -164,7 +164,7 @@ export const project: Project = {
     {
       question: '¿Trabajáis en Creu de Barberà y en el resto de Sabadell?',
       answer:
-        'Sí. Este caso es en Creu de Barberà y cubrimos el resto de Sabadell. Con fotos del baño y del pasillo podemos orientarte antes de visitar.',
+        'Sí. Cubrimos Creu de Barberà y el resto de Sabadell. Con fotos del baño y del pasillo podemos orientarte antes de visitar.',
     },
     {
       question: '¿Se puede reformar un baño con poco presupuesto sin perder calidad?',

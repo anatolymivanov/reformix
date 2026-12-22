@@ -55,7 +55,9 @@ Geo-service создаём **только** для leaf-slug ниже.
 
 Исключено: `servicios-tecnicos`.
 
-## Reformas comerciales
+## Servicios para empresas
+
+`groupId` в registry остаётся `comerciales` (geo / alcance). Публичный лейбл и hub path: *Servicios para empresas* (`/servicios-para-empresas`).
 
 | Slug | Label |
 |------|-------|
@@ -66,7 +68,7 @@ Geo-service создаём **только** для leaf-slug ниже.
 | `gimnasios-centros-deportivos` | Gimnasios y centros deportivos |
 | `hoteles-alojamientos` | Hoteles y alojamientos |
 
-Исключено: `reformas-comerciales`.
+Исключено: `servicios-para-empresas` (category hub).
 
 ## URL geo-service
 

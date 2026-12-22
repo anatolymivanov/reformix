@@ -37,7 +37,7 @@ const GROUPS: { id: AlcanceGroupId; title: string }[] = [
   { id: 'integrales', title: 'Reformas Integrales' },
   { id: 'por-estancia', title: 'Reformas por Estancia' },
   { id: 'tecnicos', title: 'Servicios Técnicos' },
-  { id: 'comerciales', title: 'Reformas Comerciales' },
+  { id: 'comerciales', title: 'Servicios para empresas' },
 ];
 
 function entry(

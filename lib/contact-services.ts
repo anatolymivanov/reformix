@@ -3,7 +3,16 @@
 import {
   ALCANCE_MONTAJE_URL,
   getLiveAlcanceEntry,
+  type AlcanceRegistryEntry,
 } from './alcance-registry';
+import { isAlcanceBodyImplemented } from './alcance-shared';
+import {
+  canRenderProductPage,
+  getProductById,
+  getProductBySlug,
+  isLiveProduct,
+} from './product-landings/registry';
+import { DEFAULT_SITE_URL } from './site-url';
 
 export { ALCANCE_MONTAJE_URL, getLiveAlcanceEntry };
 
@@ -33,10 +42,6 @@ export const CONTACT_SERVICE_GROUPS: ContactServiceGroup[] = [
         label: 'Reformas integrales de pisos',
       },
       { value: 'rehabilitacion-casas', label: 'Rehabilitación de casas' },
-      {
-        value: 'interiorismo-colaboracion',
-        label: 'Interiorismo en colaboración',
-      },
       { value: 'reformas-integrales', label: 'Reformas integrales (general)' },
     ],
   },
@@ -89,7 +94,7 @@ export const CONTACT_SERVICE_GROUPS: ContactServiceGroup[] = [
     ],
   },
   {
-    label: 'Reformas comerciales',
+    label: 'Servicios para empresas',
     options: [
       { value: 'reformas-oficinas', label: 'Reformas de oficinas' },
       {
@@ -107,8 +112,12 @@ export const CONTACT_SERVICE_GROUPS: ContactServiceGroup[] = [
       },
       { value: 'hoteles-alojamientos', label: 'Hoteles y alojamientos' },
       {
-        value: 'reformas-comerciales',
-        label: 'Reformas comerciales (general)',
+        value: 'interiorismo-colaboracion',
+        label: 'Ejecución para estudios',
+      },
+      {
+        value: 'servicios-para-empresas',
+        label: 'Servicios para empresas (general)',
       },
     ],
   },
@@ -123,6 +132,7 @@ const LEGACY_SERVICE_MAP: Record<string, string> = {
   'reforma-integral': 'reformas-integrales',
   'reforma-cocina': 'reformas-cocinas',
   'reforma-bano': 'reformas-banos',
+  'reformas-comerciales': 'servicios-para-empresas',
 };
 
 const LABEL_BY_VALUE: Record<string, string> = Object.fromEntries(
@@ -147,11 +157,43 @@ export function isMontajeService(service?: string | null): boolean {
   return normalizeContactService(service) === MONTAJE_SERVICE;
 }
 
-/** True when this leaf already has a live alcance questionnaire CTA. */
+export type LiveLeadAlcance = Pick<
+  AlcanceRegistryEntry,
+  'slug' | 'label' | 'url'
+>;
+
+/**
+ * Questionnaire offered from a contact lead.
+ * Product lead → product alcance. Leaf lead → leaf. No auto-substitution.
+ */
+export function getLiveLeadAlcance(input: {
+  productId?: string | null;
+  service?: string | null;
+}): LiveLeadAlcance | null {
+  if (input.productId) {
+    const product = getProductById(input.productId);
+    if (
+      !product ||
+      !isLiveProduct(product) ||
+      !isAlcanceBodyImplemented(product.slug)
+    ) {
+      return null;
+    }
+    return {
+      slug: product.slug,
+      label: product.label,
+      url: `${DEFAULT_SITE_URL}/alcance-proyecto/${product.slug}`,
+    };
+  }
+  return getLiveAlcanceEntry(normalizeContactService(input.service));
+}
+
+/** True when this leaf or live product already has a questionnaire CTA. */
 export function hasLiveAlcanceQuestionnaire(
   service?: string | null,
+  productId?: string | null,
 ): boolean {
-  return getLiveAlcanceEntry(normalizeContactService(service)) != null;
+  return getLiveLeadAlcance({ productId, service }) != null;
 }
 
 /** First token for «Hola Juliana». */
@@ -174,6 +216,10 @@ export function serviceFromPathname(pathname: string): string {
     return parts[2];
   }
   if (LABEL_BY_VALUE[root]) return root;
+  const product = getProductBySlug(root);
+  if (product && canRenderProductPage(product)) {
+    return product.delivery?.primaryService ?? '';
+  }
   return '';
 }
 
@@ -186,21 +232,36 @@ export function withContactServiceDonor(
   if (/[?&]service=/.test(href)) return href;
 
   const service = serviceFromPathname(pathname);
-  if (!service) return href;
+  const clean = pathname.split('?')[0]?.split('#')[0] ?? '';
+  const root = clean.replace(/\/+$/, '').replace(/^\//, '').split('/')[0] ?? '';
+  const product = getProductBySlug(root);
+  const visibleProduct = product && canRenderProductPage(product) ? product : null;
+  if (!service && !visibleProduct) return href;
 
   const hashIndex = href.indexOf('#');
   const hash = hashIndex >= 0 ? href.slice(hashIndex) : '';
   const base = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
-  const sep = base.includes('?') ? '&' : '?';
-  return `${base}${sep}service=${encodeURIComponent(service)}${hash}`;
+  const params = new URLSearchParams(
+    base.includes('?') ? base.slice(base.indexOf('?') + 1) : '',
+  );
+  const pathOnly = base.includes('?') ? base.slice(0, base.indexOf('?')) : base;
+  if (service && !params.has('service')) {
+    params.set('service', service);
+  }
+  if (visibleProduct && !params.has('productId')) {
+    params.set('productId', visibleProduct.productId);
+  }
+  const query = params.toString();
+  return `${pathOnly}${query ? `?${query}` : ''}${hash}`;
 }
 
 /** Suggested reply text with live alcance questionnaire link. */
 export function buildAlcanceEmailReplyText(
   fullName: string,
   service?: string | null,
+  productId?: string | null,
 ): string {
-  const entry = getLiveAlcanceEntry(normalizeContactService(service));
+  const entry = getLiveLeadAlcance({ productId, service });
   const first = firstNameFromFullName(fullName) || 'hola';
   if (!entry) {
     return [
@@ -230,8 +291,9 @@ export function buildAlcanceEmailReplyText(
 export function buildAlcanceWhatsAppPrefill(
   fullName: string,
   service?: string | null,
+  productId?: string | null,
 ): string {
-  const entry = getLiveAlcanceEntry(normalizeContactService(service));
+  const entry = getLiveLeadAlcance({ productId, service });
   const first = firstNameFromFullName(fullName) || 'hola';
   if (!entry) {
     return `Hola ${first}, soy Irina de Reformix. Gracias por tu consulta — te respondemos en breve.`;
@@ -244,6 +306,7 @@ export function buildAlcanceWhatsAppUrl(
   phone: string,
   fullName: string,
   service?: string | null,
+  productId?: string | null,
 ): string | null {
   const cleaned = phone.trim().replace(/[\s\-().]/g, '');
   let digits = cleaned.startsWith('+') ? cleaned.slice(1) : cleaned;
@@ -252,7 +315,7 @@ export function buildAlcanceWhatsAppUrl(
   if (!cleaned.startsWith('+') && digits.length === 9 && /^[679]/.test(digits)) {
     digits = `34${digits}`;
   }
-  const text = buildAlcanceWhatsAppPrefill(fullName, service);
+  const text = buildAlcanceWhatsAppPrefill(fullName, service, productId);
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
@@ -290,12 +353,22 @@ export function buildAlcanceContactEmailBlock(input: {
   name: string;
   phone: string;
   service?: string | null;
+  productId?: string | null;
 }): string {
-  const entry = getLiveAlcanceEntry(normalizeContactService(input.service));
+  const entry = getLiveLeadAlcance(input);
   if (!entry) return '';
 
-  const replyText = buildAlcanceEmailReplyText(input.name, entry.slug);
-  const waUrl = buildAlcanceWhatsAppUrl(input.phone, input.name, entry.slug);
+  const replyText = buildAlcanceEmailReplyText(
+    input.name,
+    input.service,
+    input.productId,
+  );
+  const waUrl = buildAlcanceWhatsAppUrl(
+    input.phone,
+    input.name,
+    input.service,
+    input.productId,
+  );
   const waButton = waUrl
     ? `<p style="margin:16px 0 8px;">
         <a href="${escapeHtml(waUrl)}"
@@ -330,12 +403,20 @@ export function buildAlcanceContactTelegramHtml(input: {
   name: string;
   phone: string;
   service?: string | null;
+  productId?: string | null;
 }): string {
-  const entry = getLiveAlcanceEntry(normalizeContactService(input.service));
+  const entry = getLiveLeadAlcance(input);
   if (!entry) return '';
 
-  const replyText = escapeHtml(buildAlcanceEmailReplyText(input.name, entry.slug));
-  const waUrl = buildAlcanceWhatsAppUrl(input.phone, input.name, entry.slug);
+  const replyText = escapeHtml(
+    buildAlcanceEmailReplyText(input.name, input.service, input.productId),
+  );
+  const waUrl = buildAlcanceWhatsAppUrl(
+    input.phone,
+    input.name,
+    input.service,
+    input.productId,
+  );
   const parts = [
     `<b>${escapeHtml(entry.label)} — siguiente paso</b>`,
     `Cuestionario: <a href="${escapeHtml(entry.url)}">abrir cuestionario</a>`,

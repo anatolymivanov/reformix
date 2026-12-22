@@ -7,6 +7,7 @@ import { buildCityHubJsonLd } from '@/lib/schema/zonas';
 import {
   cityGeoMeta,
   entityDisplayName,
+  getCityHubHero,
   getCitySlugs,
   getHubPageModel,
   hubFaqItems,
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `https://www.reformix.barcelona/zonas/${model.city.slug}`,
       pagePath: `/zonas/${model.city.slug}`,
       keywords: hubMetaKeywords(copyCity),
+      image: getCityHubHero(model.city.slug, model.city.name).src,
       geo: cityGeoMeta(model.city),
     }),
   };

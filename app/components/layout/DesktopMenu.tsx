@@ -17,6 +17,11 @@ interface NavigationItem {
   href: string
   icon: React.ComponentType<{ className?: string }>
   subservices: Array<{ name: string; href: string }>
+  groups?: Array<{
+    title: string
+    href?: string
+    links: Array<{ name: string; href: string }>
+  }>
 }
 
 interface DesktopMenuProps {
@@ -65,11 +70,23 @@ function SubserviceLink({
   )
 }
 
-function VerTodasLink({ href, active }: { href: string; active: boolean }) {
+function VerTodasLink({
+  href,
+  active,
+  label = 'Ver todas las opciones',
+  compact,
+}: {
+  href: string
+  active: boolean
+  label?: string
+  compact?: boolean
+}) {
   return (
     <Link
       href={href}
-      className={`flex items-center px-5 py-3 text-sm font-semibold transition-all duration-150 ${
+      className={`flex items-center text-sm font-semibold transition-all duration-150 ${
+        compact ? 'px-4 py-2.5' : 'px-5 py-3'
+      } ${
         active
           ? 'bg-brand-primary text-white'
           : 'text-brand-primary hover:bg-brand-accent-neutral'
@@ -80,7 +97,7 @@ function VerTodasLink({ href, active }: { href: string; active: boolean }) {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </span>
-      Ver todas las opciones
+      {label}
     </Link>
   )
 }
@@ -89,7 +106,10 @@ export default function DesktopMenu({ navigation }: DesktopMenuProps) {
   return (
     <div className="hidden lg:flex lg:gap-x-10">
       {navigation.map((item) => {
-        const isMultiColumn = item.subservices.length > MULTI_COLUMN_THRESHOLD
+        const grouped = Boolean(item.groups?.length)
+        const groupCount = item.groups?.length ?? 0
+        const isMultiColumn =
+          grouped || item.subservices.length > MULTI_COLUMN_THRESHOLD
 
         return (
           <Menu key={item.name} as="div" className="relative">
@@ -109,13 +129,58 @@ export default function DesktopMenu({ navigation }: DesktopMenuProps) {
             >
               <Menu.Items
                 className={`absolute z-10 mt-3 origin-top-left rounded-xl bg-white shadow-xl ring-1 ring-gray-900/5 focus:outline-none overflow-hidden ${
-                  isMultiColumn
-                    ? 'left-1/2 w-[36rem] -translate-x-1/2'
-                    : 'left-0 w-64'
+                  groupCount >= 3
+                    ? 'left-1/2 w-[48rem] -translate-x-1/2'
+                    : grouped
+                      ? 'left-0 w-[36rem]'
+                      : isMultiColumn
+                        ? 'left-1/2 w-[36rem] -translate-x-1/2'
+                        : 'left-0 w-64'
                 }`}
               >
                 <div className="py-2">
-                  {isMultiColumn ? (
+                  {grouped ? (
+                    <div
+                      className={`grid items-stretch gap-x-2 px-1 ${
+                        groupCount >= 3 ? 'grid-cols-3' : 'grid-cols-2'
+                      }`}
+                    >
+                      {item.groups!.map((group) => (
+                        <div key={group.title} className="flex h-full flex-col py-1">
+                          <p className="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-brand-text-heading">
+                            {group.title}
+                          </p>
+                          <div className="flex flex-1 flex-col">
+                            {group.links.map((subservice) => (
+                              <Menu.Item key={subservice.href}>
+                                {({ active }) => (
+                                  <SubserviceLink
+                                    subservice={subservice}
+                                    active={active}
+                                    compact
+                                  />
+                                )}
+                              </Menu.Item>
+                            ))}
+                            {group.href ? (
+                              <div className="mt-auto border-t border-gray-100 pt-1">
+                                <Menu.Item>
+                                  {({ active }) => (
+                                    <VerTodasLink
+                                      href={group.href!}
+                                      active={active}
+                                      label="Ver todos"
+                                      compact
+                                    />
+                                  )}
+                                </Menu.Item>
+                              </div>
+                            ) : null}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : isMultiColumn ? (
                     <div className="grid grid-cols-2 gap-x-1">
                       {item.subservices.map((subservice) => (
                         <Menu.Item key={subservice.name}>
@@ -134,10 +199,18 @@ export default function DesktopMenu({ navigation }: DesktopMenuProps) {
                       </Menu.Item>
                     ))
                   )}
-                  <div className="my-2 border-t border-gray-100"></div>
-                  <Menu.Item>
-                    {({ active }) => <VerTodasLink href={item.href} active={active} />}
-                  </Menu.Item>
+                  {item.href &&
+                  (!grouped ||
+                    !item.groups!.some((group) => group.href === item.href)) ? (
+                    <>
+                      <div className="my-2 border-t border-gray-100"></div>
+                      <Menu.Item>
+                        {({ active }) => (
+                          <VerTodasLink href={item.href} active={active} />
+                        )}
+                      </Menu.Item>
+                    </>
+                  ) : null}
                 </div>
               </Menu.Items>
             </Transition>

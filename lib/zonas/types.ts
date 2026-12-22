@@ -1,6 +1,11 @@
 /** Shared types for local landings registry (`/zonas/**`). */
 
-export type CityGroupId = 'barcelona-amb' | 'valles-occidental' | 'garraf';
+export type CityGroupId =
+  | 'barcelona-amb'
+  | 'valles-occidental'
+  | 'garraf'
+  | 'maresme'
+  | 'selva';
 
 export type City = {
   slug: string;

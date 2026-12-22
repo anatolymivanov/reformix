@@ -25,6 +25,7 @@ export const BANOS_SERVICE_META: AlcanceServiceMeta = {
   slug: BANOS_SLUG,
   label: BANOS_SERVICE_LABEL,
   path: `/alcance-proyecto/${BANOS_SLUG}`,
+  kind: 'leaf',
 };
 
 export type BanosTipoEstancia =

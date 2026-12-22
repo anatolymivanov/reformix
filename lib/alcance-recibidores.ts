@@ -25,6 +25,7 @@ export const RECIBIDORES_SERVICE_META: AlcanceServiceMeta = {
   slug: RECIBIDORES_SLUG,
   label: RECIBIDORES_SERVICE_LABEL,
   path: `/alcance-proyecto/${RECIBIDORES_SLUG}`,
+  kind: 'leaf',
 };
 
 export type RecibidoresTamanoModo =

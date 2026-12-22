@@ -25,6 +25,7 @@ export const ELECTRICIDAD_SERVICE_META: AlcanceServiceMeta = {
   slug: ELECTRICIDAD_SLUG,
   label: ELECTRICIDAD_SERVICE_LABEL,
   path: `/alcance-proyecto/${ELECTRICIDAD_SLUG}`,
+  kind: 'leaf',
 };
 
 export type ElectricidadTrabajoTipo =

@@ -9,6 +9,7 @@ export {
   proyectos,
   HOME_FEATURED_LIMIT,
   HOME_PRIORITY_MUNICIPIOS,
+  PROJECT_SIBLING_LIMIT,
   PROJECTS_PAGE_SIZE,
   PROJECT_FILTER_GROUPS,
   diversifyProjectsForIndex,
@@ -20,6 +21,7 @@ export {
   primaryFilterId,
   projectMatchesFilter,
   selectHomeFeaturedProjects,
+  selectRelatedProjects,
 } from './proyectos/index';
 
 export type {

@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   Square3Stack3DIcon,
   ShieldCheckIcon,
@@ -328,6 +329,7 @@ export default async function PladurPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="pladur" />
       <ServiceGeoFooter leafServiceSlug="pladur" />
       <CTA
         title="Transforma tu Espacio con Pladur"

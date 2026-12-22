@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   ShieldCheckIcon,
   UserGroupIcon,
@@ -329,6 +330,7 @@ export default async function ImpermeabilizacionesPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="impermeabilizaciones" />
       <ServiceGeoFooter leafServiceSlug="impermeabilizaciones" />
       <CTA
         title="Protege tu Vivienda contra Filtraciones"

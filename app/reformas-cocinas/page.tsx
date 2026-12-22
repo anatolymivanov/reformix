@@ -10,6 +10,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   SparklesIcon,
   CalendarDaysIcon,
@@ -337,6 +338,7 @@ export default async function ReformasCocinasPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="reformas-cocinas" />
       <ServiceGeoFooter leafServiceSlug="reformas-cocinas" />
       <CTA
         title="¿Hablamos de tu Nueva Cocina?"

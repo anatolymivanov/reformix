@@ -11,6 +11,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema } from "@/app/components/common/JsonLd";
 import { buildCollectionPageJsonLd } from "@/lib/schema/utility-pages";
 import { Metadata } from "next";
+import Link from "next/link";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
 import {
   CalendarDaysIcon,
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     description: "Reformas Integrales en Barcelona y Vallès Occidental. Proyectos llave en mano con garantía y presupuesto cerrado. ¡Pide tu presupuesto!",
     url: "https://www.reformix.barcelona/reformas-integrales",
     pagePath: "/reformas-integrales",
-    image: "/images/reformas-integrales.webp", // Page-specific image if available, falls back to reformas-barcelona-salon-hero.webp
+    image: "/images/reformas-integrales-categoria-hero.webp",
     keywords: ["reformas integrales", "reforma integral Barcelona", "reforma integral llave en mano", "rehabilitación casas", "reforma integral pisos"],
   }),
 };
@@ -138,8 +139,8 @@ export default async function ReformasIntegralesPage() {
           text: "Pedir presupuesto para mi reforma",
           href: "/contacto"
         }}
-        backgroundImage="/images/reformas-integrales-en-barcelona.webp"
-        imageAlt="Reforma integral de piso en Barcelona con acabados de alta calidad"
+        backgroundImage="/images/reformas-integrales-categoria-hero.webp"
+        imageAlt="Piso reformado de forma integral con salón y acceso a otras estancias en Barcelona"
       />
       <FeatureGrid
         features={features}
@@ -155,6 +156,15 @@ export default async function ReformasIntegralesPage() {
         subtitle="Cada proyecto es único. Nos especializamos en la transformación completa de diferentes tipos de viviendas, ofreciendo siempre una solución a medida, desde la redistribución de un piso hasta la rehabilitación completa de una casa."
         services={services}
       />
+      <p className="container mx-auto px-4 max-w-3xl pb-4 text-center text-brand-text-body">
+        ¿Ya tienes proyecto de arquitecto o interiorista?{' '}
+        <Link
+          href="/interiorismo-colaboracion"
+          className="font-semibold text-brand-primary hover:underline"
+        >
+          Ejecutamos el proyecto de tu estudio.
+        </Link>
+      </p>
       <FeatureGrid
         title="Tranquilidad y Valor: Nuestros Compromisos Contigo"
         subtitle="Ya sea en un piso urbano o en una casa unifamiliar, nuestro enfoque integral aporta una serie de beneficios transversales que garantizan no solo un resultado estético, sino también una revalorización de tu propiedad y, sobre todo, tu tranquilidad durante el proceso."

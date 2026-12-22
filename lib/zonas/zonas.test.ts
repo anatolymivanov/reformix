@@ -64,6 +64,7 @@ import {
   getHubServiceLinks,
   groupHubServicesForDisplay,
   getLeafServiceBySlug,
+  getCityHubHero,
   getPillarHero,
   resolveServiceShareImage,
   getMunicipioSuggestionNames,
@@ -71,6 +72,8 @@ import {
   getProyectosForCityService,
   getProyectosForService,
   getServiceAreaGroups,
+  getLandingServiceAreaGroups,
+  getServiceAreaGroupsForLeaf,
   proyectosForPageSection,
   hubAboutText,
   hubCatalogGroupId,
@@ -90,9 +93,9 @@ import {
   isPublishableEntity,
 } from './index.ts';
 
-assert.equal(CITIES.length, 34, '34 service-area cities');
-assert.equal(new Set(CITIES.map((c) => c.slug)).size, 34, 'unique city slugs');
-assert.equal(new Set(CITIES.map((c) => c.name)).size, 34, 'unique city names');
+assert.equal(CITIES.length, 37, '37 service-area cities');
+assert.equal(new Set(CITIES.map((c) => c.slug)).size, 37, 'unique city slugs');
+assert.equal(new Set(CITIES.map((c) => c.name)).size, 37, 'unique city names');
 assert.ok(
   getCityBySlug('vilanova-i-la-geltru')?.groupId === 'garraf',
   'Vilanova in Garraf group',
@@ -133,6 +136,41 @@ for (const leaf of LEAF_SERVICES) {
 }
 assert.equal(resolveServiceShareImage('/zonas/barcelona'), undefined);
 assert.equal(resolveServiceShareImage('/contacto'), undefined);
+assert.equal(
+  getCityHubHero('barcelona', 'Barcelona').src,
+  '/images/reformas-barcelona-hub-hero.webp',
+);
+assert.equal(
+  getCityHubHero('hospitalet-de-llobregat', 'Hospitalet de Llobregat').src,
+  '/images/reformas-hospitalet-de-llobregat-hub-hero.webp',
+);
+assert.equal(
+  getCityHubHero('badalona', 'Badalona').src,
+  '/images/reformas-badalona-hub-hero.webp',
+);
+assert.equal(
+  getCityHubHero('sabadell', 'Sabadell').src,
+  '/images/reformas-sabadell-hub-hero.webp',
+);
+assert.equal(
+  getCityHubHero('sant-joan-despi', 'Sant Joan Despí').src,
+  '/images/reformas-sant-joan-despi-hub-hero.webp',
+);
+assert.equal(
+  getCityHubHero('lloret-de-mar', 'Lloret de Mar').src,
+  '/images/reformas-lloret-de-mar-hub-hero.webp',
+);
+for (const city of CITIES) {
+  assert.equal(
+    getCityHubHero(city.slug, city.name).src,
+    `/images/reformas-${city.slug}-hub-hero.webp`,
+    `city hub hero for ${city.slug}`,
+  );
+}
+assert.equal(
+  getCityHubHero('unknown-city', 'Nowhere').src,
+  '/images/reformas-barcelona-salon-hero.webp',
+);
 
 const contactLeafValues = CONTACT_SERVICE_GROUPS.flatMap((g) =>
   g.options.map((o) => o.value),
@@ -242,23 +280,102 @@ assert.equal(
 assert.equal(
   getGeoStatus('sant-cugat-del-valles', 'reformas-cocinas'),
   'covered',
-  'Sant Cugat cocinas stays covered (out of Wave 3 pack)',
+  'Sant Cugat cocinas stays covered (out of Wave 3+4 pack)',
 );
 assert.equal(
   getGeoStatus('sant-cugat-del-valles', 'reformas-oficinas'),
   'covered',
-  'Sant Cugat oficinas stays covered (out of Wave 3 pack)',
+  'Sant Cugat oficinas stays covered (out of Wave 3+4 pack)',
+);
+assert.equal(
+  getGeoStatus('sant-cugat-del-valles', 'alicatado'),
+  'landing',
+  'Sant Cugat Wave 4 alicatado landing',
+);
+assert.equal(
+  getGeoStatus('sant-cugat-del-valles', 'albanileria'),
+  'landing',
+  'Sant Cugat Wave 4 albañilería landing',
+);
+assert.equal(
+  getGeoStatus('esparreguera', 'reformas-banos'),
+  'landing',
+  'Esparreguera Wave 4 baños landing',
+);
+assert.equal(
+  getGeoStatus('esparreguera', 'reformas-cocinas'),
+  'landing',
+  'Esparreguera Wave 4 cocinas landing',
+);
+assert.equal(
+  getGeoStatus('esparreguera', 'pladur'),
+  'covered',
+  'Esparreguera other leaves stay covered',
+);
+assert.equal(
+  getGeoStatus('lloret-de-mar', 'reformas-banos'),
+  'landing',
+  'Lloret Wave 4 baños landing',
+);
+assert.equal(
+  getGeoStatus('lloret-de-mar', 'alicatado'),
+  'landing',
+  'Lloret Wave 4 alicatado landing',
+);
+assert.equal(
+  getGeoStatus('premia-de-mar', 'reformas-habitaciones'),
+  'landing',
+  'Premià Wave 4 habitaciones landing',
+);
+assert.equal(
+  getGeoStatus('premia-de-mar', 'pintura-interior'),
+  'landing',
+  'Premià Wave 4 pintura landing',
 );
 
 const suggestions = getMunicipioSuggestionNames();
-assert.equal(suggestions.length, 34);
+assert.equal(suggestions.length, 37);
 assert.deepEqual(
   suggestions,
   [...suggestions].sort((a, b) => a.localeCompare(b, 'es')),
 );
 
 const groups = getServiceAreaGroups();
-assert.equal(groups.length, 3);
+const landingGroups = getLandingServiceAreaGroups();
+const leafGroups = getServiceAreaGroupsForLeaf('reformas-banos');
+const bcnLeafHref = leafGroups
+  .flatMap((g) => g.cities)
+  .find((c) => c.slug === 'barcelona')?.href;
+assert.equal(bcnLeafHref, '/zonas/barcelona/reformas-banos');
+const hubOnlyHref = leafGroups
+  .flatMap((g) => g.cities)
+  .find((c) => c.slug === 'castelldefels')?.href;
+assert.equal(
+  hubOnlyHref,
+  '/zonas/castelldefels',
+  'cities without leaf landing keep hub href',
+);
+assert.equal(groups.length, 5);
+assert.equal(landingGroups.length, 2);
+assert.deepEqual(
+  landingGroups.map((g) => g.title),
+  ['Barcelona y Área Metropolitana', 'Vallès Occidental'],
+);
+assert.equal(
+  landingGroups.flatMap((g) => g.cities).some((c) => c.slug === 'sitges'),
+  false,
+  'Garraf cities stay off landing Áreas de Servicio',
+);
+assert.ok(
+  groups
+    .flatMap((g) => g.cities)
+    .some((c) => c.slug === 'sitges' && c.href === '/zonas/sitges'),
+  '/zonas index still lists Sitges',
+);
+assert.equal(
+  leafGroups.flatMap((g) => g.cities).some((c) => c.slug === 'vilanova-i-la-geltru'),
+  false,
+);
 assert.ok(groups.every((g) => g.cities.every((c) => c.href.startsWith('/zonas/'))));
 
 const bcnHubServices = getHubServiceLinks('barcelona');
@@ -316,7 +433,7 @@ assert.ok(bcnHubServices.every((s) => s.href.startsWith('/zonas/barcelona/')));
   );
   const scvHub = getHubServiceLinks('sant-cugat-del-valles');
   const scvLandings = scvHub.filter((s) => s.status === 'landing');
-  assert.equal(scvLandings.length, 2, 'Sant Cugat Wave 3 landings');
+  assert.equal(scvLandings.length, 4, 'Sant Cugat Wave 3+4 landings');
   assert.ok(
     scvLandings.every((s) =>
       s.href.startsWith('/zonas/sant-cugat-del-valles/'),
@@ -327,6 +444,20 @@ assert.ok(bcnHubServices.every((s) => s.href.startsWith('/zonas/barcelona/')));
       .filter((s) => s.status === 'covered')
       .every((s) => s.href.startsWith('/') && !s.href.includes('/zonas/')),
   );
+  const eprHub = getHubServiceLinks('esparreguera');
+  const eprLandings = eprHub.filter((s) => s.status === 'landing');
+  assert.equal(eprLandings.length, 2, 'Esparreguera Wave 4 landings');
+  assert.ok(
+    eprLandings.every((s) => s.href.startsWith('/zonas/esparreguera/')),
+  );
+  const lloHub = getHubServiceLinks('lloret-de-mar');
+  const lloLandings = lloHub.filter((s) => s.status === 'landing');
+  assert.equal(lloLandings.length, 2, 'Lloret Wave 4 landings');
+  assert.ok(lloLandings.every((s) => s.href.startsWith('/zonas/lloret-de-mar/')));
+  const preHub = getHubServiceLinks('premia-de-mar');
+  const preLandings = preHub.filter((s) => s.status === 'landing');
+  assert.equal(preLandings.length, 2, 'Premià Wave 4 landings');
+  assert.ok(preLandings.every((s) => s.href.startsWith('/zonas/premia-de-mar/')));
 }
 
 {
@@ -998,6 +1129,14 @@ for (const page of GEO_PAGE_CONTENT) {
     ['cerdanyola-del-valles', 'reformas-oficinas'],
     ['sant-cugat-del-valles', 'reformas-integrales-pisos'],
     ['sant-cugat-del-valles', 'reformas-banos'],
+    ['sant-cugat-del-valles', 'alicatado'],
+    ['sant-cugat-del-valles', 'albanileria'],
+    ['esparreguera', 'reformas-banos'],
+    ['esparreguera', 'reformas-cocinas'],
+    ['lloret-de-mar', 'reformas-banos'],
+    ['lloret-de-mar', 'alicatado'],
+    ['premia-de-mar', 'reformas-habitaciones'],
+    ['premia-de-mar', 'pintura-interior'],
   ] as const;
   for (const [city, service] of selectiveGeo) {
     const ents = getEntitiesForCityService(city, service, 4);
@@ -1033,6 +1172,18 @@ for (const page of GEO_PAGE_CONTENT) {
   assert.ok(
     LOCAL_ENTITIES.some((e) => e.id === 'scv-deixalleria-can-calopa'),
     'scv-deixalleria-can-calopa registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'epr-deixalleria-can-comelles'),
+    'epr-deixalleria-can-comelles registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'pre-deixalleria-la-suissa'),
+    'pre-deixalleria-la-suissa registered',
+  );
+  assert.ok(
+    LOCAL_ENTITIES.some((e) => e.id === 'llo-deixalleria-can-ribalaigua'),
+    'llo-deixalleria-can-ribalaigua registered',
   );
 }
 
@@ -1077,6 +1228,39 @@ for (const page of GEO_PAGE_CONTENT) {
     faqOverlap,
     [],
     `cross-page FAQ overlap SCV: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'esparreguera'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap EPR: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'lloret-de-mar'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap LLO: ${faqOverlap.join(' · ')}`,
+  );
+}
+
+{
+  const faqOverlap = crossPageFaqOverlapIssues(
+    GEO_PAGE_CONTENT.filter((p) => p.citySlug === 'premia-de-mar'),
+  );
+  assert.deepEqual(
+    faqOverlap,
+    [],
+    `cross-page FAQ overlap PRE: ${faqOverlap.join(' · ')}`,
   );
 }
 
@@ -1247,11 +1431,11 @@ for (const page of GEO_PAGE_CONTENT) {
   const sabTagged = getAllProyectos().filter(
     (p) => p.municipioSlug === 'sabadell',
   );
-  assert.equal(bcnTagged.length, 3, 'BCN tagged proyectos');
+  assert.equal(bcnTagged.length, 13, 'BCN tagged proyectos');
   assert.equal(
     sabTagged.length,
-    1,
-    'Sabadell has one tagged proyecto (section stays hidden below MIN_PROYECTOS_SECTION)',
+    3,
+    'Sabadell has three tagged proyectos (hub teaser can show)',
   );
 }
 

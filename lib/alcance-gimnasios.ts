@@ -26,6 +26,7 @@ export const GIMNASIOS_SERVICE_META: AlcanceServiceMeta = {
   slug: GIMNASIOS_SLUG,
   label: GIMNASIOS_SERVICE_LABEL,
   path: `/alcance-proyecto/${GIMNASIOS_SLUG}`,
+  kind: 'leaf',
 };
 
 export interface AlcanceGimnasiosPayload {

@@ -9,6 +9,7 @@ import JsonLd from "@/app/components/common/JsonLd";
 import { generateFAQSchema, generateServiceSchema, generateBreadcrumbSchema } from "@/app/components/common/JsonLd";
 import { Metadata } from "next";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import {
   LightBulbIcon,
   CalendarDaysIcon,
@@ -386,6 +387,7 @@ export default async function ReformasIntegralesPisosPage() {
           </>
         );
       })()}
+      <ProductLeafForks leafSlug="reformas-integrales-pisos" />
       <ServiceGeoFooter leafServiceSlug="reformas-integrales-pisos" />
       <CTA
         title="¿Imaginando tu Nuevo Piso? Hagámoslo Realidad"

@@ -6,6 +6,10 @@ import Image from 'next/image'
 import { openCookieSettings } from '@/lib/cookie-utils'
 import { BrandEmail } from '@/app/components/common/BrandEmail'
 import TrackedContactLink from '@/app/components/analytics/TrackedContactLink'
+import {
+  flattenSectionLinks,
+  listFooterSections,
+} from '@/lib/site-navigation'
 
 // Inline SVG icons to avoid loading @heroicons/react bundle
 const EnvelopeIcon = ({ className }: { className?: string }) => (
@@ -36,73 +40,17 @@ const Cog6ToothIcon = ({ className }: { className?: string }) => (
 /** Once per module load (not per render) — auto year without hydration churn. */
 const COPYRIGHT_YEAR = new Date().getFullYear()
 
-const navigation = {
-  reformasIntegrales: {
-    title: 'Reformas Integrales',
-    main: { name: 'Reformas Integrales', href: '/reformas-integrales' },
-    subservices: [
-      { name: 'Reformas Integrales de Pisos', href: '/reformas-integrales-pisos' },
-      { name: 'Rehabilitación de Casas', href: '/rehabilitacion-casas' },
-      { name: 'Interiorismo en Colaboración', href: '/interiorismo-colaboracion' },
-    ],
-  },
-  reformasEstancia: {
-    title: 'Reformas por Estancia',
-    main: { name: 'Reformas por Estancia', href: '/reformas-por-estancia' },
-    subservices: [
-      { name: 'Reformas de Cocinas', href: '/reformas-cocinas' },
-      { name: 'Reformas de Baños', href: '/reformas-banos' },
-      { name: 'Reformas de Salones', href: '/reformas-salones' },
-      { name: 'Reformas de Habitaciones', href: '/reformas-habitaciones' },
-      { name: 'Reformas de Terrazas y Balcones', href: '/reformas-terrazas-balcones' },
-      { name: 'Reformas de Recibidores', href: '/reformas-recibidores' },
-    ],
-  },
-  serviciosTecnicos: {
-    title: 'Servicios Técnicos',
-    main: { name: 'Servicios Técnicos', href: '/servicios-tecnicos' },
-    subservices: [
-      { name: 'Aislamiento Térmico y Acústico', href: '/aislamiento-termico-acustico' },
-      { name: 'Pladur y Falsos Techos', href: '/pladur' },
-      { name: 'Carpintería', href: '/carpinteria' },
-      { name: 'Fontanería', href: '/fontaneria' },
-      { name: 'Electricidad', href: '/electricidad' },
-      { name: 'Pintura Interior', href: '/pintura-interior' },
-      { name: 'Instalación de papel pintado', href: '/instalacion-papel-pintado' },
-      { name: 'Albañilería', href: '/albanileria' },
-      { name: 'Calefacción y Climatización', href: '/calefaccion-climatizacion' },
-      { name: 'Impermeabilizaciones', href: '/impermeabilizaciones' },
-      { name: 'Montaje de Muebles y Cocinas', href: '/montaje-muebles-cocinas' },
-    ],
-  },
-  reformasComerciales: {
-    title: 'Reformas Comerciales',
-    main: { name: 'Reformas Comerciales', href: '/reformas-comerciales' },
-    subservices: [
-      { name: 'Reformas de Oficinas', href: '/reformas-oficinas' },
-      { name: 'Locales Comerciales y Retail', href: '/locales-comerciales-retail' },
-      { name: 'Restaurantes y Bares', href: '/restaurantes-bares' },
-      { name: 'Clínicas y Centros Sanitarios', href: '/clinicas-centros-sanitarios' },
-      { name: 'Gimnasios y Centros Deportivos', href: '/gimnasios-centros-deportivos' },
-      { name: 'Hoteles y Alojamientos', href: '/hoteles-alojamientos' },
-    ],
-  },
-  legal: [
-    { name: 'Política de Privacidad', href: '/privacidad' },
-    { name: 'Aviso Legal', href: '/aviso-legal' },
-    { name: 'Política de Cookies', href: '/cookies' },
-    { name: 'Sitemap', href: '/sitemap_index.xml' },
-  ],
-}
+const LEGAL_LINKS = [
+  { name: 'Política de Privacidad', href: '/privacidad' },
+  { name: 'Aviso Legal', href: '/aviso-legal' },
+  { name: 'Política de Cookies', href: '/cookies' },
+  { name: 'Sitemap', href: '/sitemap_index.xml' },
+]
 
 export default function Footer() {
   const [isLegalOpen, setIsLegalOpen] = useState(false)
-  const [openServices, setOpenServices] = useState<Record<string, boolean>>({
-    reformasIntegrales: false,
-    reformasEstancia: false,
-    serviciosTecnicos: false,
-    reformasComerciales: false,
-  })
+  const sections = listFooterSections()
+  const [openServices, setOpenServices] = useState<Record<string, boolean>>({})
 
   return (
     <footer className="bg-brand-primary relative overflow-hidden" aria-labelledby="footer-heading">
@@ -159,33 +107,30 @@ export default function Footer() {
             <div className="md:mt-0">
               <div className="text-base font-bold leading-6 text-white mb-4">Servicios</div>
               <div className="space-y-3">
-                {(
-                  [
-                    ['reformasIntegrales', navigation.reformasIntegrales],
-                    ['reformasEstancia', navigation.reformasEstancia],
-                    ['serviciosTecnicos', navigation.serviciosTecnicos],
-                    ['reformasComerciales', navigation.reformasComerciales],
-                  ] as const
-                ).map(([key, group]) => {
-                  const isOpen = openServices[key]
+                {sections.map((section) => {
+                  const isOpen = Boolean(openServices[section.id])
+                  const links = flattenSectionLinks(section)
                   return (
-                    <div key={key}>
+                    <div key={section.id}>
                       {/* Link + toggle as siblings — never nest <a> inside <button> (hydration / a11y). */}
                       <div className="inline-flex items-center gap-2 text-sm font-semibold leading-6 text-white">
                         <Link
-                          href={group.main.href}
+                          href={section.href}
                           className="hover:text-brand-accent transition-colors"
                         >
-                          {group.title}
+                          {section.name}
                         </Link>
                         <button
                           type="button"
                           onClick={() =>
-                            setOpenServices({ ...openServices, [key]: !isOpen })
+                            setOpenServices({
+                              ...openServices,
+                              [section.id]: !isOpen,
+                            })
                           }
                           className="inline-flex items-center justify-center rounded p-0.5 text-white hover:text-brand-accent transition-colors"
                           aria-expanded={isOpen}
-                          aria-label={`${isOpen ? 'Ocultar' : 'Mostrar'} ${group.title}`}
+                          aria-label={`${isOpen ? 'Ocultar' : 'Mostrar'} ${section.name}`}
                         >
                           <ChevronDownIcon
                             className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
@@ -196,12 +141,12 @@ export default function Footer() {
                       </div>
                       <div
                         className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                          isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                          isOpen ? 'max-h-[36rem] opacity-100' : 'max-h-0 opacity-0'
                         }`}
                       >
                         <ul role="list" className="space-y-2 pl-4 pt-2">
-                          {group.subservices.map((item) => (
-                            <li key={item.name}>
+                          {links.map((item) => (
+                            <li key={`${section.id}-${item.href}`}>
                               <Link
                                 href={item.href}
                                 className="text-sm leading-6 text-gray-300 hover:text-white transition-colors duration-200 inline-block hover:translate-x-1"
@@ -261,7 +206,7 @@ export default function Footer() {
                     }`}
                   >
                     <ul role="list" className="space-y-2 pl-4 pt-2">
-                      {navigation.legal.map((item) => (
+                      {LEGAL_LINKS.map((item) => (
                         <li key={item.name}>
                           <Link 
                             href={item.href} 

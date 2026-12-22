@@ -39,7 +39,7 @@
 - Técnicos: `alicatado`, `pladur`, `ventanas`, `pintura-interior`, `instalacion-papel-pintado`, `aislamiento-termico-acustico`, `fontaneria`, `electricidad`, `calefaccion-climatizacion`, `carpinteria`, `albanileria`, `impermeabilizaciones`
 - Comerciales: `reformas-oficinas`, `locales-comerciales-retail`, `restaurantes-bares`, `clinicas-centros-sanitarios`, `gimnasios-centros-deportivos`, `hoteles-alojamientos`
 
-**Не** создаём geo-service для: `reformas-integrales`, `reformas-por-estancia`, `servicios-tecnicos`, `reformas-comerciales`.
+**Не** создаём geo-service для: `reformas-integrales`, `reformas-por-estancia`, `servicios-tecnicos`, `servicios-para-empresas`.
 
 ### Статусы ячейки матрицы `city × service`
 
@@ -152,7 +152,7 @@
 - [ ] G2. Smoke: ключевые URL, CTA, формы (`?service=` donor)
 - [ ] G3. Внутренняя перелинковка с `/proyectos` и главных коммерческих страниц
 - [ ] G4. GSC: мониторинг покрытия / каннибализации (после индексации)
-- [x] G5. Ретро / решение: не full-city matrix; **Wave 1** shipped (Montcada+Barberà×6). **Wave 2 утверждён · в работе** (Terrassa×4+Badalona×4) — [`wave2-g5-terrassa-badalona.md`](./wave2-g5-terrassa-badalona.md). **Wave 3 в работе** (Cerdanyola×4 в коде · Sant Cugat×2 очередь) — [`wave3-g5-cerdanyola-sant-cugat.md`](./wave3-g5-cerdanyola-sant-cugat.md). Одинокие oficinas×город — out; oficinas/pladur в pack ок (proof ≠ gate)
+- [x] G5. Ретро / решение: не full-city matrix; **Wave 1–3** shipped. **Wave 4** shipped 2026-12-21 (Esparreguera×2 + Lloret×2 + Premià×2 + Sant Cugat alicatado/albañilería) — [`wave4-g5-proof-cities.md`](./wave4-g5-proof-cities.md). Одинокие oficinas×город — out; oficinas/pladur в pack ок (proof ≠ gate)
 
 ---
 

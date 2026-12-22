@@ -14,6 +14,10 @@ export const SCV_ENTITY_ANGLES: Record<string, Record<string, string>> = {
       'Una redistribución o tocar envolvente suele salir de una comunicación de poca entidad. Revisamos el resultado del asesor municipal de trámites con tu planta antes de derribar.',
     'reformas-banos':
       'Reponer sanitarios en el mismo sitio suele ser de menor entidad; mover inodoro o ducha, o tocar tabiques, puede pedir otro régimen. Lo aclaramos con el asesor de trámites antes de picar.',
+    alicatado:
+      'Revestir un muro o solado en el mismo perímetro no es lo mismo que demoler y rehacer soporte. Contrastamos el resultado del asesor de trámites con el alcance medido.',
+    albanileria:
+      'Derribo, bordillo o cerramiento de jardín pueden salir de una comunicación de poca entidad. Revisamos el régimen con el asesor antes de abrir.',
   },
 
   'scv-housing-urbanitzacions': {
@@ -21,6 +25,10 @@ export const SCV_ENTITY_ANGLES: Record<string, Record<string, string>> = {
       'Piso de núcleo compacto y casa/adosado en urbanización no comparten calendario: portal, vecinos y acceso de parcela marcan subida de material, ruido y retirada. La planta visitada fija el plan.',
     'reformas-banos':
       'En el núcleo pesan portal, bajante compartido y vecinos; en urbanización, el acceso de parcela cambia el día de sanitarios y escombro. El replanteo parte de esa tipología.',
+    alicatado:
+      'En urbanización la descarga de piezas suele ser más holgada que en un piso del núcleo; igual medimos soporte, pendientes y encuentros in situ.',
+    albanileria:
+      'Casa o parcela en urbanización: acceso de obra y runa no se planifican como un portal de núcleo. La visita fija tipología antes del presupuesto.',
   },
 
   'scv-deixalleria-can-calopa': {
@@ -28,5 +36,9 @@ export const SCV_ENTITY_ANGLES: Record<string, Record<string, string>> = {
       'El volumen de una integral suele superar lo razonable para el punto limpio. Dimensionamos contenedor/gestor y reservamos Can Calopa para fracciones admisibles de obra menor.',
     'reformas-banos':
       'Alicatado roto y escombro de baño no van al contenedor de barrio. Si el volumen es admisible, planificamos viaje a Can Calopa; si no, contenedor o gestor desde el alcance.',
+    alicatado:
+      'Recortes y restos de colocación: si el volumen cabe, planificamos Can Calopa; si no, contenedor o gestor desde el alcance — no al rellano.',
+    albanileria:
+      'Runa de bordillo, muro o derribo menor se dimensiona con contenedor o gestor; Can Calopa entra solo si la fracción y el volumen encajan.',
   },
 };

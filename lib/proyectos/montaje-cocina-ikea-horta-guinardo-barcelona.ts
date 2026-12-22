@@ -160,7 +160,7 @@ export const project: Project = {
     {
       question: '¿Trabajáis montaje de cocinas IKEA en Horta-Guinardó?',
       answer:
-        'Sí: este caso es en Horta-Guinardó y cubrimos el resto de Barcelona. Para presupuesto necesitamos plano o listado de módulos, fotos del espacio y acceso (ascensor o tramos).',
+        'Sí: cubrimos Horta-Guinardó y el resto de Barcelona. Para presupuesto necesitamos plano o listado de módulos, fotos del espacio y acceso (ascensor o tramos).',
     },
     {
       question: '¿Cuánto cuesta montar una cocina IKEA como esta?',

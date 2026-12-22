@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { generateStandardMetadata } from "@/lib/metadata-utils";
 import { getSiteUrl } from "@/lib/site-url";
 import Header from "@/app/components/layout/Header";
+import { listSiteSearchItems } from "@/lib/site-search/catalog";
 import JsonLd, { generateOrganizationSchema, generateWebSiteSchema, generateLocalBusinessSchema } from "@/app/components/common/JsonLd";
 import { organizationKnowsAbout } from "@/lib/schema/knows-about";
 import GlobalActivityIndicator from "@/app/components/common/GlobalActivityIndicator";
@@ -98,6 +99,14 @@ export default function RootLayout({
     name: 'Reformix Barcelona',
     url: baseUrl,
     description: 'Empresa de reformas en Barcelona y Vallès Occidental.',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${baseUrl}/buscar?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
   });
 
   const localBusinessSchema = generateLocalBusinessSchema({
@@ -118,7 +127,7 @@ export default function RootLayout({
     <html lang="es-ES">
       <body className={`${inter.variable} ${inter.className}`}>
         <JsonLd data={[organizationSchema, webSiteSchema, localBusinessSchema]} />
-        <Header />
+        <Header searchItems={listSiteSearchItems()} />
         <main className="min-h-screen bg-white pt-20">
           {children}
         </main>

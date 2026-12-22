@@ -14,6 +14,7 @@ import AboutSection from '@/app/components/blocks/AboutSection';
 import CTA from '@/app/components/blocks/CTA';
 import FAQTwoColumn from '@/app/components/blocks/FAQTwoColumn';
 import FeatureGrid from '@/app/components/blocks/FeatureGrid';
+import ProductLeafForks from '@/app/components/product-landings/ProductLeafForks';
 import Hero from '@/app/components/blocks/Hero';
 import ProjectsTeaser from '@/app/components/blocks/ProjectsTeaser';
 import SmartLink from '@/app/components/common/SmartLink';
@@ -265,6 +266,8 @@ export default function GeoServiceView({ model }: Props) {
           items={faqItems}
         />
       )}
+
+      <ProductLeafForks leafSlug={service.slug} />
 
       <CTA
         title="Pedir presupuesto"

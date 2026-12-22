@@ -25,6 +25,7 @@ export const ALICATADO_SERVICE_META: AlcanceServiceMeta = {
   slug: ALICATADO_SLUG,
   label: ALICATADO_SERVICE_LABEL,
   path: `/alcance-proyecto/${ALICATADO_SLUG}`,
+  kind: 'leaf',
 };
 
 export type AlicatadoSuperficie =

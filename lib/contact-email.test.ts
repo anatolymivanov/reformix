@@ -62,6 +62,10 @@ describe('donor path → service', () => {
     assert.equal(serviceFromPathname('/reformas-cocinas'), 'reformas-cocinas');
     assert.equal(serviceFromPathname('/contacto'), '');
     assert.equal(serviceFromPathname('/'), '');
+    assert.equal(
+      serviceFromPathname('/cambio-banera-por-ducha'),
+      'reformas-banos',
+    );
   });
 
   it('appends ?service= to /contacto CTAs from a donor page', () => {
@@ -114,5 +118,17 @@ describe('montaje notify copy', () => {
     });
     assert.match(html, /Reformas de cocinas — siguiente paso/);
     assert.match(html, /alcance-proyecto\/reformas-cocinas/);
+  });
+
+  it('attaches product cuestionario CTA for product leads', () => {
+    const html = buildMontajeContactEmailBlock({
+      name: 'Raquel Pérez',
+      phone: '674610599',
+      service: 'reformas-banos',
+      productId: 'cambio-banera-por-ducha',
+    });
+    assert.match(html, /Cambio de bañera por ducha — siguiente paso/);
+    assert.match(html, /alcance-proyecto\/cambio-banera-por-ducha/);
+    assert.doesNotMatch(html, /alcance-proyecto\/reformas-banos/);
   });
 });

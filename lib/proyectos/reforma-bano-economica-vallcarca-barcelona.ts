@@ -164,7 +164,7 @@ export const project: Project = {
     {
       question: '¿Hacéis reformas de baño en Vallcarca y el resto de Barcelona?',
       answer:
-        'Sí. Este caso es en Vallcarca y trabajamos en toda Barcelona. Unas fotos del baño y las medidas aproximadas bastan para orientarte antes de la visita.',
+        'Sí. Trabajamos en Vallcarca y en toda Barcelona. Unas fotos del baño y las medidas aproximadas bastan para orientarte antes de la visita.',
     },
     {
       question: '¿Se puede mantener el presupuesto bajo sin perder calidad?',

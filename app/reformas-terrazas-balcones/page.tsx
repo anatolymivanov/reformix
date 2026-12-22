@@ -148,8 +148,8 @@ export default async function ReformasTerrazasBalconesPage() {
           text: "Descubre su Potencial",
           href: "/contacto"
         }}
-        backgroundImage="/images/reformas-de-terrazas.webp"
-        imageAlt="Terraza reformada con suelo de madera y zona de relax"
+        backgroundImage="/images/reforma-terraza-balcon-hero.webp"
+        imageAlt="Balcón reformado con pavimento cerámico y barandilla en Barcelona"
       />
       <FeatureGrid
         title=""

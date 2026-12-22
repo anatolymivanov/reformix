@@ -1,10 +1,10 @@
-# Gmail signature — Irina Smirniakova / Reformix
+# Gmail signature — Irina Smirniakova Balashova / Reformix
 
 Адаптация карточной подписи RUSO под бренд **Reformix** (персональная подпись Ирины).
 
 ## Title (current)
 
-Имя: `Irina Smirniakova`  
+Имя: `Irina Smirniakova Balashova`  
 Subtitle: `Reformas y rehabilitación`  
 Tagline: `Tu reforma, nuestra responsabilidad.` / `Equipo propio. Trato directo, sin intermediarios.`
 

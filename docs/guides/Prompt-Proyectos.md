@@ -28,6 +28,9 @@ Sustituye todos los campos `{…}` antes de generar. No inventes municipio, plaz
 - Sin clichés («líderes», «reforma de tus sueños»)
 - Técnica sí, pero envuelta en beneficio para el propietario
 - No dirección exacta ni nombre del cliente
+- Cuenta la obra, no la galería. No expliques crop, marcas recortadas, fotos omitidas, anonimato ni “el archivo”. Si no hay plazo, omítelo; no escribas “no publicamos un plazo”.
+- FAQ: preguntas de cliente (alcance, precio, zona, uso). Nunca “¿por qué no hay foto de…?” ni “Este caso es en…”.
+- “Más proyectos” en la ficha: 3 casos relacionados, no el catálogo entero.
 
 ---
 
@@ -70,3 +73,4 @@ fachada, grietas, imprimación, malla, emplaste exterior, pintura rugosa, Barcel
 - [ ] 3+ fotos antes y 3+ después (WebP), nombre descriptivo, ALT y XMP rights — [`image-assets-contract.md`](./image-assets-contract.md) (§6: crop phone stamp sin blur; watermark = SVG horizontal + placa oscura; tamaño anclado a vertical)
 - [ ] Enlace a servicio + contacto
 - [ ] Schema Article + Breadcrumb (lo genera la app)
+- [ ] Copy pública sin notas de producción (`fotograma`, `archivo`, crop, “no publicamos”, “Este caso es”). Esas notas se quedan en `content/proyectos/{slug}.md`.

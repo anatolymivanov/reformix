@@ -10,7 +10,12 @@ import JsonLd from '@/app/components/common/JsonLd';
 import { generateFAQSchema } from '@/app/components/common/JsonLd';
 import { Metadata } from 'next';
 import { generateStandardMetadata } from '@/lib/metadata-utils';
-import { getAllProyectos, getProyectoBySlug, getProyectoSlugs } from '@/lib/proyectos-data';
+import {
+  getAllProyectos,
+  getProyectoBySlug,
+  getProyectoSlugs,
+  selectRelatedProjects,
+} from '@/lib/proyectos-data';
 import { buildProyectoArticleJsonLd } from '@/lib/schema/proyectos';
 import { getSiteUrl } from '@/lib/site-url';
 
@@ -51,7 +56,7 @@ export default async function ProyectoPage({ params }: PageProps) {
 
   const articleJsonLd = buildProyectoArticleJsonLd(project);
   const faqSchema = generateFAQSchema(project.faqs);
-  const siblings = getAllProyectos().filter((p) => p.slug !== project.slug);
+  const siblings = selectRelatedProjects(project, getAllProyectos());
 
   return (
     <>
@@ -96,7 +101,7 @@ export default async function ProyectoPage({ params }: PageProps) {
         <ProjectsTeaser
           projects={siblings}
           title="Más proyectos"
-          subtitle="Otras obras documentadas de Reformix en Barcelona y alrededores."
+          subtitle="Otras obras de Reformix en Barcelona y alrededores."
           ctaText="Ver todos los proyectos"
           ctaHref="/proyectos"
         />

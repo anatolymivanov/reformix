@@ -1,0 +1,23 @@
+[
+  {
+    "src": "/images/proyectos/armario-caldera-sarria-barcelona/antes-01-caldera-lavadora.webp",
+    "file": "antes-01-caldera-lavadora.webp",
+    "phase": "antes",
+    "title": "antes 01 caldera lavadora",
+    "source": "20261220/Armario/IMG_20230529_113058.jpg"
+  },
+  {
+    "src": "/images/proyectos/armario-caldera-sarria-barcelona/proceso-01-estructura-armario.webp",
+    "file": "proceso-01-estructura-armario.webp",
+    "phase": "proceso",
+    "title": "proceso 01 estructura armario",
+    "source": "20261220/Armario/IMG_20230530_142409.jpg"
+  },
+  {
+    "src": "/images/proyectos/armario-caldera-sarria-barcelona/despues-01-armario-cerrado.webp",
+    "file": "despues-01-armario-cerrado.webp",
+    "phase": "despues",
+    "title": "despues 01 armario cerrado",
+    "source": "20261220/Armario/IMG_20230531_131823.jpg"
+  }
+]
