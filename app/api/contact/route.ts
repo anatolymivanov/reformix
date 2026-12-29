@@ -121,7 +121,21 @@ ${formatVisitTrailText(data.visitTrail)}
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    let body: Record<string, unknown>;
+    try {
+      body = (await request.json()) as Record<string, unknown>;
+    } catch {
+      return NextResponse.json(
+        { error: 'No hemos podido leer el formulario. Recarga la página e inténtalo de nuevo.' },
+        { status: 400 }
+      );
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        { error: 'No hemos podido leer el formulario. Recarga la página e inténtalo de nuevo.' },
+        { status: 400 }
+      );
+    }
     const {
       name,
       email,
@@ -192,7 +206,16 @@ export async function POST(request: NextRequest) {
     }
 
     // Basic validation
-    if (!name || !email || !phone || !message) {
+    if (
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof phone !== 'string' ||
+      typeof message !== 'string' ||
+      !name ||
+      !email ||
+      !phone ||
+      !message
+    ) {
       return NextResponse.json(
         { error: 'Por favor, completa todos los campos obligatorios.' },
         { status: 400 }
@@ -280,7 +303,7 @@ export async function POST(request: NextRequest) {
     }
 
     const normalizedService = normalizeContactService(
-      lead.service ?? service,
+      lead.service ?? (typeof service === 'string' ? service : undefined),
     );
     const resolvedProductId = lead.product?.productId;
     const relatedServices = lead.product?.relatedServices;
